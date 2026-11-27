@@ -72,9 +72,6 @@ export default function AboutPage() {
             If community support improves infrastructure, those improvements are
             for everyone.
           </p>
-          <p className="inline-flex rounded-md border border-border bg-muted/60 px-3 py-1.5 text-sm">
-            Support link coming soon.
-          </p>
         </Section>
 
         <Section id="open-source" title="Open source">

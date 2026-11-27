@@ -48,9 +48,6 @@ export function SiteFooter() {
                 License
               </Link>
             </li>
-            <li>
-              <span className="text-muted-foreground">GitHub repository coming soon</span>
-            </li>
           </ul>
         </nav>
 
@@ -65,9 +62,6 @@ export function SiteFooter() {
                 {CONTACT_EMAIL}
               </a>
             </li>
-            <li className="text-muted-foreground">
-              Source code available on GitHub soon.
-            </li>
           </ul>
         </div>
       </div>
@@ -75,7 +69,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto max-w-5xl px-4 py-4">
           <p className="text-xs text-muted-foreground">
-            Swiss Knife — free, open source, local-first. Made complicated things
+            Swiss Knife — free, open source, local-first. Make complicated things
             simple.
           </p>
         </div>
