@@ -50,13 +50,16 @@ export default async function CategoryPage({
       </p>
 
       {tools.length > 0 ? (
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <li key={tool.id}>
-              <ToolCard tool={tool} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <h2 className="sr-only">Tools in this category</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {tools.map((tool) => (
+              <li key={tool.id}>
+                <ToolCard tool={tool} />
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <div className="mt-6 rounded-lg border border-border bg-muted/40 p-8 text-center">
           <p className="text-[15px] font-medium text-foreground">
