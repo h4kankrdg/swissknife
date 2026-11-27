@@ -189,7 +189,11 @@ export const TOOLS: Tool[] = [
   },
 ]
 
-/** IDs shown in the "Popular tools" section of the homepage, in order. */
+/**
+ * IDs shown in the "Popular tools" section of the homepage, in order.
+ * Only tools with status 'available' are shown; planned tools listed here
+ * appear automatically once they are built.
+ */
 export const POPULAR_TOOL_IDS = [
   'json-formatter',
   'image-compressor',
@@ -214,6 +218,6 @@ export function getToolsByCategory(id: CategoryId): Tool[] {
 
 export function getPopularTools(): Tool[] {
   return POPULAR_TOOL_IDS.map((id) => getTool(id)).filter(
-    (t): t is Tool => Boolean(t),
+    (t): t is Tool => t?.status === 'available',
   )
 }
