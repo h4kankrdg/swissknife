@@ -64,7 +64,8 @@ export default function AboutPage() {
         <Section id="free" title="Free forever">
           <p>
             Swiss Knife does not sell access to tools. There are no paid
-            features, subscriptions, premium tiers, or donation gates.
+            features, subscriptions, or premium tiers: every tool is free for
+            everyone.
           </p>
         </Section>
 

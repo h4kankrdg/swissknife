@@ -56,9 +56,9 @@ export default function DocumentationPage() {
         <section>
           <h2 className="text-xl font-semibold text-foreground">Funding</h2>
           <p className="mt-2">
-            Swiss Knife has no paid tools, premium tier, subscriptions, ads, or
-            donation gates. Optional support may help the project improve, but it
-            never unlocks features or privileges.
+            Swiss Knife has no paid tools, premium tier, subscriptions, or ads.
+            Donations are optional: they help the project improve, but they never
+            unlock features or privileges.
           </p>
         </section>
       </div>
