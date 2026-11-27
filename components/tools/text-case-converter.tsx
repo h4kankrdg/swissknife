@@ -19,9 +19,29 @@ export function TextCaseConverter() {
   const [input, setInput] = useState('')
   const [mode, setMode] = useState<CaseId>('sentence')
   const [output, setOutput] = useState('')
+  const [error, setError] = useState<string | null>(null)
 
   function run() {
-    setOutput(convertCase(input, mode))
+    if (!input.trim()) {
+      setError('Enter some text to convert.')
+      setOutput('')
+      return
+    }
+    const result = convertCase(input, mode)
+    if (!result) {
+      // Identifier cases drop everything except letters and numbers.
+      setError('There are no letters or numbers to convert.')
+      setOutput('')
+      return
+    }
+    setError(null)
+    setOutput(result)
+  }
+
+  // A result that no longer matches the input or chosen case is cleared.
+  function clearResult() {
+    setOutput('')
+    setError(null)
   }
 
   return (
@@ -36,9 +56,14 @@ export function TextCaseConverter() {
         <textarea
           id="case-input"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value)
+            clearResult()
+          }}
           rows={6}
           placeholder="Type or paste text"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? 'case-error' : undefined}
           className="w-full rounded-md border border-border bg-card p-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
         />
       </div>
@@ -54,7 +79,10 @@ export function TextCaseConverter() {
           <select
             id="case-mode"
             value={mode}
-            onChange={(e) => setMode(e.target.value as CaseId)}
+            onChange={(e) => {
+              setMode(e.target.value as CaseId)
+              clearResult()
+            }}
             className="h-10 rounded-md border border-border bg-card px-3 text-sm text-foreground outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
           >
             {OPTIONS.map((o) => (
@@ -72,11 +100,19 @@ export function TextCaseConverter() {
           className={btnGhost}
           onClick={() => {
             setInput('')
-            setOutput('')
+            clearResult()
           }}
         >
           Reset
         </button>
+      </div>
+
+      <div aria-live="polite">
+        {error && (
+          <p id="case-error" role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
       </div>
 
       {output && (
