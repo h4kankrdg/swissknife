@@ -40,10 +40,12 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-semibold text-foreground">Feedback</h2>
           <p className="mt-2">
-            The contact page provides the project email address. Choosing that link
-            opens your own email application; nothing is sent until you write and
-            send the email yourself. Do not include passwords, private files, or
-            sensitive content.
+            When you use the form on the Email us page, your message, the feedback
+            type, and the email address you give (if any, so we can reply) are sent
+            to the project inbox through Resend, an email delivery service. Swiss
+            Knife does not store them in a database. You can instead email the
+            project address directly from your own email application. Do not
+            include passwords, private files, or sensitive content.
           </p>
         </section>
         <section>

@@ -18,7 +18,19 @@ A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not b
 
 ## Privacy
 
-All tools run entirely in the browser; their input and files are never uploaded. The site includes no analytics SDK. The feedback page only shows the project email address, so nothing is sent unless the visitor writes and sends an email from their own mail application.
+All tools run entirely in the browser; their input and files are never uploaded. The site includes no analytics SDK. The only thing sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
+
+## Feedback form setup
+
+The form on `/feedback` sends email through Resend's API (`app/feedback/actions.ts`). Set these environment variables (in Vercel: Project → Settings → Environment Variables):
+
+| Variable | Required | Default |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | — (without it, the form asks visitors to email the project address instead) |
+| `FEEDBACK_TO_EMAIL` | No | `theswissknifeproject@gmail.com` |
+| `FEEDBACK_FROM_EMAIL` | No | `Swiss Knife Feedback <onboarding@resend.dev>` |
+
+Resend's shared `onboarding@resend.dev` sender only delivers to the email address of the Resend account owner. To send to any other address, verify a domain in Resend and set `FEEDBACK_FROM_EMAIL` to an address on it. A hidden honeypot field, a minimum fill time and a per-IP rate limit (5 messages per 10 minutes, per server instance) filter out most spam.
 
 ## Run locally
 

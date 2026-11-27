@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { FeedbackForm } from '@/components/feedback-form'
+import { CONTACT_EMAIL } from '@/lib/feedback'
 
 export const metadata: Metadata = {
   title: 'Email us',
-  description: 'Contact The Swiss Knife Project.',
+  description: 'Send feedback or contact The Swiss Knife Project.',
 }
 
 export default function FeedbackPage() {
@@ -16,15 +19,19 @@ export default function FeedbackPage() {
       </h1>
       <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
         Found a problem, have a tool idea, or want to help improve Swiss Knife?
-        Send us an email.
+        Send us a message below, or email{' '}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+        >
+          {CONTACT_EMAIL}
+        </a>{' '}
+        directly.
       </p>
 
-      <a
-        href="mailto:theswissknifeproject@gmail.com"
-        className="mt-7 inline-block text-lg font-semibold text-primary underline underline-offset-4 hover:no-underline"
-      >
-        theswissknifeproject@gmail.com
-      </a>
+      <div className="mt-8">
+        <FeedbackForm />
+      </div>
 
       <div className="mt-10 rounded-lg border border-border bg-muted/40 p-5 text-[15px] leading-relaxed text-muted-foreground">
         <h2 className="text-lg font-semibold text-foreground">What to include</h2>
@@ -39,14 +46,19 @@ export default function FeedbackPage() {
 
       <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
         Please do not send passwords, private files, or sensitive personal
-        information. You do not need an account to contact us.
+        information. You do not need an account to contact us. Messages are
+        delivered by email; see the{' '}
+        <Link href="/privacy" className="font-medium text-primary hover:underline">
+          privacy page
+        </Link>
+        .
       </p>
 
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         Want to contribute code, design, testing, or documentation? Visit{' '}
-        <a href="/build" className="font-medium text-primary hover:underline">
+        <Link href="/build" className="font-medium text-primary hover:underline">
           Build for Swiss Knife
-        </a>
+        </Link>
         .
       </p>
     </div>
