@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo } from '@/components/logo'
+import { GITHUB_URL } from '@/lib/site'
 
 const CONTACT_EMAIL = 'theswissknifeproject@gmail.com'
 
@@ -47,6 +48,11 @@ export function SiteFooter() {
               <Link href="/license" className="text-muted-foreground hover:text-primary hover:underline">
                 License
               </Link>
+            </li>
+            <li>
+              <a href={GITHUB_URL} className="text-muted-foreground hover:text-primary hover:underline">
+                GitHub
+              </a>
             </li>
           </ul>
         </nav>

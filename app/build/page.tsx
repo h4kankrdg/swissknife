@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { GITHUB_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Build for Swiss Knife',
@@ -54,6 +55,12 @@ export default function BuildPage() {
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
+        <a
+          href={GITHUB_URL}
+          className="inline-flex h-10 items-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted"
+        >
+          View source code on GitHub
+        </a>
         <Link
           href="/feedback"
           className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"

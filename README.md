@@ -47,6 +47,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
+| `lib/site.ts` | Site-wide constants such as the GitHub repository URL |
 
 ### Adding a tool
 
@@ -58,7 +59,7 @@ The tool page at `/tools/<id>`, search, the Tools page and category pages pick u
 
 ## Contributing
 
-Bug reports, tool ideas and offers to help are welcome at theswissknifeproject@gmail.com. The website's Build for Swiss Knife page describes how new tools are reviewed.
+The source code is at https://github.com/h4kankrdg/swissknife. Bug reports, tool ideas and offers to help are also welcome at theswissknifeproject@gmail.com. The website's Build for Swiss Knife page describes how new tools are reviewed.
 
 ## License
 
