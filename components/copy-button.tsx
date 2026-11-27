@@ -14,8 +14,9 @@ export function CopyButton({
   disabled?: boolean
   className?: string
 }) {
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const copied = status === 'copied'
 
   useEffect(() => {
     return () => {
@@ -24,14 +25,18 @@ export function CopyButton({
   }, [])
 
   async function handleCopy() {
+    let next: 'copied' | 'failed'
     try {
+      // navigator.clipboard is missing on non-HTTPS pages and can be denied
+      // by the browser; either way, tell the user instead of failing silently.
       await navigator.clipboard.writeText(value)
-      setCopied(true)
-      if (timeout.current) clearTimeout(timeout.current)
-      timeout.current = setTimeout(() => setCopied(false), 2000)
+      next = 'copied'
     } catch {
-      setCopied(false)
+      next = 'failed'
     }
+    setStatus(next)
+    if (timeout.current) clearTimeout(timeout.current)
+    timeout.current = setTimeout(() => setStatus('idle'), next === 'copied' ? 2000 : 4000)
   }
 
   return (
@@ -54,9 +59,13 @@ export function CopyButton({
           <path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" strokeWidth="2" />
         </svg>
       )}
-      {copied ? 'Copied' : label}
+      {copied ? 'Copied' : status === 'failed' ? 'Copy failed' : label}
       <span aria-live="polite" className="sr-only">
-        {copied ? 'Copied to clipboard' : ''}
+        {copied
+          ? 'Copied to clipboard'
+          : status === 'failed'
+            ? 'Could not copy. Select the result and copy it manually.'
+            : ''}
       </span>
     </button>
   )
