@@ -41,6 +41,14 @@ export default function AboutPage() {
       </p>
 
       <div className="mt-8 space-y-8">
+        <Section id="story" title="Our story">
+          <p>
+            The Swiss Knife Project was founded by Hakan Karadağ in Istanbul,
+            Turkey. The idea was simple: make things simpler, not more
+            complicated.
+          </p>
+        </Section>
+
         <Section id="goal" title="Our goal">
           <p>Make complicated things simple.</p>
         </Section>
