@@ -288,7 +288,7 @@ export function ImageCompressor() {
             </p>
             <p className="mt-1 font-medium">
               {saved > 0
-                ? `${Math.round(saved * 100)}% smaller.`
+                ? `${Math.min(99, Math.round(saved * 100))}% smaller.`
                 : 'The result is not smaller than the original. Try a lower quality, a smaller max size, or keep the original.'}
             </p>
           </div>
