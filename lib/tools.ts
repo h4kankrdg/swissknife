@@ -159,9 +159,7 @@ export const TOOLS: Tool[] = [
     ],
     source: 'official',
     processing: 'local',
-    status: 'planned',
-    plannedNote:
-      'Image processing will happen locally in your browser whenever supported.',
+    status: 'available',
   },
   {
     id: 'pdf-merger',

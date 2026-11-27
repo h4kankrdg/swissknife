@@ -36,6 +36,10 @@ const REGISTRY: Record<string, ComponentType> = {
       ),
     { loading: Loading },
   ),
+  'image-compressor': dynamic(
+    () => import('@/components/tools/image-compressor').then((m) => m.ImageCompressor),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {
