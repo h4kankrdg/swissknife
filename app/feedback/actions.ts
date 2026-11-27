@@ -1,6 +1,7 @@
 'use server'
 
 import { headers } from 'next/headers'
+import { sendEmail } from '@/lib/email'
 import {
   buildFeedbackEmail,
   CONTACT_EMAIL,
@@ -41,44 +42,24 @@ export async function sendFeedback(
     }
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
+  const { subject, text } = buildFeedbackEmail(result.value)
+  const sent = await sendEmail({
+    to: process.env.FEEDBACK_TO_EMAIL || CONTACT_EMAIL,
+    replyTo: result.value.email,
+    subject,
+    text,
+  })
+  if (sent === 'not-configured') {
     return {
       status: 'error',
       message: `Sending from this form is not set up yet. Please email us at ${CONTACT_EMAIL}.`,
     }
   }
-
-  const { subject, text } = buildFeedbackEmail(result.value)
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        // Resend's shared sender works until a domain is verified; it can only
-        // deliver to the email address of the Resend account owner.
-        from: process.env.FEEDBACK_FROM_EMAIL || 'Swiss Knife Feedback <onboarding@resend.dev>',
-        to: [process.env.FEEDBACK_TO_EMAIL || CONTACT_EMAIL],
-        reply_to: result.value.email || undefined,
-        subject,
-        text,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    })
-    if (!res.ok) {
-      // Log the status only; never log the visitor's message.
-      console.error('Swiss Knife: Resend rejected feedback email', res.status)
-      return {
-        status: 'error',
-        message: `Your message could not be sent right now. Please email us at ${CONTACT_EMAIL}.`,
-      }
-    }
-    return SENT
-  } catch {
-    console.error('Swiss Knife: could not reach Resend')
+  if (sent === 'failed') {
     return {
       status: 'error',
       message: `Your message could not be sent right now. Please email us at ${CONTACT_EMAIL}.`,
     }
   }
+  return SENT
 }
