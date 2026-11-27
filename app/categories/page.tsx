@@ -1,10 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getCategoriesWithTools, getToolsByCategory } from '@/lib/tools'
+import { getCategoriesWithTools, getToolsByCategory, type Tool } from '@/lib/tools'
 
 export const metadata: Metadata = {
   title: 'Categories',
   description: 'Browse Swiss Knife tools by category.',
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+/** e.g. "2 tools", "1 tool · 1 planned", "1 planned tool". */
+function countLabel(tools: Tool[]): string {
+  const available = tools.filter((t) => t.status === 'available').length
+  const planned = tools.length - available
+  if (available === 0) return plural(planned, 'planned tool')
+  if (planned === 0) return plural(available, 'tool')
+  return `${plural(available, 'tool')} · ${planned} planned`
 }
 
 export default function CategoriesPage() {
@@ -19,7 +30,7 @@ export default function CategoriesPage() {
 
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {getCategoriesWithTools().map((category) => {
-          const count = getToolsByCategory(category.id).length
+          const tools = getToolsByCategory(category.id)
           return (
             <li key={category.id}>
               <Link
@@ -33,9 +44,7 @@ export default function CategoriesPage() {
                   {category.description}
                 </span>
                 <span className="mt-3 text-xs font-medium text-muted-foreground">
-                  {count === 0
-                    ? 'No tools yet'
-                    : `${count} ${count === 1 ? 'tool' : 'tools'}`}
+                  {countLabel(tools)}
                 </span>
               </Link>
             </li>
