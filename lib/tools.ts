@@ -169,9 +169,7 @@ export const TOOLS: Tool[] = [
     aliases: ['merge pdf', 'combine pdf', 'join pdf', 'pdf join'],
     source: 'official',
     processing: 'local',
-    status: 'planned',
-    plannedNote:
-      'PDF merging will happen locally in your browser whenever supported.',
+    status: 'available',
   },
   {
     id: 'qr-generator',

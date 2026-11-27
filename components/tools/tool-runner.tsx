@@ -44,6 +44,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/qr-generator').then((m) => m.QrGenerator),
     { loading: Loading },
   ),
+  'pdf-merger': dynamic(
+    () => import('@/components/tools/pdf-merger').then((m) => m.PdfMerger),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {
