@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary, btnGhost } from '@/lib/ui'
 
@@ -17,6 +17,16 @@ export function Sha256Hash() {
   const [hash, setHash] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
+  // Incremented whenever the input changes, so a hash that finishes after
+  // the text was edited is discarded instead of shown for the wrong input.
+  const requestId = useRef(0)
+
+  function clearResult() {
+    requestId.current++
+    setHash('')
+    setError(null)
+    setPending(false)
+  }
 
   async function generate() {
     if (!input) {
@@ -24,15 +34,19 @@ export function Sha256Hash() {
       setHash('')
       return
     }
+    const id = ++requestId.current
     setPending(true)
     setError(null)
     try {
-      setHash(await sha256(input))
+      const result = await sha256(input)
+      if (id === requestId.current) setHash(result)
     } catch {
-      setError('Could not generate a hash in this browser.')
-      setHash('')
+      if (id === requestId.current) {
+        setError('Could not generate a hash in this browser.')
+        setHash('')
+      }
     } finally {
-      setPending(false)
+      if (id === requestId.current) setPending(false)
     }
   }
 
@@ -53,7 +67,10 @@ export function Sha256Hash() {
         <textarea
           id="hash-input"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value)
+            clearResult()
+          }}
           rows={6}
           placeholder="Type or paste text"
           aria-invalid={error ? true : undefined}
@@ -71,8 +88,7 @@ export function Sha256Hash() {
           className={btnGhost}
           onClick={() => {
             setInput('')
-            setHash('')
-            setError(null)
+            clearResult()
           }}
         >
           Reset
