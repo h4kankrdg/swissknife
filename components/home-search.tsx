@@ -88,7 +88,7 @@ export function HomeSearch() {
                 Want it to exist? Requesting it helps us prioritize.
               </p>
               <Link
-                href="/feedback?type=tool-request"
+                href="/feedback"
                 className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
                 Request this tool
