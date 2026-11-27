@@ -51,8 +51,8 @@ export function HomeSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoComplete="off"
-            placeholder="Search tools — try 'compress image', 'json pretty', or 'random id'"
-            className="h-14 w-full rounded-lg border border-border bg-card pl-12 pr-14 text-base text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
+            placeholder="Search tools, e.g. 'compress image'"
+            className="h-14 w-full rounded-lg border border-border bg-card pl-12 pr-4 text-base sm:pr-14 text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
           />
           <kbd
             aria-hidden="true"
