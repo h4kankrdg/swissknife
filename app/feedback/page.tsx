@@ -48,7 +48,7 @@ export default function FeedbackPage() {
           Build for Swiss Knife
         </a>
         .
-      </div>
+      </p>
     </div>
   )
 }
