@@ -3,15 +3,7 @@
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary, btnGhost } from '@/lib/ui'
-
-type CaseId =
-  | 'sentence'
-  | 'title'
-  | 'upper'
-  | 'lower'
-  | 'camel'
-  | 'kebab'
-  | 'snake'
+import { convertCase, type CaseId } from '@/lib/text-case'
 
 const OPTIONS: { id: CaseId; label: string }[] = [
   { id: 'sentence', label: 'Sentence case' },
@@ -23,55 +15,13 @@ const OPTIONS: { id: CaseId; label: string }[] = [
   { id: 'snake', label: 'snake_case' },
 ]
 
-function words(text: string): string[] {
-  return text
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .split(/[\s_-]+/)
-    .filter(Boolean)
-}
-
-function convert(text: string, mode: CaseId): string {
-  switch (mode) {
-    case 'upper':
-      return text.toUpperCase()
-    case 'lower':
-      return text.toLowerCase()
-    case 'sentence': {
-      const lower = text.toLowerCase()
-      return lower.replace(/(^\s*\w|[.!?]\s+\w)/g, (c) => c.toUpperCase())
-    }
-    case 'title':
-      return words(text)
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-        .join(' ')
-    case 'camel':
-      return words(text)
-        .map((w, i) =>
-          i === 0
-            ? w.toLowerCase()
-            : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(),
-        )
-        .join('')
-    case 'kebab':
-      return words(text)
-        .map((w) => w.toLowerCase())
-        .join('-')
-    case 'snake':
-      return words(text)
-        .map((w) => w.toLowerCase())
-        .join('_')
-    default:
-      return text
-  }
-}
-
 export function TextCaseConverter() {
   const [input, setInput] = useState('')
   const [mode, setMode] = useState<CaseId>('sentence')
   const [output, setOutput] = useState('')
 
   function run() {
-    setOutput(convert(input, mode))
+    setOutput(convertCase(input, mode))
   }
 
   return (
