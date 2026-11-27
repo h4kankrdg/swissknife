@@ -11,6 +11,19 @@ function normalize(value: string): string {
 }
 
 /**
+ * True when `query` appears in `text` starting at a word boundary, so
+ * "comp" matches "compress" but "id" does not match "validate".
+ */
+function matchesWordStart(text: string, query: string): boolean {
+  return ` ${text}`.includes(` ${query}`)
+}
+
+/** True when `phrase` appears in `text` as whole words. */
+function containsWords(text: string, phrase: string): boolean {
+  return ` ${text} `.includes(` ${phrase} `)
+}
+
+/**
  * Task-based tool search. Matches against the tool name, description,
  * category, and aliases so natural phrases like "make image smaller"
  * resolve to the right tool. Runs entirely in the browser.
@@ -32,7 +45,7 @@ export function searchTools(query: string): SearchResult[] {
 
     // Strong signals: full-query matches.
     if (name === q) score += 120
-    if (name.includes(q)) score += 60
+    if (matchesWordStart(name, q)) score += 60
     if (name.startsWith(q)) score += 20
 
     for (let i = 0; i < aliases.length; i++) {
@@ -40,23 +53,24 @@ export function searchTools(query: string): SearchResult[] {
       if (alias === q) {
         score += 90
         matchedPhrase = tool.aliases[i]
-      } else if (alias.includes(q) || q.includes(alias)) {
+      } else if (matchesWordStart(alias, q) || containsWords(q, alias)) {
         score += 45
         matchedPhrase = matchedPhrase ?? tool.aliases[i]
       }
     }
 
-    if (description.includes(q)) score += 25
-    if (categoryName.includes(q)) score += 15
+    if (matchesWordStart(description, q)) score += 25
+    if (matchesWordStart(categoryName, q)) score += 15
 
-    // Per-term partial matches for loose natural phrases.
+    // Per-term partial matches for loose natural phrases. Terms match at
+    // the start of a word so short terms like "id" do not hit "validate".
     for (const term of terms) {
       if (term.length < 2) continue
-      if (name.includes(term)) score += 8
-      if (description.includes(term)) score += 4
-      if (categoryName.includes(term)) score += 3
+      if (matchesWordStart(name, term)) score += 8
+      if (matchesWordStart(description, term)) score += 4
+      if (matchesWordStart(categoryName, term)) score += 3
       for (let i = 0; i < aliases.length; i++) {
-        if (aliases[i].includes(term)) {
+        if (matchesWordStart(aliases[i], term)) {
           score += 6
           matchedPhrase = matchedPhrase ?? tool.aliases[i]
         }
