@@ -2,22 +2,22 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { TOOLS, getCategoriesWithTools, type CategoryId } from '@/lib/tools'
+import { getCategoriesWithTools, type CategoryId, type Tool } from '@/lib/tools'
 import { searchTools } from '@/lib/search'
 import { ToolCard } from '@/components/tool-card'
 import { cn } from '@/lib/utils'
 
 type Filter = 'all' | CategoryId
 
-export function ToolsDirectory() {
+export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
 
   const tools = useMemo(() => {
     const trimmed = query.trim()
-    const base = trimmed ? searchTools(trimmed).map((r) => r.tool) : TOOLS
+    const base = trimmed ? searchTools(trimmed, allTools).map((r) => r.tool) : allTools
     return filter === 'all' ? base : base.filter((t) => t.category === filter)
-  }, [query, filter])
+  }, [query, filter, allTools])
 
   // Only show category chips that actually contain tools.
   const availableCategories = getCategoriesWithTools()

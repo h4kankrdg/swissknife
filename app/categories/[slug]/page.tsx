@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { CATEGORIES, getCategory, getToolsByCategory, type CategoryId } from '@/lib/tools'
+import { CATEGORIES, getCategory, type CategoryId } from '@/lib/tools'
+import { getToolsInCategory } from '@/lib/tool-content'
 import { ToolCard } from '@/components/tool-card'
 
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export default async function CategoryPage({
   const category = getCategory(slug)
   if (!category) notFound()
 
-  const tools = getToolsByCategory(category.id as CategoryId)
+  const tools = await getToolsInCategory(category.id as CategoryId)
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 md:py-10">

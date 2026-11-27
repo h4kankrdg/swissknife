@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { TOOLS, getTool } from '@/lib/tools'
+import { TOOLS } from '@/lib/tools'
+import { getToolById } from '@/lib/tool-content'
 import { ToolShell } from '@/components/tool-shell'
 import { ToolRunner } from '@/components/tools/tool-runner'
 import { PlannedTool } from '@/components/tools/planned-tool'
@@ -15,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
-  const tool = getTool(id)
+  const tool = await getToolById(id)
   if (!tool) return { title: 'Tool not found' }
   return { title: tool.name, description: tool.description }
 }
@@ -26,7 +27,7 @@ export default async function ToolPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const tool = getTool(id)
+  const tool = await getToolById(id)
   if (!tool) notFound()
 
   return (

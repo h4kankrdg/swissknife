@@ -1,4 +1,4 @@
-import { TOOLS, getCategory, type Tool } from './tools'
+import { getCategory, type Tool } from './tools'
 
 export interface SearchResult {
   tool: Tool
@@ -26,15 +26,16 @@ function containsWords(text: string, phrase: string): boolean {
 /**
  * Task-based tool search. Matches against the tool name, description,
  * category, and aliases so natural phrases like "make image smaller"
- * resolve to the right tool. Runs entirely in the browser.
+ * resolve to the right tool. Runs entirely in the browser. `tools` is the
+ * list to search, including any admin-edited text.
  */
-export function searchTools(query: string): SearchResult[] {
+export function searchTools(query: string, tools: Tool[]): SearchResult[] {
   const q = normalize(query)
   if (!q) return []
 
   const terms = q.split(' ').filter(Boolean)
 
-  const scored = TOOLS.map((tool): { result: SearchResult; score: number } => {
+  const scored = tools.map((tool): { result: SearchResult; score: number } => {
     const name = normalize(tool.name)
     const description = normalize(tool.description)
     const categoryName = normalize(getCategory(tool.category)?.name ?? '')

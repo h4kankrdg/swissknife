@@ -218,9 +218,3 @@ export function getToolsByCategory(id: CategoryId): Tool[] {
 export function getCategoriesWithTools(): Category[] {
   return CATEGORIES.filter((c) => TOOLS.some((t) => t.category === c.id))
 }
-
-export function getPopularTools(): Tool[] {
-  return POPULAR_TOOL_IDS.map((id) => getTool(id)).filter(
-    (t): t is Tool => t?.status === 'available',
-  )
-}

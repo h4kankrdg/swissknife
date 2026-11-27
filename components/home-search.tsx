@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { searchTools } from '@/lib/search'
 import { ToolCard } from '@/components/tool-card'
+import type { Tool } from '@/lib/tools'
 
-export function HomeSearch() {
+export function HomeSearch({ tools }: { tools: Tool[] }) {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -25,7 +26,7 @@ export function HomeSearch() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  const results = useMemo(() => searchTools(query), [query])
+  const results = useMemo(() => searchTools(query, tools), [query, tools])
   const trimmed = query.trim()
 
   return (

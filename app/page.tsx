@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { HomeSearch } from '@/components/home-search'
 import { ToolCard } from '@/components/tool-card'
 import { CategoryGrid } from '@/components/category-grid'
-import { getPopularTools } from '@/lib/tools'
+import { getPopularToolList, getTools } from '@/lib/tool-content'
 
-export default function HomePage() {
-  const popular = getPopularTools()
+export default async function HomePage() {
+  const [popular, tools] = await Promise.all([getPopularToolList(), getTools()])
 
   return (
     <div className="mx-auto max-w-5xl px-4">
@@ -22,7 +22,7 @@ export default function HomePage() {
           What do you need to do?
         </h1>
         <div className="mt-5 max-w-2xl">
-          <HomeSearch />
+          <HomeSearch tools={tools} />
         </div>
       </section>
 
