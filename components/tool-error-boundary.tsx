@@ -22,7 +22,7 @@ export class ToolErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: unknown) {
-    console.log('[v0] Tool crashed:', error)
+    console.error('Swiss Knife: tool crashed', error)
   }
 
   render() {
