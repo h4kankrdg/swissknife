@@ -4,21 +4,21 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 
 ## Tools
 
-| Tool | Category | Status |
+| Tool | What it does | Category |
 |---|---|---|
-| JSON Formatter: format, validate, or compact JSON | Developer | Available |
-| UUID Generator: generate secure random UUIDs (v4) | Generators | Available |
-| SHA-256 Hash Generator: hash text with SHA-256 | Security | Available |
-| Text Case Converter: sentence, title, upper, lower, camel, kebab and snake case | Text | Available |
-| Image Compressor | Images | Planned |
-| PDF Merger | Documents | Planned |
-| QR Generator | Generators | Planned |
+| JSON Formatter | Format, validate or compact JSON; warns when numbers or duplicate keys would change | Developer |
+| UUID Generator | Generate up to 100 random v4 UUIDs | Generators |
+| SHA-256 Hash Generator | Hash text with SHA-256 | Security |
+| Text Case Converter | Sentence, title, upper, lower, camel, kebab and snake case | Text |
+| Image Compressor | Shrink JPEG, PNG or WebP images to JPEG or WebP, with quality and size options | Images |
+| PDF Merger | Combine PDFs in any order into one file | Documents |
+| QR Generator | Turn text or links into a QR code, downloadable as SVG or PNG | Generators |
 
-Planned tools have a page that says they are not built yet. They are listed on the Tools page but kept out of the homepage's Popular tools.
+A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept out of the homepage's Popular tools.
 
 ## Privacy
 
-All available tools run entirely in the browser; their input is never uploaded. The site includes no analytics SDK. The feedback page only shows the project email address, so nothing is sent unless the visitor writes and sends an email from their own mail application.
+All tools run entirely in the browser; their input and files are never uploaded. The site includes no analytics SDK. The feedback page only shows the project email address, so nothing is sent unless the visitor writes and sends an email from their own mail application.
 
 ## Run locally
 
