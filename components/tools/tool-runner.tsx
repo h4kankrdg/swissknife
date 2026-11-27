@@ -40,6 +40,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/image-compressor').then((m) => m.ImageCompressor),
     { loading: Loading },
   ),
+  'qr-generator': dynamic(
+    () => import('@/components/tools/qr-generator').then((m) => m.QrGenerator),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

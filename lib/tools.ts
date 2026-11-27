@@ -181,9 +181,7 @@ export const TOOLS: Tool[] = [
     aliases: ['qr code', 'make qr', 'generate qr', 'barcode'],
     source: 'official',
     processing: 'local',
-    status: 'planned',
-    plannedNote:
-      'QR generation will happen locally in your browser whenever supported.',
+    status: 'available',
   },
 ]
 
