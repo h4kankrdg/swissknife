@@ -28,9 +28,37 @@ The form on `/feedback` sends email through Resend's API (`app/feedback/actions.
 |---|---|---|
 | `RESEND_API_KEY` | Yes | — (without it, the form asks visitors to email the project address instead) |
 | `FEEDBACK_TO_EMAIL` | No | `theswissknifeproject@gmail.com` |
-| `FEEDBACK_FROM_EMAIL` | No | `Swiss Knife Feedback <onboarding@resend.dev>` |
+| `FEEDBACK_FROM_EMAIL` | No | `Swiss Knife <onboarding@resend.dev>` (also used for admin sign-in emails) |
 
 Resend's shared `onboarding@resend.dev` sender only delivers to the email address of the Resend account owner. To send to any other address, verify a domain in Resend and set `FEEDBACK_FROM_EMAIL` to an address on it. A hidden honeypot field, a minimum fill time and a per-IP rate limit (5 messages per 10 minutes, per server instance) filter out most spam.
+
+## Admin panel
+
+`/admin` lets admins change each tool's name, description and search words without touching code. Changes appear on the site within seconds (the pages are regenerated; no redeploy), every change is kept in a history, and any earlier version, or the original text from `lib/tools.ts`, can be restored. New tool *functionality* is still added in code (see "Adding a tool").
+
+### Setup
+
+1. **Database:** in Vercel, open the project → Storage → Create Database → Neon, and connect it to this project. This sets `DATABASE_URL`.
+2. **Tables:** run [`db/schema.sql`](db/schema.sql) once in the Neon SQL editor. It is safe to run again.
+3. **Environment variables** (Vercel → Settings → Environment Variables), then redeploy:
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `DATABASE_URL` | Yes | Set by step 1. Without it the site uses the built-in text and the admin panel is unavailable. |
+| `ADMIN_EMAILS` | Yes | Comma-separated admin addresses, e.g. `you@example.com`. Removing an address signs it out everywhere. |
+| `RESEND_API_KEY` | Yes | Sends the sign-in emails (see "Feedback form setup"). |
+| `SITE_URL` | No | Origin used in sign-in links. Defaults to the Vercel production domain. |
+
+4. Go to `/admin/login`, enter your admin email, and use the link that arrives.
+
+### How sign-in is secured
+
+- Sign-in is by one-time email link: valid once, for 15 minutes. Opening the link shows a "Sign in" button rather than signing in directly, so email scanners that pre-open links cannot use it up.
+- Links and sessions are random 256-bit values; the database stores only their SHA-256 hashes. Sessions last 7 days in an `HttpOnly`, `Secure`, `SameSite=Lax` `__Host-` cookie, and signing out deletes them server-side.
+- The login form gives the same answer, after the same work, whether or not an address is an admin, and is rate-limited to 5 requests per IP and 3 per address every 15 minutes (using the client IP Vercel provides).
+- Sign-in links always use `SITE_URL`/the production domain, never the request's `Host` header.
+- Every admin page and server action checks the session first; Next.js rejects server actions posted from other sites. Admin pages are `noindex`, cannot be framed, are not cached, and send no referrer.
+- If the database is unreachable, public pages fall back to the built-in text instead of failing.
 
 ## Run locally
 
@@ -60,6 +88,10 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
 | `lib/site.ts` | Site-wide constants such as the GitHub repository URL |
+| `lib/tool-content.ts` | The tool list with admin-edited text from the database applied |
+| `lib/admin-auth.ts` | Admin sign-in links and sessions |
+| `app/admin/` | The admin panel |
+| `db/schema.sql` | Database tables |
 
 ### Adding a tool
 
@@ -67,7 +99,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 2. Create the tool component in `components/tools/`. It should validate its input and show a clear message when the input is invalid.
 3. Register the component in `REGISTRY` in `components/tools/tool-runner.tsx`, using the same `id`.
 
-The tool page at `/tools/<id>`, search, the Tools page and category pages pick up the new tool automatically. A category with no tools is hidden from navigation until a tool is added to it.
+The tool page at `/tools/<id>`, search, the Tools page and category pages pick up the new tool automatically, and it appears in the admin panel for later text changes. A category with no tools is hidden from navigation until a tool is added to it.
 
 ## Contributing
 
