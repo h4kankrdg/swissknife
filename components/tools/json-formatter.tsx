@@ -3,14 +3,24 @@
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary, btnSecondary, btnGhost } from '@/lib/ui'
+import { findJsonDataLoss } from '@/lib/json-check'
+
+const MAX_LISTED = 3
+
+function listSome(items: string[]): string {
+  const shown = items.slice(0, MAX_LISTED).join(', ')
+  return items.length > MAX_LISTED ? `${shown} and ${items.length - MAX_LISTED} more` : shown
+}
 
 export function JsonFormatter() {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [valid, setValid] = useState(false)
+  const [warnings, setWarnings] = useState<string[]>([])
 
   function process(compact: boolean) {
+    setWarnings([])
     if (!input.trim()) {
       setError('Enter some JSON first.')
       setOutput('')
@@ -25,6 +35,26 @@ export function JsonFormatter() {
       setOutput(result)
       setError(null)
       setValid(true)
+
+      // JSON.parse accepts these but changes them; say so instead of
+      // silently returning different data.
+      const loss = findJsonDataLoss(input)
+      const notes: string[] = []
+      if (loss.changedNumbers.length > 0) {
+        notes.push(
+          `Some numbers cannot be stored exactly in a browser and were changed in the result: ${listSome(
+            loss.changedNumbers.map((n) => `${n.original} → ${n.result}`),
+          )}.`,
+        )
+      }
+      if (loss.duplicateKeys.length > 0) {
+        notes.push(
+          `Some keys appear more than once in the same object; only the last value is kept: ${listSome(
+            loss.duplicateKeys.map((k) => JSON.stringify(k)),
+          )}.`,
+        )
+      }
+      setWarnings(notes)
     } catch (e) {
       // Keep the user's input; only report the problem.
       setError(
@@ -37,11 +67,16 @@ export function JsonFormatter() {
     }
   }
 
-  function reset() {
-    setInput('')
+  function clearResult() {
     setOutput('')
     setError(null)
     setValid(false)
+    setWarnings([])
+  }
+
+  function reset() {
+    setInput('')
+    clearResult()
   }
 
   return (
@@ -56,7 +91,10 @@ export function JsonFormatter() {
         <textarea
           id="json-input"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value)
+            clearResult()
+          }}
           spellCheck={false}
           rows={10}
           placeholder='{"hello": "world"}'
@@ -90,6 +128,19 @@ export function JsonFormatter() {
         )}
         {valid && !error && (
           <p className="text-sm font-medium text-success">Valid JSON.</p>
+        )}
+        {warnings.length > 0 && (
+          <div
+            id="json-warning"
+            role="status"
+            className="mt-2 space-y-1 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-foreground"
+          >
+            {warnings.map((w) => (
+              <p key={w}>
+                <span className="font-semibold">Check the result:</span> {w}
+              </p>
+            ))}
+          </div>
         )}
       </div>
 
