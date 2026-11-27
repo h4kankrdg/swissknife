@@ -1,0 +1,57 @@
+'use client'
+
+import dynamic from 'next/dynamic'
+import type { ComponentType } from 'react'
+import { ToolErrorBoundary } from '@/components/tool-error-boundary'
+
+function Loading() {
+  return (
+    <div className="rounded-lg border border-border bg-muted/40 p-8 text-center text-sm text-muted-foreground">
+      Loading tool…
+    </div>
+  )
+}
+
+/**
+ * Each functional tool is loaded on demand so the home page and search
+ * never need to bundle every tool implementation.
+ */
+const REGISTRY: Record<string, ComponentType> = {
+  'json-formatter': dynamic(
+    () => import('@/components/tools/json-formatter').then((m) => m.JsonFormatter),
+    { loading: Loading },
+  ),
+  'uuid-generator': dynamic(
+    () => import('@/components/tools/uuid-generator').then((m) => m.UuidGenerator),
+    { loading: Loading },
+  ),
+  'sha256-hash': dynamic(
+    () => import('@/components/tools/sha256-hash').then((m) => m.Sha256Hash),
+    { loading: Loading },
+  ),
+  'text-case-converter': dynamic(
+    () =>
+      import('@/components/tools/text-case-converter').then(
+        (m) => m.TextCaseConverter,
+      ),
+    { loading: Loading },
+  ),
+}
+
+export function ToolRunner({ toolId }: { toolId: string }) {
+  const Component = REGISTRY[toolId]
+
+  if (!Component) {
+    return (
+      <div className="rounded-lg border border-border bg-muted/40 p-8 text-sm text-muted-foreground">
+        This tool is not available yet.
+      </div>
+    )
+  }
+
+  return (
+    <ToolErrorBoundary>
+      <Component />
+    </ToolErrorBoundary>
+  )
+}

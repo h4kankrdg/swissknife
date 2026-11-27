@@ -1,0 +1,54 @@
+'use client'
+
+import { Component, type ReactNode } from 'react'
+
+interface Props {
+  children: ReactNode
+}
+
+interface State {
+  hasError: boolean
+}
+
+/**
+ * Isolates a tool crash to its own area. If a tool throws, the rest of
+ * Swiss Knife (navigation, footer, other tools) keeps working.
+ */
+export class ToolErrorBoundary extends Component<Props, State> {
+  state: State = { hasError: false }
+
+  static getDerivedStateFromError(): State {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error: unknown) {
+    console.log('[v0] Tool crashed:', error)
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          role="alert"
+          className="rounded-lg border border-border bg-muted/40 p-6"
+        >
+          <p className="text-[15px] font-medium text-foreground">
+            This tool could not load.
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The rest of Swiss Knife is still available. Try reloading this page,
+            or pick another tool.
+          </p>
+          <button
+            type="button"
+            onClick={() => this.setState({ hasError: false })}
+            className="mt-4 inline-flex h-10 items-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted"
+          >
+            Try again
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}

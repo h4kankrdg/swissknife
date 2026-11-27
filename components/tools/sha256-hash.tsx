@@ -1,0 +1,103 @@
+'use client'
+
+import { useState } from 'react'
+import { CopyButton } from '@/components/copy-button'
+import { btnPrimary, btnGhost } from '@/lib/ui'
+
+async function sha256(text: string): Promise<string> {
+  const data = new TextEncoder().encode(text)
+  const digest = await crypto.subtle.digest('SHA-256', data)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+export function Sha256Hash() {
+  const [input, setInput] = useState('')
+  const [hash, setHash] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
+
+  async function generate() {
+    if (!input) {
+      setError('Enter some text to hash.')
+      setHash('')
+      return
+    }
+    setPending(true)
+    setError(null)
+    try {
+      setHash(await sha256(input))
+    } catch {
+      setError('Could not generate a hash in this browser.')
+      setHash('')
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <div className="space-y-5">
+      <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+        This tool hashes <span className="font-medium text-foreground">text</span>,
+        not files, in this version.
+      </p>
+
+      <div>
+        <label
+          htmlFor="hash-input"
+          className="mb-1.5 block text-sm font-medium text-foreground"
+        >
+          Text to hash
+        </label>
+        <textarea
+          id="hash-input"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          rows={6}
+          placeholder="Type or paste text"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? 'hash-error' : undefined}
+          className="w-full rounded-md border border-border bg-card p-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
+        />
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className={btnPrimary} onClick={generate} disabled={pending}>
+          {pending ? 'Generating…' : 'Generate SHA-256'}
+        </button>
+        <button
+          type="button"
+          className={btnGhost}
+          onClick={() => {
+            setInput('')
+            setHash('')
+            setError(null)
+          }}
+        >
+          Reset
+        </button>
+      </div>
+
+      <div aria-live="polite">
+        {error && (
+          <p id="hash-error" role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+      </div>
+
+      {hash && (
+        <div>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="text-sm font-medium text-foreground">SHA-256</span>
+            <CopyButton value={hash} className="h-9 px-3" />
+          </div>
+          <p className="break-all rounded-md border border-border bg-muted/40 p-3 font-mono text-sm text-foreground">
+            {hash}
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}

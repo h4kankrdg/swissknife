@@ -1,0 +1,79 @@
+import type { ProcessingMode } from '@/lib/tools'
+
+function ShieldIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="mt-0.5 shrink-0"
+    >
+      <path
+        d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function InfoIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="mt-0.5 shrink-0"
+    >
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 11v5M12 8h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/**
+ * The processing privacy disclosure shown near the top of every tool.
+ * Uses text + icon (not color alone) so meaning is never color-dependent.
+ */
+export function PrivacyNotice({
+  mode,
+  serverNote,
+}: {
+  mode: ProcessingMode
+  serverNote?: string
+}) {
+  if (mode === 'local') {
+    return (
+      <div
+        role="note"
+        className="flex items-start gap-2 rounded-md border border-success/30 bg-success-surface px-3 py-2.5 text-sm text-success"
+      >
+        <ShieldIcon />
+        <p className="leading-relaxed">
+          <span className="font-semibold">Processed locally</span> — your data
+          stays in your browser. Nothing is uploaded.
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <div
+      role="note"
+      className="flex items-start gap-2 rounded-md border border-info/30 bg-info-surface px-3 py-2.5 text-sm text-info"
+    >
+      <InfoIcon />
+      <p className="leading-relaxed">
+        <span className="font-semibold">Server processing required</span> — your
+        file will be processed temporarily and deleted automatically.
+        {serverNote ? ` ${serverNote}` : ''}
+      </p>
+    </div>
+  )
+}

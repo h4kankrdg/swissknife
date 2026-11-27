@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-surface: var(--success-surface);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-surface: var(--info-surface);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Neutrals */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.235 0.005 285); /* dark charcoal */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0.005 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.235 0.005 285);
+
+  /* Swiss red accent */
+  --primary: oklch(0.552 0.208 27.5);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.968 0.002 285);
+  --secondary-foreground: oklch(0.235 0.005 285);
+  --muted: oklch(0.972 0.002 285);
+  --muted-foreground: oklch(0.505 0.006 285);
+  --accent: oklch(0.968 0.002 285);
+  --accent-foreground: oklch(0.235 0.005 285);
+
+  --destructive: oklch(0.552 0.208 27.5);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.912 0.003 285);
+  --input: oklch(0.912 0.003 285);
+  --ring: oklch(0.552 0.208 27.5);
+
+  /* Positive / privacy (green) */
+  --success: oklch(0.5 0.13 155);
+  --success-foreground: oklch(0.99 0 0);
+  --success-surface: oklch(0.96 0.035 155);
+
+  /* Informational (server processing, blue) */
+  --info: oklch(0.5 0.13 245);
+  --info-foreground: oklch(0.99 0 0);
+  --info-surface: oklch(0.965 0.03 245);
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
