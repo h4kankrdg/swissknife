@@ -216,6 +216,15 @@ export function getToolsByCategory(id: CategoryId): Tool[] {
   return TOOLS.filter((t) => t.category === id)
 }
 
+/**
+ * Categories that contain at least one tool (available or planned), in
+ * CATEGORIES order. Empty categories stay defined but are not linked from
+ * navigation until a tool is added to them.
+ */
+export function getCategoriesWithTools(): Category[] {
+  return CATEGORIES.filter((c) => TOOLS.some((t) => t.category === c.id))
+}
+
 export function getPopularTools(): Tool[] {
   return POPULAR_TOOL_IDS.map((id) => getTool(id)).filter(
     (t): t is Tool => t?.status === 'available',

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { CATEGORIES, TOOLS, type CategoryId } from '@/lib/tools'
+import { TOOLS, getCategoriesWithTools, type CategoryId } from '@/lib/tools'
 import { searchTools } from '@/lib/search'
 import { ToolCard } from '@/components/tool-card'
 import { cn } from '@/lib/utils'
@@ -20,9 +20,7 @@ export function ToolsDirectory() {
   }, [query, filter])
 
   // Only show category chips that actually contain tools.
-  const availableCategories = CATEGORIES.filter((c) =>
-    TOOLS.some((t) => t.category === c.id),
-  )
+  const availableCategories = getCategoriesWithTools()
 
   return (
     <div>
