@@ -2,16 +2,25 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/admin-auth'
 import { getSql } from '@/lib/db'
-import { getTools } from '@/lib/tool-content'
+import { getAllTools, getTools } from '@/lib/tool-content'
 import { signOutAction } from '@/app/admin/actions'
-import { btnGhost } from '@/lib/ui'
+import { btnGhost, btnSecondary } from '@/lib/ui'
 
 export const metadata: Metadata = { title: 'Tools' }
 export const dynamic = 'force-dynamic'
 
+function Badge({ children }: { children: string }) {
+  return (
+    <span className="rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+      {children}
+    </span>
+  )
+}
+
 export default async function AdminHomePage() {
   const admin = await requireAdmin()
-  const tools = await getTools()
+  const [tools, visible] = await Promise.all([getAllTools(), getTools()])
+  const visibleIds = new Set(visible.map((t) => t.id))
   const sql = getSql()
   const edited = new Set(
     sql ? ((await sql`SELECT tool_id FROM tool_content`) as { tool_id: string }[]).map((r) => r.tool_id) : [],
@@ -32,9 +41,13 @@ export default async function AdminHomePage() {
       </div>
 
       <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-        Change a tool&apos;s name, description or search words. Saved changes appear on the site
-        right away, and every change can be undone from the tool&apos;s history.
+        Choose a tool to change its name, description or search words. Saved changes appear on the
+        site right away, and every change can be undone from its history.
       </p>
+
+      <Link href="/admin/display" className={`${btnSecondary} mt-4`}>
+        Hide tools and choose Popular
+      </Link>
 
       <ul className="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
         {tools.map((tool) => (
@@ -47,11 +60,10 @@ export default async function AdminHomePage() {
                 <span className="block text-[15px] font-medium text-foreground">{tool.name}</span>
                 <span className="block text-sm text-muted-foreground">{tool.description}</span>
               </span>
-              {edited.has(tool.id) && (
-                <span className="shrink-0 rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
-                  Edited
-                </span>
-              )}
+              <span className="flex shrink-0 gap-1.5">
+                {!visibleIds.has(tool.id) && <Badge>Hidden</Badge>}
+                {edited.has(tool.id) && <Badge>Edited</Badge>}
+              </span>
             </Link>
           </li>
         ))}

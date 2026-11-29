@@ -20,7 +20,7 @@ export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
   }, [query, filter, allTools])
 
   // Only show category chips that actually contain tools.
-  const availableCategories = getCategoriesWithTools()
+  const availableCategories = getCategoriesWithTools(allTools)
 
   return (
     <div>

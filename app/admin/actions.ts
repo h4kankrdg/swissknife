@@ -6,6 +6,7 @@ import { getSql } from '@/lib/db'
 import { requestLoginLink, requireAdmin, signInWithToken, signOut } from '@/lib/admin-auth'
 import { TOOLS } from '@/lib/tools'
 import { validateToolText, type ToolTextErrors } from '@/lib/tool-text'
+import { validateDisplaySettings, type DisplaySettings } from '@/lib/display-settings'
 
 // Server actions are public endpoints: every action that changes data calls
 // requireAdmin() first. Next.js also rejects actions posted from other origins.
@@ -51,7 +52,7 @@ function knownTool(id: string) {
   return TOOLS.some((t) => t.id === id)
 }
 
-/** Rebuild public pages so the new text shows without a redeploy. */
+/** Rebuild public pages so a change shows without a redeploy. */
 function refreshSite() {
   revalidatePath('/', 'layout')
 }
@@ -129,4 +130,86 @@ async function resetTool(sql: NonNullable<ReturnType<typeof getSql>>, toolId: st
     sql`DELETE FROM tool_content WHERE tool_id = ${toolId}`,
     sql`INSERT INTO tool_content_history (tool_id, action, changed_by) VALUES (${toolId}, 'reset', ${admin})`,
   ])
+}
+
+// ---- Hidden tools and the Popular list ----
+
+type Sql = NonNullable<ReturnType<typeof getSql>>
+
+const TOOL_IDS = TOOLS.map((t) => t.id)
+
+async function writeDisplay(
+  sql: Sql,
+  { hidden, popular }: DisplaySettings,
+  action: 'edit' | 'restore',
+  admin: string,
+) {
+  await sql.transaction([
+    sql`INSERT INTO display_settings (id, hidden, popular, updated_at, updated_by)
+        VALUES (true, ${hidden}::text[], ${popular}::text[], now(), ${admin})
+        ON CONFLICT (id) DO UPDATE SET hidden = EXCLUDED.hidden, popular = EXCLUDED.popular,
+          updated_at = now(), updated_by = EXCLUDED.updated_by`,
+    sql`INSERT INTO display_settings_history (hidden, popular, action, changed_by)
+        VALUES (${hidden}::text[], ${popular}::text[], ${action}, ${admin})`,
+  ])
+}
+
+async function resetDisplay(sql: Sql, admin: string) {
+  await sql.transaction([
+    sql`DELETE FROM display_settings`,
+    sql`INSERT INTO display_settings_history (action, changed_by) VALUES ('reset', ${admin})`,
+  ])
+}
+
+export async function saveDisplayAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin()
+  const sql = getSql()
+  if (!sql) return { status: 'error', message: 'The database is not connected.' }
+
+  const result = validateDisplaySettings(
+    { hidden: formData.getAll('hidden'), popular: formData.getAll('popular') },
+    TOOL_IDS,
+  )
+  if (!result.ok) return { status: 'error', message: result.message }
+
+  await writeDisplay(sql, result.value, 'edit', admin)
+  refreshSite()
+  return { status: 'success', message: 'Saved. The site is updated.' }
+}
+
+export async function restoreDisplayAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin()
+  const historyId = Number(formData.get('historyId'))
+  const sql = getSql()
+  if (!sql || !Number.isSafeInteger(historyId)) return
+
+  const rows = (await sql`
+    SELECT hidden, popular FROM display_settings_history WHERE id = ${historyId}`) as {
+    hidden: string[] | null
+    popular: string[] | null
+  }[]
+  const version = rows[0]
+  if (!version) return
+
+  if (version.hidden === null || version.popular === null) {
+    // That version was the original settings.
+    await resetDisplay(sql, admin)
+  } else {
+    // Check again: tools may have been removed from the code since then.
+    const result = validateDisplaySettings(
+      { hidden: version.hidden, popular: version.popular },
+      TOOL_IDS,
+    )
+    if (!result.ok) return
+    await writeDisplay(sql, result.value, 'restore', admin)
+  }
+  refreshSite()
+}
+
+export async function resetDisplayAction(): Promise<void> {
+  const admin = await requireAdmin()
+  const sql = getSql()
+  if (!sql) return
+  await resetDisplay(sql, admin)
+  refreshSite()
 }

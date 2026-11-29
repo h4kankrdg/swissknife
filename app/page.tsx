@@ -27,26 +27,28 @@ export default async function HomePage() {
       </section>
 
       {/* Popular tools */}
-      <section className="border-t border-border py-10" aria-labelledby="popular-heading">
-        <div className="flex items-end justify-between gap-4">
-          <h2 id="popular-heading" className="text-lg font-semibold text-foreground">
-            Popular tools
-          </h2>
-          <Link
-            href="/tools"
-            className="text-sm font-medium text-primary hover:underline"
-          >
-            All tools
-          </Link>
-        </div>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {popular.map((tool) => (
-            <li key={tool.id}>
-              <ToolCard tool={tool} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {popular.length > 0 && (
+        <section className="border-t border-border py-10" aria-labelledby="popular-heading">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="popular-heading" className="text-lg font-semibold text-foreground">
+              Popular tools
+            </h2>
+            <Link
+              href="/tools"
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              All tools
+            </Link>
+          </div>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {popular.map((tool) => (
+              <li key={tool.id}>
+                <ToolCard tool={tool} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Browse categories */}
       <section className="border-t border-border py-10" aria-labelledby="categories-heading">
@@ -62,7 +64,7 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="mt-4">
-          <CategoryGrid />
+          <CategoryGrid tools={tools} />
         </div>
       </section>
 

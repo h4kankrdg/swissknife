@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { requireAdmin } from '@/lib/admin-auth'
 import { getSql } from '@/lib/db'
-import { getToolById } from '@/lib/tool-content'
+import { getAllTools } from '@/lib/tool-content'
 import { getTool } from '@/lib/tools'
 import { resetToolAction, restoreVersionAction } from '@/app/admin/actions'
 import { ToolEditor } from '@/components/admin/tool-editor'
@@ -27,7 +27,7 @@ export default async function EditToolPage({ params }: { params: Promise<{ id: s
   await requireAdmin()
   const { id } = await params
   const builtIn = getTool(id)
-  const tool = await getToolById(id)
+  const tool = (await getAllTools()).find((t) => t.id === id)
   if (!builtIn || !tool) notFound()
 
   const sql = getSql()

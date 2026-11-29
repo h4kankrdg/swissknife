@@ -34,7 +34,13 @@ Resend's shared `onboarding@resend.dev` sender only delivers to the email addres
 
 ## Admin panel
 
-`/admin` lets admins change each tool's name, description and search words without touching code. Changes appear on the site within seconds (the pages are regenerated; no redeploy), every change is kept in a history, and any earlier version, or the original text from `lib/tools.ts`, can be restored. New tool *functionality* is still added in code (see "Adding a tool").
+`/admin` lets admins do the following without touching code:
+
+- **Edit a tool's text:** its name, description and search words.
+- **Hide or show tools** (`/admin/display`): a hidden tool disappears from the homepage, search, lists, categories and category counts, and its page returns 404. A category whose tools are all hidden is not listed. Nothing is deleted, and at least one tool must stay visible. A page someone already has open keeps working until they reload it.
+- **Choose the Popular tools** (`/admin/display`): which tools appear on the homepage, and in what order. A hidden Popular tool returns to its place when shown again. Once an admin has saved a Popular list, new tools are not added to it automatically.
+
+Changes appear on the site within seconds (the pages are regenerated; no redeploy), every change is kept in a history, and any earlier version, or the original text and settings from `lib/tools.ts`, can be restored. New tool *functionality* is still added in code (see "Adding a tool").
 
 ### Setup
 
@@ -58,7 +64,7 @@ Resend's shared `onboarding@resend.dev` sender only delivers to the email addres
 - The login form gives the same answer, after the same work, whether or not an address is an admin, and is rate-limited to 5 requests per IP and 3 per address every 15 minutes (using the client IP Vercel provides).
 - Sign-in links always use `SITE_URL`/the production domain, never the request's `Host` header.
 - Every admin page and server action checks the session first; Next.js rejects server actions posted from other sites. Admin pages are `noindex`, cannot be framed, are not cached, and send no referrer.
-- If the database is unreachable, public pages fall back to the built-in text instead of failing.
+- If the database is unreachable while pages are being built, each read is tried three times, then the built-in text and settings are used instead of failing. **Hidden tools are visible on pages built that way** until the next successful admin save or redeploy. To take a tool down for certain, remove its entry from `TOOLS` in `lib/tools.ts` and deploy. The visibility page never uses this fallback, so saving from it cannot unhide tools by accident.
 
 ## Run locally
 
@@ -88,7 +94,8 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
 | `lib/site.ts` | Site-wide constants such as the GitHub repository URL |
-| `lib/tool-content.ts` | The tool list with admin-edited text from the database applied |
+| `lib/tool-content.ts` | The tools to show, with admin changes from the database applied. Public pages use `getTools()`, which leaves out hidden tools |
+| `lib/display-settings.ts` | Rules for hidden and Popular tools |
 | `lib/admin-auth.ts` | Admin sign-in links and sessions |
 | `app/admin/` | The admin panel |
 | `db/schema.sql` | Database tables |

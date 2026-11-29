@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getCategoriesWithTools, getToolsByCategory, type Tool } from '@/lib/tools'
+import { getCategoriesWithTools, type Tool } from '@/lib/tools'
+import { getTools } from '@/lib/tool-content'
 
 export const metadata: Metadata = {
   title: 'Categories',
@@ -18,7 +19,9 @@ function countLabel(tools: Tool[]): string {
   return `${plural(available, 'tool')} · ${planned} planned`
 }
 
-export default function CategoriesPage() {
+export default async function CategoriesPage() {
+  const allTools = await getTools()
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 md:py-10">
       <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -29,8 +32,8 @@ export default function CategoriesPage() {
       </p>
 
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {getCategoriesWithTools().map((category) => {
-          const tools = getToolsByCategory(category.id)
+        {getCategoriesWithTools(allTools).map((category) => {
+          const tools = allTools.filter((t) => t.category === category.id)
           return (
             <li key={category.id}>
               <Link

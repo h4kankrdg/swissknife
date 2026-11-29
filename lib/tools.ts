@@ -184,8 +184,8 @@ export const TOOLS: Tool[] = [
 ]
 
 /**
- * IDs shown in the "Popular tools" section of the homepage, in order.
- * Only tools with status 'available' are shown; planned tools listed here
+ * Default "Popular tools" on the homepage, in order. Admins can replace
+ * this list in the admin panel. Only tools with status 'available' are shown; planned tools listed here
  * appear automatically once they are built.
  */
 export const POPULAR_TOOL_IDS = [
@@ -206,15 +206,11 @@ export function getCategory(id: string): Category | undefined {
   return CATEGORIES.find((c) => c.id === id)
 }
 
-export function getToolsByCategory(id: CategoryId): Tool[] {
-  return TOOLS.filter((t) => t.category === id)
-}
-
 /**
- * Categories that contain at least one tool (available or planned), in
- * CATEGORIES order. Empty categories stay defined but are not linked from
- * navigation until a tool is added to them.
+ * Categories that contain at least one of the given tools, in CATEGORIES
+ * order. Pass the visible tools, so a category whose tools are all hidden
+ * is not linked from navigation. Empty categories stay defined.
  */
-export function getCategoriesWithTools(): Category[] {
-  return CATEGORIES.filter((c) => TOOLS.some((t) => t.category === c.id))
+export function getCategoriesWithTools(tools: Tool[]): Category[] {
+  return CATEGORIES.filter((c) => tools.some((t) => t.category === c.id))
 }

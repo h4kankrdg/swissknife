@@ -1,11 +1,17 @@
 import Link from 'next/link'
-import { getCategoriesWithTools, getToolsByCategory } from '@/lib/tools'
+import { getCategoriesWithTools, type Tool } from '@/lib/tools'
 
-export function CategoryGrid({ showCounts = false }: { showCounts?: boolean }) {
+export function CategoryGrid({
+  tools,
+  showCounts = false,
+}: {
+  tools: Tool[]
+  showCounts?: boolean
+}) {
   return (
     <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-      {getCategoriesWithTools().map((category) => {
-        const count = getToolsByCategory(category.id).length
+      {getCategoriesWithTools(tools).map((category) => {
+        const count = tools.filter((t) => t.category === category.id).length
         return (
           <li key={category.id}>
             <Link
