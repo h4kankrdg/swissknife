@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import { DonateLink } from '@/components/donate-link'
+import { DONATION_URL, FOUNDER_URL } from '@/lib/site'
+import { btnPrimary } from '@/lib/ui'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -43,8 +46,11 @@ export default function AboutPage() {
       <div className="mt-8 space-y-8">
         <Section id="story" title="Our story">
           <p>
-            The Swiss Knife Project was founded by Hakan Karadağ in Istanbul,
-            Turkey. The idea was simple: make things simpler, not more
+            The Swiss Knife Project was founded by{' '}
+            <a href={FOUNDER_URL} className="text-primary hover:underline">
+              Hakan Karadağ
+            </a>{' '}
+            in Istanbul, Turkey. The idea was simple: make things simpler, not more
             complicated.
           </p>
         </Section>
@@ -71,9 +77,19 @@ export default function AboutPage() {
 
         <Section id="support" title="Optional support">
           <p>
-            Buy the community a coffee if you want to help improve Swiss Knife. If
-            you do not want to donate, use Swiss Knife anyway.
+            {DONATION_URL
+              ? 'Buy us a coffee if you want to help improve Swiss Knife. If you do not want to donate, use Swiss Knife anyway.'
+              : 'Donations are not open yet. When they are, you will be able to buy us a coffee here.'}
           </p>
+          {DONATION_URL && (
+            <>
+              <DonateLink className={btnPrimary} />
+              <p>
+                This opens Buy Me a Coffee, which handles the payment. Swiss Knife
+                never sees your card details.
+              </p>
+            </>
+          )}
           <p className="font-medium text-foreground">
             Donations never unlock features or privileges.
           </p>

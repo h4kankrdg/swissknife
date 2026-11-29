@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { DONATION_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Privacy',
@@ -46,6 +47,14 @@ export default function PrivacyPage() {
             Knife does not store them in a database. You can instead email the
             project address directly from your own email application. Do not
             include passwords, private files, or sensitive content.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-xl font-semibold text-foreground">Donations</h2>
+          <p className="mt-2">
+            {DONATION_URL
+              ? 'Donations are optional and made on Buy Me a Coffee, a separate service with its own privacy policy. Swiss Knife never receives your card details. Buy Me a Coffee may share other details with the project, such as your name, email address, message and amount. Nothing is loaded from Buy Me a Coffee unless you open its link.'
+              : 'Donations are not open yet, so Swiss Knife does not collect any donation information.'}
           </p>
         </section>
         <section>

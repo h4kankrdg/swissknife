@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Logo } from '@/components/logo'
-import { GITHUB_URL } from '@/lib/site'
+import { DonateLink } from '@/components/donate-link'
+import { DONATION_URL, GITHUB_URL } from '@/lib/site'
 
 const CONTACT_EMAIL = 'theswissknifeproject@gmail.com'
 
@@ -33,6 +34,11 @@ export function SiteFooter() {
                 Documentation
               </Link>
             </li>
+            {DONATION_URL && (
+              <li>
+                <DonateLink className="text-muted-foreground hover:text-primary hover:underline" />
+              </li>
+            )}
           </ul>
         </nav>
 

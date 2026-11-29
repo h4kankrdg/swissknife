@@ -20,6 +20,7 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | CSV / JSON Converter | Convert in both directions, with comma, semicolon or tab separators | Data |
 | Word Counter | Count words, characters, sentences and paragraphs, and estimate reading time | Text |
 | Password Generator | Create random passwords with the browser's secure random generator | Security |
+| Fancy Text Generator | Show text in 104 copyable Unicode styles, including Turkish letters | Text |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept out of the homepage's Popular tools.
@@ -39,6 +40,10 @@ The form on `/feedback` sends email through Resend's API (`app/feedback/actions.
 | `FEEDBACK_FROM_EMAIL` | No | `Swiss Knife <onboarding@resend.dev>` (also used for admin sign-in emails) |
 
 Resend's shared `onboarding@resend.dev` sender only delivers to the email address of the Resend account owner. To send to any other address, verify a domain in Resend and set `FEEDBACK_FROM_EMAIL` to an address on it. A hidden honeypot field, a minimum fill time and a per-IP rate limit (5 messages per 10 minutes, per server instance) filter out most spam.
+
+## Donations
+
+Set `DONATION_URL` in `lib/site.ts` to the project's Buy Me a Coffee page. This shows a "Buy us a coffee" button on the About page and a link in the footer, and updates the text on the About and Privacy pages. While it is `null`, the site says donations are not open yet. Payments happen on Buy Me a Coffee, and none of its code is loaded on this site.
 
 ## Admin panel
 
@@ -101,7 +106,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
-| `lib/site.ts` | Site-wide constants such as the GitHub repository URL |
+| `lib/site.ts` | Site-wide constants such as the GitHub and donation links |
 | `lib/tool-content.ts` | The tools to show, with admin changes from the database applied. Public pages use `getTools()`, which leaves out hidden tools |
 | `lib/display-settings.ts` | Rules for hidden and Popular tools |
 | `lib/admin-auth.ts` | Admin sign-in links and sessions |
