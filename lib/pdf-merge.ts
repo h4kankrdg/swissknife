@@ -43,6 +43,14 @@ export async function countPdfPages(input: PdfInput): Promise<number> {
   return (await loadPdf(input)).getPageCount()
 }
 
+/** Copy the given pages (zero-based, in that order) into a new PDF. */
+export async function extractPdfPages(input: PdfInput, pages: number[]): Promise<Uint8Array> {
+  const source = await loadPdf(input)
+  const result = await PDFDocument.create()
+  for (const page of await result.copyPages(source, pages)) result.addPage(page)
+  return result.save()
+}
+
 /** Merge the PDFs in the given order into one document. */
 export async function mergePdfs(inputs: PdfInput[]): Promise<Uint8Array> {
   const merged = await PDFDocument.create()

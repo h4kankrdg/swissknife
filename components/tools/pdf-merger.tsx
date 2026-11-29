@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { FilePicker } from '@/components/file-picker'
+import { moveItem, OrderedFileList } from '@/components/ordered-file-list'
 import { btnPrimary, btnGhost } from '@/lib/ui'
 import { formatBytes } from '@/lib/format'
 import { countPdfPages, mergePdfs, PdfFileError } from '@/lib/pdf-merge'
@@ -21,9 +22,6 @@ interface Result {
   pages: number
   files: number
 }
-
-const iconBtn =
-  'inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-40'
 
 export function PdfMerger() {
   const [items, setItems] = useState<Item[]>([])
@@ -76,14 +74,9 @@ export function PdfMerger() {
     setBusy(null)
   }
 
-  function move(index: number, delta: number) {
+  function move(index: number, delta: -1 | 1) {
     setResult(null)
-    setItems((prev) => {
-      const next = [...prev]
-      const [item] = next.splice(index, 1)
-      next.splice(index + delta, 0, item)
-      return next
-    })
+    setItems((prev) => moveItem(prev, index, delta))
   }
 
   function remove(id: number) {
@@ -140,59 +133,16 @@ export function PdfMerger() {
             Merge order ({items.length} {items.length === 1 ? 'file' : 'files'}, {totalPages}{' '}
             {totalPages === 1 ? 'page' : 'pages'})
           </h2>
-          <ol className="space-y-2">
-            {items.map((item, index) => (
-              <li
-                key={item.id}
-                className="flex items-center gap-3 rounded-md border border-border bg-card px-3 py-2"
-              >
-                <span className="w-6 shrink-0 text-right text-sm text-muted-foreground">{index + 1}.</span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-foreground" title={item.file.name}>
-                    {item.file.name}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {item.pages} {item.pages === 1 ? 'page' : 'pages'} · {formatBytes(item.file.size)}
-                  </p>
-                </div>
-                <div className="flex shrink-0 gap-1">
-                  <button
-                    type="button"
-                    className={iconBtn}
-                    onClick={() => move(index, -1)}
-                    disabled={index === 0 || busy !== null}
-                    aria-label={`Move ${item.file.name} up`}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    className={iconBtn}
-                    onClick={() => move(index, 1)}
-                    disabled={index === items.length - 1 || busy !== null}
-                    aria-label={`Move ${item.file.name} down`}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    className={iconBtn}
-                    onClick={() => remove(item.id)}
-                    disabled={busy !== null}
-                    aria-label={`Remove ${item.file.name}`}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <OrderedFileList
+            items={items.map(({ id, file, pages }) => ({
+              id,
+              name: file.name,
+              detail: `${pages} ${pages === 1 ? 'page' : 'pages'} · ${formatBytes(file.size)}`,
+            }))}
+            disabled={busy !== null}
+            onMove={move}
+            onRemove={remove}
+          />
         </div>
       )}
 

@@ -48,6 +48,38 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/pdf-merger').then((m) => m.PdfMerger),
     { loading: Loading },
   ),
+  'pdf-splitter': dynamic(
+    () => import('@/components/tools/pdf-splitter').then((m) => m.PdfSplitter),
+    { loading: Loading },
+  ),
+  'images-to-pdf': dynamic(
+    () => import('@/components/tools/images-to-pdf').then((m) => m.ImagesToPdf),
+    { loading: Loading },
+  ),
+  'audio-cutter': dynamic(
+    () => import('@/components/tools/audio-cutter').then((m) => m.AudioCutter),
+    { loading: Loading },
+  ),
+  'screen-recorder': dynamic(
+    () => import('@/components/tools/screen-recorder').then((m) => m.ScreenRecorder),
+    { loading: Loading },
+  ),
+  'csv-json-converter': dynamic(
+    () => import('@/components/tools/csv-json-converter').then((m) => m.CsvJsonConverter),
+    { loading: Loading },
+  ),
+  'word-counter': dynamic(
+    () => import('@/components/tools/word-counter').then((m) => m.WordCounter),
+    { loading: Loading },
+  ),
+  'password-generator': dynamic(
+    () => import('@/components/tools/password-generator').then((m) => m.PasswordGenerator),
+    { loading: Loading },
+  ),
+  'unit-converter': dynamic(
+    () => import('@/components/tools/unit-converter').then((m) => m.UnitConverter),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

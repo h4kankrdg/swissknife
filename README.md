@@ -13,6 +13,14 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Image Compressor | Shrink JPEG, PNG or WebP images to JPEG or WebP, with quality and size options | Images |
 | PDF Merger | Combine PDFs in any order into one file | Documents |
 | QR Generator | Turn text or links into a QR code, downloadable as SVG or PNG | Generators |
+| PDF Splitter | Save chosen pages of a PDF, in any order, as a new PDF | Documents |
+| Images to PDF | Turn JPEG, PNG and WebP images into one PDF | Documents |
+| Audio Cutter | Cut audio, or save the sound from a video, as a WAV file (files up to 15 minutes) | Audio |
+| Screen Recorder | Record a screen, window or tab, with an optional microphone (computers only) | Video |
+| CSV / JSON Converter | Convert in both directions, with comma, semicolon or tab separators | Data |
+| Word Counter | Count words, characters, sentences and paragraphs, and estimate reading time | Text |
+| Password Generator | Create random passwords with the browser's secure random generator | Security |
+| Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept out of the homepage's Popular tools.
 

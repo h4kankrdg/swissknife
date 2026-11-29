@@ -10,3 +10,7 @@ export const btnPrimary = `${btnBase} bg-primary text-primary-foreground hover:b
 export const btnSecondary = `${btnBase} border border-border bg-background text-foreground hover:bg-muted`
 
 export const btnGhost = `${btnBase} text-foreground hover:bg-muted`
+
+/** Shared look for inputs, selects and text areas; add a height and width. */
+export const fieldBase =
+  'rounded-md border border-border bg-card px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20'
