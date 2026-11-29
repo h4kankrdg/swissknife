@@ -6,7 +6,7 @@ export const FOUNDER_URL = 'https://github.com/h4kankrdg'
 
 /**
  * The project's Buy Me a Coffee page, such as https://buymeacoffee.com/name.
- * While this is null, the site shows no donation buttons and says that
- * donations are not open yet. Check the address carefully: donations go there.
+ * While this is null, the site shows no donation buttons, and the About
+ * page asks for a GitHub star instead. Check the address carefully: donations go there.
  */
 export const DONATION_URL: string | null = null

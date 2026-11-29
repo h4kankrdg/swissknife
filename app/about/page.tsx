@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { DonateLink } from '@/components/donate-link'
-import { DONATION_URL, FOUNDER_URL } from '@/lib/site'
+import { DONATION_URL, FOUNDER_URL, GITHUB_URL } from '@/lib/site'
 import { btnPrimary } from '@/lib/ui'
 
 export const metadata: Metadata = {
@@ -77,9 +77,17 @@ export default function AboutPage() {
 
         <Section id="support" title="Optional support">
           <p>
-            {DONATION_URL
-              ? 'Buy us a coffee if you want to help improve Swiss Knife. If you do not want to donate, use Swiss Knife anyway.'
-              : 'Donations are not open yet. When they are, you will be able to buy us a coffee here.'}
+            {DONATION_URL ? (
+              'Buy us a coffee if you want to help improve Swiss Knife. If you do not want to donate, use Swiss Knife anyway.'
+            ) : (
+              <>
+                No donation needed for now, but{' '}
+                <a href={GITHUB_URL} className="text-primary hover:underline">
+                  a star on GitHub
+                </a>{' '}
+                would help!
+              </>
+            )}
           </p>
           {DONATION_URL && (
             <>

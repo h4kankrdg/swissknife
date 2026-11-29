@@ -43,7 +43,7 @@ Resend's shared `onboarding@resend.dev` sender only delivers to the email addres
 
 ## Donations
 
-Set `DONATION_URL` in `lib/site.ts` to the project's Buy Me a Coffee page. This shows a "Buy us a coffee" button on the About page and a link in the footer, and updates the text on the About and Privacy pages. While it is `null`, the site says donations are not open yet. Payments happen on Buy Me a Coffee, and none of its code is loaded on this site.
+Set `DONATION_URL` in `lib/site.ts` to the project's Buy Me a Coffee page. This shows a "Buy us a coffee" button on the About page and a link in the footer, and updates the text on the About and Privacy pages. While it is `null`, the About page asks for a GitHub star instead, and the Privacy page says donations are not open yet. Payments happen on Buy Me a Coffee, and none of its code is loaded on this site.
 
 ## Admin panel
 
