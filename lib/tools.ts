@@ -329,6 +329,32 @@ export const TOOLS: Tool[] = [
     processing: 'local',
     status: 'available',
   },
+  {
+    id: 'fancy-text-generator',
+    name: 'Fancy Text Generator',
+    description: 'See your text in over 100 fancy styles you can copy and paste.',
+    category: 'text',
+    aliases: [
+      'fancy fonts',
+      'font generator',
+      'font tester',
+      'instagram fonts',
+      'discord fonts',
+      'cool text',
+      'bold text',
+      'cursive text',
+      'gothic text',
+      'bubble text',
+      'small caps',
+      'upside down text',
+      'strikethrough text',
+      'unicode text',
+      'nickname generator',
+    ],
+    source: 'official',
+    processing: 'local',
+    status: 'available',
+  },
 ]
 
 /**

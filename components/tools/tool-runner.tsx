@@ -80,6 +80,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/unit-converter').then((m) => m.UnitConverter),
     { loading: Loading },
   ),
+  'fancy-text-generator': dynamic(
+    () => import('@/components/tools/fancy-text-generator').then((m) => m.FancyTextGenerator),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

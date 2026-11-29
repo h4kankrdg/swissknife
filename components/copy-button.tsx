@@ -6,11 +6,14 @@ import { cn } from '@/lib/utils'
 export function CopyButton({
   value,
   label = 'Copy result',
+  itemName,
   disabled,
   className,
 }: {
   value: string
   label?: string
+  /** Says what is copied, for screen readers, when a page has many copy buttons. */
+  itemName?: string
   disabled?: boolean
   className?: string
 }) {
@@ -60,6 +63,7 @@ export function CopyButton({
         </svg>
       )}
       {copied ? 'Copied' : status === 'failed' ? 'Copy failed' : label}
+      {itemName && <span className="sr-only">{` ${itemName}`}</span>}
       <span aria-live="polite" className="sr-only">
         {copied
           ? 'Copied to clipboard'
