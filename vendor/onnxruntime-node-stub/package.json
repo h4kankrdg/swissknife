@@ -1,0 +1,7 @@
+{
+  "name": "onnxruntime-node",
+  "version": "1.30.0",
+  "description": "Empty stand-in. The AI tools only run in the browser, so the real 288 MB server package is never used.",
+  "private": true,
+  "main": "index.js"
+}

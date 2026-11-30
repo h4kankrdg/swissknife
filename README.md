@@ -21,13 +21,29 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Word Counter | Count words, characters, sentences and paragraphs, and estimate reading time | Text |
 | Password Generator | Create random passwords with the browser's secure random generator | Security |
 | Fancy Text Generator | Show text in 104 copyable Unicode styles, including Turkish letters | Text |
+| Background Remover | Cut out the subject of a photo with AI, as a PNG with a transparent or colored background | Images |
+| Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept out of the homepage's Popular tools.
 
 ## Privacy
 
-All tools run entirely in the browser; their input and files are never uploaded. The site includes no analytics SDK. The only thing sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
+All tools run entirely in the browser; their input and files are never uploaded. The AI tools download their models from Hugging Face when first used (see "AI tools"). The site includes no analytics SDK. The only tool or form input sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
+
+## AI tools
+
+The Background Remover and Transcriber run in web workers (`workers/`) with [Transformers.js](https://github.com/huggingface/transformers.js) and ONNX Runtime Web.
+
+- **Models:** ORMBG (84 MB with a graphics card, 42 MB without), Whisper small (204 or 240 MB) and Whisper base (93 or 76 MB). Their Hugging Face pages say they use Apache-2.0. The browser downloads them from Hugging Face, pinned to exact revisions, when a visitor starts the tool, and normally caches them.
+- **Engine:** its code and WebAssembly (26 MB) are served by this site, not a CDN. This means no other site's code can run here, where the admin panel also lives.
+- **Graphics card or processor:** the tools use WebGPU when the browser supports 16-bit numbers on it (`shader-f16`), and the processor otherwise. If the graphics card fails, the tool switches to the processor. With a graphics card, Whisper still runs its decoder on the processor, which was faster in tests of Whisper small.
+- **Errors:** after an engine error, ONNX Runtime can repeat the same error for every later run, so the page always starts a new worker.
+- **Languages:** Transformers.js cannot detect the spoken language and assumes English, so visitors must choose one.
+- **Long recordings:** `lib/transcriber.ts` goes through a recording in order, 30 seconds at a time. If the last sentence is cut off, the next part starts again from the beginning of that sentence. Overlapping parts repeated text in tests. If the model gets stuck repeating a phrase, it tries again from just before the repeats. If that can't help, it keeps at most three copies of the phrase.
+- **Install size:** Transformers.js depends on `onnxruntime-node` (288 MB), which only works on servers. `package.json` replaces it with the empty package in `vendor/onnxruntime-node-stub`. Keep its version the same as the one Transformers.js asks for.
+
+When you change packages or models, update the sizes in `lib/background-remover.ts` and `lib/transcriber-models.ts`, and run `node scripts/third-party-notices.mjs` to update `public/third-party-notices.txt`. ONNX Runtime's npm packages don't include notices for the components inside its engine, so those still need to be added.
 
 ## Feedback form setup
 
@@ -105,6 +121,9 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `components/` | Shared UI: header, footer, tool cards, search, privacy notices |
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
+| `workers/` | Web workers that run the AI models, and `engine.ts`, which sets up the engine |
+| `vendor/` | An empty stand-in for a large server-only package (see "AI tools") |
+| `scripts/third-party-notices.mjs` | Creates the third-party licence notices |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
 | `lib/site.ts` | Site-wide constants such as the GitHub and donation links |
 | `lib/tool-content.ts` | The tools to show, with admin changes from the database applied. Public pages use `getTools()`, which leaves out hidden tools |
@@ -117,7 +136,8 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
 1. Add an entry to `TOOLS` in `lib/tools.ts` with `status: 'available'`, a category, and search aliases.
 2. Create the tool component in `components/tools/`. It should validate its input and show a clear message when the input is invalid.
-3. Register the component in `REGISTRY` in `components/tools/tool-runner.tsx`, using the same `id`.
+3. If the tool downloads an AI model, set `usesAiModel: true` so its page says where the model comes from.
+4. Register the component in `REGISTRY` in `components/tools/tool-runner.tsx`, using the same `id`.
 
 The tool page at `/tools/<id>`, search, the Tools page and category pages pick up the new tool automatically, and it appears in the admin panel for later text changes. A category with no tools is hidden from navigation until a tool is added to it.
 

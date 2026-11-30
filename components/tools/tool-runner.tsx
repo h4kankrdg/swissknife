@@ -84,6 +84,14 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/fancy-text-generator').then((m) => m.FancyTextGenerator),
     { loading: Loading },
   ),
+  'background-remover': dynamic(
+    () => import('@/components/tools/background-remover').then((m) => m.BackgroundRemover),
+    { loading: Loading },
+  ),
+  transcriber: dynamic(
+    () => import('@/components/tools/transcriber').then((m) => m.Transcriber),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

@@ -8,9 +8,11 @@
     "start": "next start"
   },
   "dependencies": {
+    "@huggingface/transformers": "4.3.2",
     "@neondatabase/serverless": "^1.2.2",
     "clsx": "^2.1.1",
     "next": "16.4.6",
+    "onnxruntime-node": "file:./vendor/onnxruntime-node-stub",
     "pdf-lib": "^1.17.1",
     "qrcode-generator": "^2.0.4",
     "react": "^19",
@@ -26,5 +28,8 @@
     "postcss": "^8.5",
     "tailwindcss": "^4.3.3",
     "typescript": "5.7.3"
+  },
+  "overrides": {
+    "onnxruntime-node": "$onnxruntime-node"
   }
 }

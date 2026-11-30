@@ -43,9 +43,11 @@ function InfoIcon() {
  */
 export function PrivacyNotice({
   mode,
+  usesAiModel = false,
   serverNote,
 }: {
   mode: ProcessingMode
+  usesAiModel?: boolean
   serverNote?: string
 }) {
   if (mode === 'local') {
@@ -58,6 +60,8 @@ export function PrivacyNotice({
         <p className="leading-relaxed">
           <span className="font-semibold">Processed locally</span> — your data
           stays in your browser. Nothing is uploaded.
+          {usesAiModel &&
+            ' The AI model is downloaded from Hugging Face, which can see your IP address but not your files.'}
         </p>
       </div>
     )

@@ -22,6 +22,22 @@ export default function LicensePage() {
           assume this source code is released under a specific open-source license.
         </p>
       </div>
+
+      <section className="mt-8 text-[15px] leading-relaxed text-muted-foreground">
+        <h2 className="text-xl font-semibold text-foreground">Software and AI models we use</h2>
+        <p className="mt-2">
+          Swiss Knife is built with open-source software, and its AI tools use
+          openly licensed models: ORMBG by schirrmacher for the Background
+          Remover, and Whisper by OpenAI for the Transcriber. These projects do
+          not run or endorse Swiss Knife.
+        </p>
+        <a
+          href="/third-party-notices.txt"
+          className="mt-3 inline-block font-medium text-primary hover:underline"
+        >
+          Read the third-party notices
+        </a>
+      </section>
     </div>
   )
 }

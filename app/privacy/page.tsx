@@ -25,6 +25,20 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section>
+          <h2 className="text-xl font-semibold text-foreground">AI tools</h2>
+          <p className="mt-2">
+            The Background Remover and the Audio &amp; Video Transcriber run their
+            AI on your device. Your photos, recordings and results are not
+            uploaded. The first time you use one, your browser downloads its AI
+            model from Hugging Face, a separate service with its own privacy
+            policy. Like any website, Hugging Face can see your IP address,
+            browser details and which model you download, but not your files.
+            The download starts only when you press the tool&apos;s button. The
+            code that runs the models comes from this site. Your browser may keep
+            the models for next time. Clearing this site&apos;s data removes them.
+          </p>
+        </section>
+        <section>
           <h2 className="text-xl font-semibold text-foreground">No account required</h2>
           <p className="mt-2">
             You do not need to create an account to use Swiss Knife tools. The site

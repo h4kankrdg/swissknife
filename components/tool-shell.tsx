@@ -44,7 +44,7 @@ export function ToolShell({ tool, children }: { tool: Tool; children: ReactNode 
       </p>
 
       <div className="mt-4">
-        <PrivacyNotice mode={tool.processing} />
+        <PrivacyNotice mode={tool.processing} usesAiModel={tool.usesAiModel} />
       </div>
 
       <div className="mt-6">{children}</div>

@@ -27,7 +27,9 @@ export default function DocumentationPage() {
           <p className="mt-2">
             No account is required. Each tool clearly says whether it processes
             input locally in your browser or requires server processing. Current
-            available tools process input locally.
+            available tools process input locally. The AI tools also download a
+            model from Hugging Face the first time you use them, and say so on
+            their pages.
           </p>
         </section>
         <section>

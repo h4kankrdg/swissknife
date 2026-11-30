@@ -31,6 +31,8 @@ export interface Tool {
   source: ToolSource
   processing: ProcessingMode
   status: ToolStatus
+  /** The tool downloads an AI model from Hugging Face, which its page must say. */
+  usesAiModel?: boolean
   /** Short note shown on planned tool pages. */
   plannedNote?: string
 }
@@ -43,7 +45,11 @@ export const CATEGORIES: Category[] = [
     description: 'Merge, split, and convert documents.',
   },
   { id: 'images', name: 'Images', description: 'Resize, compress, and convert images.' },
-  { id: 'audio', name: 'Audio', description: 'Cut audio and save the sound from videos.' },
+  {
+    id: 'audio',
+    name: 'Audio',
+    description: 'Cut audio, save the sound from videos, and turn speech into text.',
+  },
   { id: 'video', name: 'Video', description: 'Record video.' },
   {
     id: 'developer',
@@ -354,6 +360,58 @@ export const TOOLS: Tool[] = [
     source: 'official',
     processing: 'local',
     status: 'available',
+  },
+  {
+    id: 'background-remover',
+    name: 'Background Remover',
+    description: 'Cut out people, pets and objects, and save them as a transparent PNG.',
+    category: 'images',
+    aliases: [
+      'remove background',
+      'bg remover',
+      'transparent background',
+      'transparent png',
+      'cut out image',
+      'cutout',
+      'photo background',
+      'change background',
+      'white background',
+      'product photo',
+      'profile picture',
+      'ai',
+    ],
+    source: 'official',
+    processing: 'local',
+    status: 'available',
+    usesAiModel: true,
+  },
+  {
+    id: 'transcriber',
+    name: 'Audio & Video Transcriber',
+    description: 'Turn speech in MP3, MP4 and other files into text or subtitles, in 57 languages.',
+    category: 'audio',
+    aliases: [
+      'transcribe',
+      'transcription',
+      'transcript',
+      'speech to text',
+      'audio to text',
+      'video to text',
+      'mp3 to text',
+      'mp4 to text',
+      'subtitle generator',
+      'srt',
+      'vtt',
+      'captions',
+      'turkish transcription',
+      'voice notes',
+      'whisper',
+      'ai',
+    ],
+    source: 'official',
+    processing: 'local',
+    status: 'available',
+    usesAiModel: true,
   },
 ]
 
