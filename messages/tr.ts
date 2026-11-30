@@ -395,8 +395,6 @@ const messages: Messages = {
   'Donations are not open yet, so Swiss Knife does not collect any donation information.': 'Bağışlar henüz açık değil. Bu yüzden Swiss Knife bağışlarla ilgili hiçbir bilgi toplamaz.',
   'Future server tools': 'Gelecekteki sunucu araçları',
   'If a future tool needs server processing, Swiss Knife will disclose that before input is provided and explain why, the applicable limits, and temporary retention/deletion behavior.': 'İleride bir aracın sunucuda işlem yapması gerekirse Swiss Knife, siz veri girmeden önce bunu bildirir. Nedenini, sınırları, verilerin geçici olarak nasıl saklanacağını ve nasıl silineceğini açıklar.',
-  'Swiss Knife — Useful tools. One place.': 'Swiss Knife — Kullanışlı araçlar. Tek yerde.',
-  'Swiss Knife is a free, open-source, local-first collection of useful tools that make complicated things simple. No accounts. No ads. No paywalls.': 'Swiss Knife; karmaşık işleri basitleştiren, ücretsiz ve açık kaynaklı bir araç koleksiyonudur. Mümkün olduğunda cihazınızda çalışır. Hesap yok. Reklam yok. Ödeme duvarı yok.',
   Planned: 'Planlanıyor',
   Experimental: 'Deneysel',
   Disabled: 'Devre dışı',
@@ -1003,6 +1001,12 @@ const messages: Messages = {
   'Details saved with parts of the PDF': "PDF'nin bölümleriyle kaydedilen bilgiler",
   'Photos in the PDF with hidden data': "PDF'de gizli veri içeren fotoğraflar",
   'Unused parts, which can include deleted content': 'Silinmiş içerik de bulunabilen, kullanılmayan bölümler',
+  'Swiss Knife — Free Online Tools, No Sign-Up': 'Swiss Knife — Ücretsiz Online Araçlar, Üyeliksiz',
+  'Free tools for photos, videos, PDFs, text and more. No sign-up or ads. Your files stay on your device.': 'Fotoğraf, video, PDF, metin ve daha fazlası için ücretsiz araçlar. Üyelik ve reklam yok. Dosyalarınız cihazınızda kalır.',
+  'All Free Online Tools': 'Tüm Ücretsiz Online Araçlar',
+  'How to use it': 'Nasıl kullanılır?',
+  'Questions and answers': 'Sorular ve cevaplar',
+  'Free Tools: {0}': 'Ücretsiz Araçlar: {0}',
 }
 
 export default messages

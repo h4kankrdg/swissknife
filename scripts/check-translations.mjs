@@ -1,6 +1,7 @@
 /*
  * Checks that every language has each text that the site passes to t('…'),
- * plus tool, category, unit and style names, with the same {0} placeholders:
+ * plus tool, category, unit and style names, with the same {0} placeholders,
+ * and that every tool has help text in every language:
  *   node scripts/check-translations.mjs
  * It can't find messages made outside components, such as error messages.
  * Add those to messages/ by hand, with {0} for each value.
@@ -59,6 +60,21 @@ for (const lang of ['tr', 'es']) {
     if (placeholders(key) === placeholders(text)) continue
     problems++
     console.log(`${lang}: different placeholders in ${JSON.stringify(key)}`)
+  }
+}
+
+// Every tool needs its own help text in every language, with the same parts.
+const { default: english } = await load('content/help/en.ts')
+for (const lang of ['en', 'tr', 'es']) {
+  const { default: help } = await load(`content/help/${lang}.ts`)
+  for (const { id } of TOOLS) {
+    const same =
+      help[id]?.title &&
+      help[id].steps.length === english[id]?.steps.length &&
+      help[id].faq.length === english[id]?.faq.length
+    if (same) continue
+    problems++
+    console.log(`${lang}: help for ${id} is missing or has different parts`)
   }
 }
 console.log(problems ? `${problems} problems` : `All ${keys.size} texts are translated.`)

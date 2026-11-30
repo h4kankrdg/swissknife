@@ -4,7 +4,7 @@ import { ToolsView } from '@/views/tools'
 export const metadata = pageMetadata(
   'en',
   '/tools',
-  'Tools',
+  'All Free Online Tools',
   'Free tools designed to make everyday tasks simpler.',
 )
 

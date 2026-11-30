@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata(
     lang,
     '/tools',
-    'Tools',
+    'All Free Online Tools',
     'Free tools designed to make everyday tasks simpler.',
   )
 }

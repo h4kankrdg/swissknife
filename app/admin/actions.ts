@@ -55,6 +55,7 @@ function knownTool(id: string) {
 /** Rebuild public pages so a change shows without a redeploy. */
 function refreshSite() {
   revalidatePath('/', 'layout')
+  revalidatePath('/sitemap.xml')
 }
 
 export async function saveToolAction(_prev: FormState, formData: FormData): Promise<FormState> {

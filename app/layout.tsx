@@ -5,7 +5,7 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Each language's layout adds "— Swiss Knife" to its pages' titles.
-  title: 'Swiss Knife — Useful tools. One place.',
+  title: 'Swiss Knife — Free Online Tools, No Sign-Up',
   description:
     'Swiss Knife is a free, open-source, local-first collection of useful tools that make complicated things simple. No accounts. No ads. No paywalls.',
   applicationName: 'Swiss Knife',

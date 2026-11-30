@@ -395,8 +395,6 @@ const messages: Messages = {
   'Donations are not open yet, so Swiss Knife does not collect any donation information.': 'Todavía no se aceptan donaciones, así que Swiss Knife no recopila ninguna información sobre ellas.',
   'Future server tools': 'Futuras herramientas con servidor',
   'If a future tool needs server processing, Swiss Knife will disclose that before input is provided and explain why, the applicable limits, and temporary retention/deletion behavior.': 'Si en el futuro una herramienta necesita un servidor, Swiss Knife lo indicará antes de que introduzcas tus datos. También explicará el motivo, los límites y cómo se guardan temporalmente y se eliminan los datos.',
-  'Swiss Knife — Useful tools. One place.': 'Swiss Knife — Herramientas útiles. En un solo lugar.',
-  'Swiss Knife is a free, open-source, local-first collection of useful tools that make complicated things simple. No accounts. No ads. No paywalls.': 'Swiss Knife es una colección gratuita y de código abierto de herramientas útiles que simplifican lo complicado y que, siempre que es posible, funcionan en tu dispositivo. Sin cuentas. Sin anuncios. Sin muros de pago.',
   Planned: 'Prevista',
   Experimental: 'Experimental',
   Disabled: 'Desactivada',
@@ -1003,6 +1001,12 @@ const messages: Messages = {
   'Details saved with parts of the PDF': 'Datos guardados con partes del PDF',
   'Photos in the PDF with hidden data': 'Fotos del PDF con datos ocultos',
   'Unused parts, which can include deleted content': 'Partes sin usar, que pueden incluir contenido eliminado',
+  'Swiss Knife — Free Online Tools, No Sign-Up': 'Swiss Knife — Herramientas online gratis, sin registro',
+  'Free tools for photos, videos, PDFs, text and more. No sign-up or ads. Your files stay on your device.': 'Herramientas gratuitas para fotos, vídeos, PDF, textos y más. Sin registro ni anuncios. Tus archivos se quedan en tu dispositivo.',
+  'All Free Online Tools': 'Todas las herramientas online gratis',
+  'How to use it': 'Cómo se usa',
+  'Questions and answers': 'Preguntas y respuestas',
+  'Free Tools: {0}': 'Herramientas gratis: {0}',
 }
 
 export default messages

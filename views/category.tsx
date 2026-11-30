@@ -1,16 +1,18 @@
 import { Link } from '@/components/i18n'
 import type { Lang } from '@/lib/i18n'
 import { getTranslate, localizeTool } from '@/lib/messages'
-import { pageMetadata } from '@/lib/page-metadata'
+import { fullMetadata } from '@/lib/page-metadata'
 import { notFound } from 'next/navigation'
 import { getCategory, type CategoryId } from '@/lib/tools'
 import { getToolsInCategory } from '@/lib/tool-content'
 import { ToolCard } from '@/components/tool-card'
 
 export function categoryMetadata(lang: Lang, slug: string) {
+  const t = getTranslate(lang)
   const category = getCategory(slug)
-  if (!category) return { title: getTranslate(lang)('Category not found') }
-  return pageMetadata(lang, `/categories/${slug}`, category.name, category.description)
+  if (!category) return { title: t('Category not found') }
+  const title = t('Free Tools: {0}', t(category.name))
+  return fullMetadata(lang, `/categories/${slug}`, title, t(category.description))
 }
 
 export async function CategoryView({ lang, slug }: { lang: Lang; slug: string }) {

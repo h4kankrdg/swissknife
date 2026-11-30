@@ -48,6 +48,12 @@ After changing text, run `node scripts/check-translations.mjs`. It finds missing
 
 To add a language, add it to `lib/i18n.ts`, then add its `messages/` file, search words and provider (like `components/lang-tr.tsx`). Include it in `components/translations.tsx`, `lib/messages.ts` and `scripts/check-translations.mjs`.
 
+## Search engines
+
+- **Sitemap:** `app/sitemap.ts` lists every public page in every language, without hidden tools or empty categories. `app/robots.ts` links to it.
+- **Page details:** `lib/page-metadata.ts` gives each page a title, description, main address, links to its other languages and a preview for shared links. `SITE_URL` in `lib/site.ts` must be the live address, so update it if the domain changes.
+- **Help text:** `content/help/` has a search title, steps and answers for each tool in each language. It is part of the page, so it adds no code to load. Keep it true: check the tool's real limits, and update all three languages. If an admin renames a tool, the new name replaces its search title.
+
 ## AI tools
 
 The Background Remover and Transcriber run in web workers (`workers/`) with [Transformers.js](https://github.com/huggingface/transformers.js) and ONNX Runtime Web. The Photo Upscaler uses ONNX Runtime Web directly (see "Photo Upscaler").
@@ -172,6 +178,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 |---|---|
 | `app/` | Page addresses: `(en)` for English, `[lang]` for the other languages, and `admin` |
 | `views/` | What each page shows, in every language |
+| `content/help/` | Search titles, steps and answers for each tool |
 | `messages/` | Turkish and Spanish text, and search words (see "Languages") |
 | `components/` | Shared UI: header, footer, tool cards, search, privacy notices |
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
@@ -196,7 +203,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 2. Create the tool component in `components/tools/`. It should validate its input and show a clear message when the input is invalid.
 3. If the tool downloads an AI model, set `usesAiModel: true` so its page says where the model comes from.
 4. Register the component in `REGISTRY` in `components/tools/tool-runner.tsx`, using the same `id`.
-5. Show text with `t('…')`. Add its translations, any error messages and the tool's name and description to `messages/`, plus its search words. Then run `node scripts/check-translations.mjs`.
+5. Show text with `t('…')`. Add its translations, any error messages and the tool's name and description to `messages/`, plus its search words. Add its help text to all three files in `content/help/`. Then run `node scripts/check-translations.mjs`.
 
 The tool page at `/tools/<id>`, search, the Tools page and category pages pick up the new tool automatically, and it appears in the admin panel for later text changes. A category with no tools is hidden from navigation until a tool is added to it.
 

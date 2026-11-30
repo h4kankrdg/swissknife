@@ -1,7 +1,7 @@
-import { pageMetadata } from '@/lib/page-metadata'
+import { homeMetadata } from '@/lib/page-metadata'
 import { HomeView } from '@/views/home'
 
-export const metadata = pageMetadata('en', '/')
+export const metadata = homeMetadata('en')
 
 export default function Page() {
   return <HomeView lang="en" />
