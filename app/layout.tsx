@@ -4,6 +4,9 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Shows Google Search Console who owns the site. It is public, so it's safe
+  // here, but Search Console stops working if it is removed.
+  verification: { google: 'CKGw8vody4vuB0d0QWF9CPu0neesdoQ3nw2vmVECGgc' },
   // Each language's layout adds "— Swiss Knife" to its pages' titles.
   title: 'Swiss Knife — Free Online Tools, No Sign-Up',
   description:
