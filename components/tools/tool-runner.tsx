@@ -102,6 +102,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/video-converter').then((m) => m.VideoConverter),
     { loading: Loading },
   ),
+  'metadata-remover': dynamic(
+    () => import('@/components/tools/metadata-remover').then((m) => m.MetadataRemover),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

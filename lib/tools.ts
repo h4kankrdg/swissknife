@@ -38,7 +38,7 @@ export interface Tool {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: 'files', name: 'Files', description: 'Work with files and archives.' },
+  { id: 'files', name: 'Files', description: 'Check files and remove their hidden data.' },
   {
     id: 'documents',
     name: 'Documents',
@@ -462,6 +462,34 @@ export const TOOLS: Tool[] = [
       'remove sound from video',
       'mute video',
       'discord',
+    ],
+    source: 'official',
+    processing: 'local',
+    status: 'available',
+  },
+  {
+    id: 'metadata-remover',
+    name: 'Metadata Inspector & Remover',
+    description: 'See and remove hidden data in photos and PDFs, such as location and author.',
+    category: 'files',
+    aliases: [
+      'metadata',
+      'exif',
+      'exif viewer',
+      'exif remover',
+      'remove exif',
+      'remove metadata',
+      'view metadata',
+      'photo location',
+      'remove location from photo',
+      'remove gps',
+      'photo privacy',
+      'pdf metadata',
+      'remove author from pdf',
+      'strip metadata',
+      'xmp',
+      'iptc',
+      'ai prompt in image',
     ],
     source: 'official',
     processing: 'local',

@@ -73,6 +73,15 @@ export const SEARCH_WORDS: Record<OtherLang, Record<string, string[]>> = {
       'videodan ses çıkar',
       'videonun sesini kaldır',
     ],
+    'metadata-remover': [
+      'exif sil',
+      'exif görüntüle',
+      'meta veri sil',
+      'metadata temizle',
+      'fotoğraf konumu sil',
+      'fotoğraf nerede çekildi',
+      'pdf yazar sil',
+    ],
   },
   es: {
     'json-formatter': ['formatear json', 'validar json', 'embellecer json', 'minificar json'],
@@ -147,6 +156,15 @@ export const SEARCH_WORDS: Record<OtherLang, Record<string, string[]>> = {
       'convertir a mp4',
       'extraer audio de video',
       'quitar sonido a video',
+    ],
+    'metadata-remover': [
+      'eliminar exif',
+      'ver exif',
+      'borrar metadatos',
+      'quitar metadatos',
+      'quitar ubicación de foto',
+      'dónde se tomó la foto',
+      'quitar autor de pdf',
     ],
   },
 }

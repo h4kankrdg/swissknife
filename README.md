@@ -25,6 +25,7 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Background Remover | Cut out the subject of a photo with AI, as a PNG with a transparent or colored background | Images |
 | AI Photo Upscaler | Make photos 2 or 4 times larger and sharper with AI, as PNG or JPEG, keeping transparency (results up to 16.8 megapixels) | Images |
 | Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
+| Metadata Inspector & Remover | Show and remove hidden data in JPEG, PNG, WebP and PDF files, such as location, camera and author | Files |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept off the homepage's tool lists.
@@ -86,6 +87,16 @@ It uses [Mediabunny](https://github.com/Vanilagy/mediabunny) and the browser's o
 - **Size limit:** the converter checks the size as it goes. If the result is going to be too big, it starts again at a lower quality. Constant bitrate came much closer to the target than variable in tests.
 - **MP4 index:** it goes at the end (`fastStart: false`). The size is then known throughout. Keeping space for it at the start (`'reserve'`) wasted too much of a small size limit.
 - **Memory:** results are kept in memory, so they are limited to 500 MB.
+
+## Metadata Inspector & Remover
+
+`lib/metadata.ts` handles images and `lib/pdf-metadata.ts` handles PDFs.
+
+- **Images** are never saved again: their picture data is copied exactly. Only parts needed to show the picture are kept, so unknown data is removed too. Anything after the image's end is also removed, such as a motion photo's video.
+- **Kept:** color information and the rotation setting, which becomes the only EXIF entry. Without it, photos could turn sideways.
+- **PDFs** lose their document details, XMP, editing data, document ID, hidden data in ordinary JPEG photos, and unused parts, which can hold older versions. Visible content, comments, forms and attachments stay. Signatures become invalid, and the page warns about this.
+- **Check:** the clean file is inspected again, and it isn't offered if anything is left.
+- **Not supported:** HEIC photos, Office files, and hidden data inside PDF attachments or other kinds of pictures in PDFs.
 
 ## Feedback form setup
 
