@@ -5,6 +5,7 @@ import {
   PDFHexString,
   PDFInvalidObject,
   PDFName,
+  PDFNumber,
   PDFRawStream,
   PDFRef,
   PDFStream,
@@ -173,8 +174,12 @@ export async function inspectPdf(bytes: Uint8Array): Promise<PdfInspection> {
   return { items, signed }
 }
 
-/** Only describes how the file was stored, as in PDFs made for fast web viewing. */
+/**
+ * Only describes how the file was stored, as in PDFs made for fast web
+ * viewing. Plain numbers are old section lengths, left over after saving.
+ */
 function isStorageInfo(object: PDFObject): boolean {
+  if (object instanceof PDFNumber) return true
   const dict = dictOf(object)
   const type = String(dict?.get(PDFName.of('Type')))
   return type === '/XRef' || type === '/ObjStm' || !!dict?.has(PDFName.of('Linearized'))
