@@ -33,9 +33,12 @@ export default function PrivacyPage() {
             model from Hugging Face, a separate service with its own privacy
             policy. Like any website, Hugging Face can see your IP address,
             browser details and which model you download, but not your files.
-            The download starts only when you press the tool&apos;s button. The
-            code that runs the models comes from this site. Your browser may keep
-            the models for next time. Clearing this site&apos;s data removes them.
+            The download can start as soon as you choose a file, so there is less
+            waiting later. If your browser says you are on mobile data or have
+            data saver on, it waits until you press the tool&apos;s button. Not
+            all browsers share this. The code that runs the models comes from this
+            site. Your browser may keep the models for next time. Clearing this
+            site&apos;s data removes them.
           </p>
         </section>
         <section>

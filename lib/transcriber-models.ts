@@ -45,7 +45,8 @@ export const MODELS = {
 export type ModelId = keyof typeof MODELS
 
 export interface TranscribeRequest {
-  audio: Float32Array
+  /** Null only loads the model, ready for later. */
+  audio: Float32Array | null
   language: string
   model: ModelId
   device: AiDevice
@@ -54,6 +55,7 @@ export interface TranscribeRequest {
 export type TranscribeResponse =
   | AiProgress
   | AiError
+  | { type: 'ready' }
   | { type: 'working' }
   /** More text, and how many seconds of the recording are finished. */
   | { type: 'part'; segments: Segment[]; seconds: number }

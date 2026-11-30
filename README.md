@@ -17,6 +17,7 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Images to PDF | Turn JPEG, PNG and WebP images into one PDF | Documents |
 | Audio Cutter | Cut audio, or save the sound from a video, as a WAV file (files up to 15 minutes) | Audio |
 | Screen Recorder | Record a screen, window or tab, with an optional microphone (computers only) | Video |
+| Video Converter | Convert videos to MP4, fit them under a size limit, trim them, or save just the sound (files up to 2 GB) | Video |
 | CSV / JSON Converter | Convert in both directions, with comma, semicolon or tab separators | Data |
 | Word Counter | Count words, characters, sentences and paragraphs, and estimate reading time | Text |
 | Password Generator | Create random passwords with the browser's secure random generator | Security |
@@ -25,7 +26,7 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
-A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept out of the homepage's Popular tools.
+A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept off the homepage's tool lists.
 
 ## Privacy
 
@@ -35,8 +36,8 @@ All tools run entirely in the browser; their input and files are never uploaded.
 
 The Background Remover and Transcriber run in web workers (`workers/`) with [Transformers.js](https://github.com/huggingface/transformers.js) and ONNX Runtime Web.
 
-- **Models:** ORMBG (84 MB with a graphics card, 42 MB without), Whisper small (204 or 240 MB) and Whisper base (93 or 76 MB). Their Hugging Face pages say they use Apache-2.0. The browser downloads them from Hugging Face, pinned to exact revisions, when a visitor starts the tool, and normally caches them.
-- **Engine:** its code and WebAssembly (26 MB) are served by this site, not a CDN. This means no other site's code can run here, where the admin panel also lives.
+- **Models:** ORMBG (84 MB with a graphics card, 42 MB without), Whisper small (204 or 240 MB) and Whisper base (93 or 76 MB). Their Hugging Face pages say they use Apache-2.0. The browser downloads them from Hugging Face, pinned to exact revisions, and normally caches them. The download starts when a visitor chooses a file. With data saver on or on mobile data, if the browser shares that, it waits for the button (`canLoadEarly()` in `lib/ai-client.ts`).
+- **Engine:** its code and WebAssembly (26 MB, or about 6 MB compressed) are served by this site, not a CDN. This means no other site's code can run here, where the admin panel also lives.
 - **Graphics card or processor:** the tools use WebGPU when the browser supports 16-bit numbers on it (`shader-f16`), and the processor otherwise. If the graphics card fails, the tool switches to the processor. With a graphics card, Whisper still runs its decoder on the processor, which was faster in tests of Whisper small.
 - **Errors:** after an engine error, ONNX Runtime can repeat the same error for every later run, so the page always starts a new worker.
 - **Languages:** Transformers.js cannot detect the spoken language and assumes English, so visitors must choose one.
@@ -44,6 +45,17 @@ The Background Remover and Transcriber run in web workers (`workers/`) with [Tra
 - **Install size:** Transformers.js depends on `onnxruntime-node` (288 MB), which only works on servers. `package.json` replaces it with the empty package in `vendor/onnxruntime-node-stub`. Keep its version the same as the one Transformers.js asks for.
 
 When you change packages or models, update the sizes in `lib/background-remover.ts` and `lib/transcriber-models.ts`, and run `node scripts/third-party-notices.mjs` to update `public/third-party-notices.txt`. ONNX Runtime's npm packages don't include notices for the components inside its engine, so those still need to be added.
+
+## Video Converter
+
+It uses [Mediabunny](https://github.com/Vanilagy/mediabunny) and the browser's own video encoders in a web worker, so what it can open and save depends on the browser. `lib/video-converter.ts` chooses bitrates and picture sizes.
+
+- **Formats:** streaming playlists (HLS) are left out on purpose, because they can make the browser load other web addresses.
+- **Trimming** always re-encodes. Copying could keep moments outside the chosen part, which someone may have cut for privacy.
+- **Tags** such as the filming location are not copied.
+- **Size limit:** the converter checks the size as it goes. If the result is going to be too big, it starts again at a lower quality. Constant bitrate came much closer to the target than variable in tests.
+- **MP4 index:** it goes at the end (`fastStart: false`). The size is then known throughout. Keeping space for it at the start (`'reserve'`) wasted too much of a small size limit.
+- **Memory:** results are kept in memory, so they are limited to 500 MB.
 
 ## Feedback form setup
 
@@ -67,7 +79,7 @@ Set `DONATION_URL` in `lib/site.ts` to the project's Buy Me a Coffee page. This 
 
 - **Edit a tool's text:** its name, description and search words.
 - **Hide or show tools** (`/admin/display`): a hidden tool disappears from the homepage, search, lists, categories and category counts, and its page returns 404. A category whose tools are all hidden is not listed. Nothing is deleted, and at least one tool must stay visible. A page someone already has open keeps working until they reload it.
-- **Choose the Popular tools** (`/admin/display`): which tools appear on the homepage, and in what order. A hidden Popular tool returns to its place when shown again. Once an admin has saved a Popular list, new tools are not added to it automatically.
+- **Choose the Popular tools** (`/admin/display`): which tools come first on the homepage, and in what order. The other tools appear below them under More tools. A hidden Popular tool returns to its place when shown again. Once an admin has saved a Popular list, new tools are not added to it automatically, but they still appear under More tools.
 
 Changes appear on the site within seconds (the pages are regenerated; no redeploy), every change is kept in a history, and any earlier version, or the original text and settings from `lib/tools.ts`, can be restored. New tool *functionality* is still added in code (see "Adding a tool").
 
@@ -121,7 +133,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `components/` | Shared UI: header, footer, tool cards, search, privacy notices |
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
-| `workers/` | Web workers that run the AI models, and `engine.ts`, which sets up the engine |
+| `workers/` | Web workers for the AI tools and Video Converter, and `engine.ts`, which sets up the AI engine |
 | `vendor/` | An empty stand-in for a large server-only package (see "AI tools") |
 | `scripts/third-party-notices.mjs` | Creates the third-party licence notices |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |

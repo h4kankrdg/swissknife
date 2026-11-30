@@ -1,3 +1,10 @@
+/** A rough wait, e.g. 42 -> "about 45 sec left". */
+export function formatTimeLeft(seconds: number): string {
+  if (seconds < 10) return 'a few seconds left'
+  if (seconds < 55) return `about ${Math.ceil(seconds / 5) * 5} sec left`
+  return `about ${Math.ceil(seconds / 60)} min left`
+}
+
 /** Human-readable file size, e.g. 1536 -> "1.5 KB". */
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—'

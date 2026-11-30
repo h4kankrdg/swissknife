@@ -26,6 +26,16 @@ export async function detectDevice(): Promise<AiDevice> {
   }
 }
 
+/**
+ * Whether to start downloading a model as soon as a file is chosen, so there
+ * is less waiting later. Not on mobile data or with data saver on, where the
+ * browser shares that. Otherwise it waits for the button.
+ */
+export function canLoadEarly(): boolean {
+  const { connection } = navigator as { connection?: { saveData?: boolean; type?: string } }
+  return !connection?.saveData && connection?.type !== 'cellular'
+}
+
 export const DOWNLOAD_FAILED =
   'The AI model could not be downloaded. Check your connection and try again. Some networks block Hugging Face, where it is stored.'
 

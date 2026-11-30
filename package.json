@@ -11,6 +11,7 @@
     "@huggingface/transformers": "4.3.2",
     "@neondatabase/serverless": "^1.2.2",
     "clsx": "^2.1.1",
+    "mediabunny": "1.66.5",
     "next": "16.4.6",
     "onnxruntime-node": "file:./vendor/onnxruntime-node-stub",
     "pdf-lib": "^1.17.1",

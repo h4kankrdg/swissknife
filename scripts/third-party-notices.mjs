@@ -84,6 +84,13 @@ ONNX RUNTIME
 The AI engine, ONNX Runtime, also contains other open-source components. Its
 npm packages do not include their notices, so they are not listed here.
 
+MEDIABUNNY
+
+The Video Converter uses Mediabunny ${lock['node_modules/mediabunny'].version}, unchanged, under the Mozilla Public
+License 2.0, which is included below. Its source code is available here:
+- ${lock['node_modules/mediabunny'].resolved}
+- https://github.com/Vanilagy/mediabunny
+
 PACKAGES WITHOUT A LICENCE FILE
 
 These packages only state which licence they use:

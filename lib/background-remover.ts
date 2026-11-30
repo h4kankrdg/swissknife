@@ -14,13 +14,15 @@ export const MODEL = {
 } as const
 
 export interface RemoveRequest {
-  pixels: Uint8ClampedArray
+  /** Null only loads the model, ready for later. */
+  pixels: Uint8ClampedArray | null
   device: AiDevice
 }
 
 export type RemoveResponse =
   | AiProgress
   | AiError
+  | { type: 'ready' }
   | { type: 'working' }
   | { type: 'done'; mask: Uint8ClampedArray }
 

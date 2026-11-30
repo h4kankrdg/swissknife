@@ -11,6 +11,7 @@ import {
   CPU_FAILED,
   DOWNLOAD_FAILED,
   GPU_FAILED,
+  canLoadEarly,
   detectDevice,
   type AiDevice,
 } from '@/lib/ai-client'
@@ -128,6 +129,8 @@ export function Transcriber() {
   const [device, setDevice] = useState<AiDevice | null>(null)
   /** The model and device loaded in the worker. */
   const [ready, setReady] = useState<string | null>(null)
+  /** The model download that starts when a file is chosen. */
+  const [early, setEarly] = useState<{ loaded: number; total: number } | null>(null)
   const [progress, setProgress] = useState<Progress | null>(null)
   const [result, setResult] = useState<Result | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -156,6 +159,7 @@ export function Transcriber() {
     worker.current?.worker.terminate()
     worker.current = null
     setReady(null)
+    setEarly(null)
     setProgress(null)
   }
 
@@ -184,13 +188,56 @@ export function Transcriber() {
       setError(`This file is ${formatBytes(chosen.size)}. The limit is ${formatBytes(MAX_BYTES)}.`)
     } else {
       setFile(chosen)
+      loadEarly(model)
     }
   }
 
-  function getWorker(): Worker {
+  function chooseModel(next: ModelId) {
+    setModel(next)
+    clearResult()
+    // Stop getting a model that is no longer wanted.
+    if (early) stopWorker()
+    if (file) loadEarly(next)
+  }
+
+  /** Start getting the model while the visitor is still choosing settings. */
+  function loadEarly(chosenModel: ModelId) {
+    const chosenSetup = `${chosenModel} ${device}`
+    if (!device || worker.current?.setup === chosenSetup || !canLoadEarly()) return
+    const w = getWorker(chosenSetup)
+    // If this fails, the button starts again with a new worker and shows any error.
+    const giveUp = () => {
+      if (worker.current?.worker !== w) return
+      w.terminate()
+      worker.current = null
+      setEarly(null)
+    }
+    w.onerror = giveUp
+    w.onmessage = (event: MessageEvent<TranscribeResponse>) => {
+      if (worker.current?.worker !== w) return
+      const message = event.data
+      if (message.type === 'download') {
+        setEarly({ loaded: message.loaded, total: message.total })
+      } else if (message.type === 'ready') {
+        setReady(chosenSetup)
+        setEarly(null)
+      } else if (message.type === 'error') {
+        giveUp()
+      }
+    }
+    w.postMessage({
+      audio: null,
+      language,
+      model: chosenModel,
+      device,
+    } satisfies TranscribeRequest)
+  }
+
+  function getWorker(setup: string): Worker {
     if (worker.current?.setup !== setup) {
       worker.current?.worker.terminate()
       setReady(null)
+      setEarly(null)
       worker.current = {
         setup,
         worker: new Worker(new URL('../../workers/transcriber.ts', import.meta.url), {
@@ -218,7 +265,9 @@ export function Transcriber() {
       let segments: Segment[] = []
       setProgress({ step: 'starting' })
 
-      const w = getWorker()
+      // If the model is already on its way, this waits for that download.
+      const w = getWorker(setup)
+      setEarly(null)
       const fail = (reason: 'download' | 'engine') => {
         if (run.current !== current) return
         stopWorker()
@@ -263,7 +312,7 @@ export function Transcriber() {
             fail(message.reason)
         }
       }
-      const request: TranscribeRequest = { audio, language, model, device }
+      const request = { audio, language, model, device } satisfies TranscribeRequest
       w.postMessage(request, [audio.buffer])
     } catch (e) {
       if (run.current !== current) return
@@ -277,6 +326,7 @@ export function Transcriber() {
   }
 
   function reset() {
+    if (early) stopWorker()
     setFile(null)
     clearResult()
   }
@@ -354,10 +404,7 @@ export function Transcriber() {
             id="transcribe-model"
             value={model}
             disabled={busy}
-            onChange={(e) => {
-              setModel(e.target.value as ModelId)
-              clearResult()
-            }}
+            onChange={(e) => chooseModel(e.target.value as ModelId)}
             className={`${fieldBase} h-10 disabled:opacity-50`}
           >
             {(Object.keys(MODELS) as ModelId[]).map((id) => (
@@ -378,7 +425,7 @@ export function Transcriber() {
           ? 'Checking what your device can use…'
           : ready === setup
             ? 'The AI model is loaded, so your next file needs no download.'
-            : `The first time, your browser downloads the chosen AI model (${MODELS[model].setups[device].megabytes} MB) from Hugging Face and its engine (up to 26 MB) from this site. It normally keeps them for next time. Be careful on mobile data.`}
+            : `The first time, your browser downloads the chosen AI model (${MODELS[model].setups[device].megabytes} MB) from Hugging Face and its engine (about 6 MB) from this site. This can start as soon as you choose a file. It normally keeps them for next time. Be careful on mobile data.`}
       </p>
 
       <div className="flex flex-wrap gap-2">
@@ -419,6 +466,13 @@ export function Transcriber() {
       ) : progress ? (
         <AiProgressBar
           label={progress.step === 'reading' ? 'Reading the file' : 'Starting the AI model'}
+        />
+      ) : early ? (
+        <AiProgressBar
+          label="Getting the AI model. You can press the button now"
+          loaded={early.loaded}
+          total={early.total}
+          showBytes
         />
       ) : null}
 

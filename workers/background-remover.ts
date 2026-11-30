@@ -14,6 +14,10 @@ self.onmessage = async (event: MessageEvent<RemoveRequest>) => {
       progress_callback: downloadReporter(MODEL.downloads[device].megabytes),
     })
     const loaded = await model
+    if (!pixels) {
+      post({ type: 'ready' })
+      return
+    }
     post({ type: 'working' })
 
     // RGBA bytes to three planes (red, green, blue) of numbers from 0 to 1.

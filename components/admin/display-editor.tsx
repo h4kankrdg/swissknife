@@ -126,7 +126,7 @@ export function DisplayEditor({
           Popular tools
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Shown on the homepage in this order. With no tools here, the homepage has no Popular section.
+          Shown first on the homepage, in this order. The other tools come after them. With no tools here, there is no Popular section.
         </p>
 
         {popular.length > 0 ? (

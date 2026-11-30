@@ -18,6 +18,10 @@ self.onmessage = async (event: MessageEvent<TranscribeRequest>) => {
       progress_callback: downloadReporter(setup.megabytes),
     }) as Promise<AutomaticSpeechRecognitionPipeline>
     const transcribe = await transcriber
+    if (!audio) {
+      post({ type: 'ready' })
+      return
+    }
     post({ type: 'working' })
 
     await transcribeInOrder(

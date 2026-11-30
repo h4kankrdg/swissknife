@@ -92,6 +92,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/transcriber').then((m) => m.Transcriber),
     { loading: Loading },
   ),
+  'video-converter': dynamic(
+    () => import('@/components/tools/video-converter').then((m) => m.VideoConverter),
+    { loading: Loading },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

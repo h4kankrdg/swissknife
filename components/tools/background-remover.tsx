@@ -9,6 +9,7 @@ import {
   CPU_FAILED,
   DOWNLOAD_FAILED,
   GPU_FAILED,
+  canLoadEarly,
   detectDevice,
   type AiDevice,
 } from '@/lib/ai-client'
@@ -106,6 +107,8 @@ export function BackgroundRemover() {
   const [file, setFile] = useState<File | null>(null)
   const [device, setDevice] = useState<AiDevice | null>(null)
   const [modelReady, setModelReady] = useState(false)
+  /** The model download that starts when a photo is chosen. */
+  const [early, setEarly] = useState<{ loaded: number; total: number } | null>(null)
   const [progress, setProgress] = useState<Progress | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [cutout, setCutout] = useState<{ canvas: HTMLCanvasElement; scaledDown: boolean } | null>(null)
@@ -167,7 +170,42 @@ export function BackgroundRemover() {
     worker.current?.terminate()
     worker.current = null
     setModelReady(false)
+    setEarly(null)
     setProgress(null)
+  }
+
+  function getWorker(): Worker {
+    worker.current ??= new Worker(new URL('../../workers/background-remover.ts', import.meta.url), {
+      type: 'module',
+    })
+    return worker.current
+  }
+
+  /** Start getting the model while the visitor is still deciding. */
+  function loadEarly() {
+    if (!device || worker.current || !canLoadEarly()) return
+    const w = getWorker()
+    // If this fails, the button starts again with a new worker and shows any error.
+    const giveUp = () => {
+      if (worker.current !== w) return
+      w.terminate()
+      worker.current = null
+      setEarly(null)
+    }
+    w.onerror = giveUp
+    w.onmessage = (event: MessageEvent<RemoveResponse>) => {
+      if (worker.current !== w) return
+      const message = event.data
+      if (message.type === 'download') {
+        setEarly({ loaded: message.loaded, total: message.total })
+      } else if (message.type === 'ready') {
+        setModelReady(true)
+        setEarly(null)
+      } else if (message.type === 'error') {
+        giveUp()
+      }
+    }
+    w.postMessage({ pixels: null, device } satisfies RemoveRequest)
   }
 
   function clearResult() {
@@ -190,16 +228,16 @@ export function BackgroundRemover() {
       return
     }
     setFile(f)
+    loadEarly()
   }
 
   function askWorker(
-    request: RemoveRequest,
+    request: RemoveRequest & { pixels: Uint8ClampedArray },
     current: number,
   ): Promise<Extract<RemoveResponse, { type: 'done' | 'error' }>> {
-    worker.current ??= new Worker(new URL('../../workers/background-remover.ts', import.meta.url), {
-      type: 'module',
-    })
-    const w = worker.current
+    // If the model is already on its way, this waits for that download.
+    const w = getWorker()
+    setEarly(null)
     return new Promise((resolve) => {
       // This only happens if the worker's own files can't be loaded.
       w.onerror = () => resolve({ type: 'error', reason: 'download' })
@@ -212,7 +250,7 @@ export function BackgroundRemover() {
         } else if (message.type === 'working') {
           setModelReady(true)
           setProgress({ step: 'working' })
-        } else {
+        } else if (message.type === 'download') {
           setProgress({ step: 'download', loaded: message.loaded, total: message.total })
         }
       }
@@ -260,6 +298,7 @@ export function BackgroundRemover() {
   }
 
   function reset() {
+    if (early) stopWorker()
     setFile(null)
     setBackground('transparent')
     clearResult()
@@ -287,7 +326,7 @@ export function BackgroundRemover() {
           ? 'Checking what your device can use…'
           : modelReady
             ? 'The AI model is loaded, so your next photo needs no download.'
-            : `The first time, your browser downloads an AI model (${size} MB) from Hugging Face and its engine (up to 26 MB) from this site. It normally keeps them for next time. ${
+            : `The first time, your browser downloads an AI model (${size} MB) from Hugging Face and its engine (about 6 MB) from this site. This can start as soon as you choose a photo. It normally keeps them for next time. ${
                 device === 'webgpu'
                   ? 'The model runs on your graphics card, usually in a few seconds.'
                   : 'The model runs on your processor, which can take 20 seconds or more per photo.'
@@ -324,6 +363,13 @@ export function BackgroundRemover() {
       ) : progress ? (
         <AiProgressBar
           label={progress.step === 'working' ? 'Removing the background' : 'Starting the AI model'}
+        />
+      ) : early ? (
+        <AiProgressBar
+          label="Getting the AI model. You can press the button now"
+          loaded={early.loaded}
+          total={early.total}
+          showBytes
         />
       ) : null}
 

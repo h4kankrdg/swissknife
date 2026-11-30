@@ -3,9 +3,24 @@ import { HomeSearch } from '@/components/home-search'
 import { ToolCard } from '@/components/tool-card'
 import { CategoryGrid } from '@/components/category-grid'
 import { getPopularToolList, getTools } from '@/lib/tool-content'
+import type { Tool } from '@/lib/tools'
+
+function ToolGrid({ tools }: { tools: Tool[] }) {
+  return (
+    <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <li key={tool.id}>
+          <ToolCard tool={tool} />
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default async function HomePage() {
   const [popular, tools] = await Promise.all([getPopularToolList(), getTools()])
+  const popularIds = new Set(popular.map((tool) => tool.id))
+  const more = tools.filter((tool) => tool.status === 'available' && !popularIds.has(tool.id))
 
   return (
     <div className="mx-auto max-w-5xl px-4">
@@ -40,13 +55,17 @@ export default async function HomePage() {
               All tools
             </Link>
           </div>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {popular.map((tool) => (
-              <li key={tool.id}>
-                <ToolCard tool={tool} />
-              </li>
-            ))}
-          </ul>
+          <ToolGrid tools={popular} />
+        </section>
+      )}
+
+      {/* Every other tool */}
+      {more.length > 0 && (
+        <section className="border-t border-border py-10" aria-labelledby="more-heading">
+          <h2 id="more-heading" className="text-lg font-semibold text-foreground">
+            {popular.length > 0 ? 'More tools' : 'Tools'}
+          </h2>
+          <ToolGrid tools={more} />
         </section>
       )}
 
