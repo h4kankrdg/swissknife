@@ -5,6 +5,7 @@ import { AiProgressBar } from '@/components/ai-progress'
 import { FilePicker } from '@/components/file-picker'
 import { btnGhost, btnPrimary, btnSecondary, fieldBase } from '@/lib/ui'
 import { formatBytes } from '@/lib/format'
+import { canvasToBlob } from '@/lib/save-image'
 import { CPU_FAILED, GPU_FAILED, canLoadEarly, detectDevice, type AiDevice } from '@/lib/ai-client'
 import {
   MAX_OUTPUT_PIXELS,
@@ -12,6 +13,7 @@ import {
   SCALES,
   allowedScales,
   hasTransparency,
+  processorMinutes,
   type Scale,
   type UpscaleRequest,
   type UpscaleResponse,
@@ -82,8 +84,14 @@ async function openPhoto(file: File): Promise<Photo> {
   }
 }
 
-function toBlob(canvas: HTMLCanvasElement, format: Format): Promise<Blob | null> {
-  return new Promise((resolve) => canvas.toBlob(resolve, `image/${format}`, 0.92))
+/** What to expect without a graphics card, where the model is slow. */
+function processorNote(photo: Photo | null): string {
+  if (!photo) {
+    return 'The model runs on your processor, which is slow. The largest photos can take 15 minutes or more, especially on phones.'
+  }
+  const minutes = processorMinutes(photo.width, photo.height)
+  const time = minutes < 1 ? 'up to a minute' : `about ${Math.ceil(minutes)} minutes`
+  return `The model runs on your processor, which is slow. This photo could take ${time} on a laptop, and longer on a phone.`
 }
 
 export function PhotoUpscaler() {
@@ -123,7 +131,7 @@ export function PhotoUpscaler() {
     let active = true
     let url: string | null = null
     setProgress({ step: 'saving' })
-    toBlob(output.canvas, saveAs)
+    canvasToBlob(output.canvas, `image/${saveAs}`, 0.92)
       .catch(() => null)
       .then((blob) => {
         if (!active) return
@@ -240,8 +248,10 @@ export function PhotoUpscaler() {
           resolve(message)
         } else if (run.current !== current) {
           return
-        } else if (message.type === 'piece') {
+        } else if (message.type === 'working') {
           setModelReady(true)
+          setProgress({ step: 'working', done: 0, total: message.total })
+        } else if (message.type === 'piece') {
           onPiece(message)
           setProgress({ step: 'working', done: message.done, total: message.total })
         } else if (message.type === 'download') {
@@ -369,6 +379,12 @@ export function PhotoUpscaler() {
           </select>
         </div>
       </div>
+      {scale === 4 && (
+        <p className="text-sm text-muted-foreground">
+          4 times larger can change eyes, small faces and text. 2 times larger usually looks more
+          natural.
+        </p>
+      )}
       {photo && !scales.includes(4) && (
         <p className="text-sm text-muted-foreground">
           4 times larger is only for photos up to about 1 megapixel, because results can be at most{' '}
@@ -385,11 +401,13 @@ export function PhotoUpscaler() {
         {size === null
           ? 'Checking what your device can use…'
           : modelReady
-            ? 'The AI model is loaded, so your next photo needs no download.'
+            ? `The AI model is loaded, so your next photo needs no download.${
+                device === 'wasm' ? ` ${processorNote(photo)}` : ''
+              }`
             : `The first time, your browser downloads an AI model (${size}) and its engine (about 6 MB) from this site. This can start as soon as you choose a photo. It normally keeps them for next time. ${
                 device === 'webgpu'
                   ? 'The model runs on your graphics card.'
-                  : 'The model runs on your processor, which is slow: large photos can take several minutes.'
+                  : processorNote(photo)
               }`}
       </p>
 
@@ -409,14 +427,26 @@ export function PhotoUpscaler() {
       </div>
 
       {progress?.step === 'download' && progress.loaded < progress.total ? (
+        // Each step has its own key, so one step's speed never sets another's time left.
         <AiProgressBar
+          key="download"
           label="Getting the AI model"
           loaded={progress.loaded}
           total={progress.total}
           showBytes
         />
+      ) : progress?.step === 'working' && progress.done === 0 ? (
+        <AiProgressBar
+          key="first"
+          label={
+            device === 'wasm'
+              ? 'Upscaling. The first part can take 20 seconds or more'
+              : 'Upscaling'
+          }
+        />
       ) : progress?.step === 'working' ? (
         <AiProgressBar
+          key="working"
           label="Upscaling"
           loaded={progress.done}
           total={progress.total}
@@ -424,10 +454,12 @@ export function PhotoUpscaler() {
         />
       ) : progress ? (
         <AiProgressBar
+          key={progress.step}
           label={progress.step === 'saving' ? 'Saving the result' : 'Starting the AI model'}
         />
       ) : early ? (
         <AiProgressBar
+          key="early"
           label={`${early.loaded < early.total ? 'Getting' : 'Starting'} the AI model. You can press the button now`}
           loaded={early.loaded}
           total={early.total}

@@ -89,6 +89,15 @@ export function tileWork(tile: Tile): number {
   return (tile.x.end - tile.x.start) * (tile.y.end - tile.y.start)
 }
 
+/**
+ * A rough time without a graphics card, in minutes. A laptop needed about
+ * 140 seconds for each megapixel of tiles. Phones can be much slower.
+ */
+export function processorMinutes(width: number, height: number): number {
+  const pixels = planTiles(width, height).reduce((sum, tile) => sum + tileWork(tile), 0)
+  return (pixels / 1_000_000) * (140 / 60)
+}
+
 /** The tile's window of an RGBA photo as three planes (red, green, blue) from 0 to 1. */
 export function tileInput(rgba: Uint8ClampedArray, width: number, tile: Tile): Float32Array {
   const w = tile.x.end - tile.x.start
@@ -246,5 +255,6 @@ export type UpscaleResponse =
   | AiProgress
   | AiError
   | { type: 'ready' }
+  | { type: 'working'; total: number }
   | { type: 'piece'; piece: Piece; done: number; total: number }
   | { type: 'done' }

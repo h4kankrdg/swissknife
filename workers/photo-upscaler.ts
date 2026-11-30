@@ -74,6 +74,8 @@ self.onmessage = async (event: MessageEvent<UpscaleRequest>) => {
     const tiles = planTiles(width, height)
     let total = 0
     for (const tile of tiles) total += tileWork(tile)
+    // The first tile can take a while, so say that the work has started.
+    post({ type: 'working', total })
     let done = 0
     for (const tile of tiles) {
       const w = tile.x.end - tile.x.start

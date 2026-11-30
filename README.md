@@ -58,8 +58,9 @@ It runs [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) general x4v3 (BSD-
 - **2x** is the model's 4x result with each 2 × 2 block averaged, so it takes as long as 4x.
 - **Size limits:** results can be at most 4096 × 4096 pixels (16.8 megapixels, the largest canvas phones' browsers allow) and 16384 pixels on a side. So photos can be up to about 4 megapixels for 2x and 1 megapixel for 4x.
 - **Transparency:** the model only sees colors. See-through pixels are given their neighbours' colors first, so the subject's edges don't darken, and the see-through parts are then enlarged smoothly by the browser.
-- **Speed:** without a graphics card it is slow. The site is not cross-origin isolated, so the engine uses one processor thread: about 105 seconds per megapixel of model input in a test on a cloud server, plus about 40% for the overlap.
-- **Quality:** good at 2x and on photos where faces are at least about 100 pixels wide. On very small faces and small text it invents or breaks details and can look worse than normal resizing, and thin, saturated colored lines can come out darker. The page warns about this.
+- **Speed:** without a graphics card it is slow. The site is not cross-origin isolated, so the engine uses one processor thread: about 105 seconds per megapixel of model input on a cloud server and 140 on a laptop, plus the overlap (about 40% on average). The page estimates the time from the laptop's speed (`processorMinutes()`).
+- **Saving:** results are saved in a worker (`lib/save-image.ts`). In a test browser, saving a 2000 × 1500 PNG on the page took 6.8 seconds while the progress bar was animated, and about 0.1 seconds in a worker.
+- **Quality:** 2x usually looks natural: in a test, the eye on a face about 200 pixels wide looked right. At 4x, the eye on a face about 110 pixels wide changed clearly, so the page recommends 2x. On very small faces and small text it invents or breaks details and can look worse than normal resizing, and thin, saturated colored lines can come out darker. The page warns about this.
 
 ## Video Converter
 
@@ -152,6 +153,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `vendor/` | An empty stand-in for a large server-only package (see "AI tools") |
 | `scripts/third-party-notices.mjs` | Creates the third-party licence notices |
 | `scripts/convert-upscaler-model.py` | Makes the Photo Upscaler's model files from the official weights |
+| `lib/save-image.ts` | Saves large pictures in a worker |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
 | `lib/site.ts` | Site-wide constants such as the GitHub and donation links |
 | `lib/tool-content.ts` | The tools to show, with admin changes from the database applied. Public pages use `getTools()`, which leaves out hidden tools |
