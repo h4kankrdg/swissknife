@@ -421,6 +421,9 @@ export const TOOLS: Tool[] = [
  * appear automatically once they are built.
  */
 export const POPULAR_TOOL_IDS = [
+  'background-remover',
+  'transcriber',
+  'fancy-text-generator',
   'json-formatter',
   'image-compressor',
   'pdf-merger',
