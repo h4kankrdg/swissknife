@@ -23,6 +23,7 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Password Generator | Create random passwords with the browser's secure random generator | Security |
 | Fancy Text Generator | Show text in 104 copyable Unicode styles, including Turkish letters | Text |
 | Background Remover | Cut out the subject of a photo with AI, as a PNG with a transparent or colored background | Images |
+| AI Photo Upscaler | Make photos 2 or 4 times larger and sharper with AI, as PNG or JPEG, keeping transparency (results up to 16.8 megapixels) | Images |
 | Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
@@ -30,11 +31,11 @@ A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not b
 
 ## Privacy
 
-All tools run entirely in the browser; their input and files are never uploaded. The AI tools download their models from Hugging Face when first used (see "AI tools"). The site includes no analytics SDK. The only tool or form input sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
+All tools run entirely in the browser; their input and files are never uploaded. The Background Remover and Transcriber download their models from Hugging Face when first used; the Photo Upscaler's model is served by this site (see "AI tools"). The site includes no analytics SDK. The only tool or form input sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
 
 ## AI tools
 
-The Background Remover and Transcriber run in web workers (`workers/`) with [Transformers.js](https://github.com/huggingface/transformers.js) and ONNX Runtime Web.
+The Background Remover and Transcriber run in web workers (`workers/`) with [Transformers.js](https://github.com/huggingface/transformers.js) and ONNX Runtime Web. The Photo Upscaler uses ONNX Runtime Web directly (see "Photo Upscaler").
 
 - **Models:** ORMBG (84 MB with a graphics card, 42 MB without), Whisper small (204 or 240 MB) and Whisper base (93 or 76 MB). Their Hugging Face pages say they use Apache-2.0. The browser downloads them from Hugging Face, pinned to exact revisions, and normally caches them. The download starts when a visitor chooses a file. With data saver on or on mobile data, if the browser shares that, it waits for the button (`canLoadEarly()` in `lib/ai-client.ts`).
 - **Engine:** its code and WebAssembly (26 MB, or about 6 MB compressed) are served by this site, not a CDN. This means no other site's code can run here, where the admin panel also lives.
@@ -43,8 +44,22 @@ The Background Remover and Transcriber run in web workers (`workers/`) with [Tra
 - **Languages:** Transformers.js cannot detect the spoken language and assumes English, so visitors must choose one.
 - **Long recordings:** `lib/transcriber.ts` goes through a recording in order, 30 seconds at a time. If the last sentence is cut off, the next part starts again from the beginning of that sentence. Overlapping parts repeated text in tests. If the model gets stuck repeating a phrase, it tries again from just before the repeats. If that can't help, it keeps at most three copies of the phrase.
 - **Install size:** Transformers.js depends on `onnxruntime-node` (288 MB), which only works on servers. `package.json` replaces it with the empty package in `vendor/onnxruntime-node-stub`. Keep its version the same as the one Transformers.js asks for.
+- **One engine:** `package.json` also lists `onnxruntime-web` for the Photo Upscaler. Keep it at exactly the version Transformers.js asks for, so there is only one copy of the engine.
 
-When you change packages or models, update the sizes in `lib/background-remover.ts` and `lib/transcriber-models.ts`, and run `node scripts/third-party-notices.mjs` to update `public/third-party-notices.txt`. ONNX Runtime's npm packages don't include notices for the components inside its engine, so those still need to be added.
+When you change packages or models, update the sizes in `lib/background-remover.ts`, `lib/transcriber-models.ts` and `lib/photo-upscaler.ts`, and run `node scripts/third-party-notices.mjs` to update `public/third-party-notices.txt`. ONNX Runtime's npm packages don't include notices for the components inside its engine, so those still need to be added.
+
+## Photo Upscaler
+
+It runs [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) general x4v3 (BSD-3-Clause) with ONNX Runtime Web in `workers/photo-upscaler.ts`. `lib/photo-upscaler.ts` holds the tiling and size rules.
+
+- **Model:** `workers/models/` holds it in two forms: 16-bit numbers for graphics cards (2.3 MB, SHA-256 `a1ec7962995c36b6013bf72a0848898d4a1a864e4087963a2eab18db179d0ebd`) and 32-bit for processors (4.6 MB, SHA-256 `513752b3aaae904812a9d5293977c982957024d9a60d1daaa1bdb06e21c7aff8`). This site serves them, so the tool contacts no other site, and the build gives them names that change with their content. `scripts/convert-upscaler-model.py` makes both files, byte for byte, from the authors' official v0.2.5.0 weights; it checks their SHA-256 and needs numpy and onnx, not PyTorch.
+- **Denoise strength:** like the authors' own tool by default, the model is a half-and-half mix of `realesr-general-x4v3` and its "weak denoise" version. The main model alone made faces look painted and changed eyes and teeth more in tests; the mix keeps more of the original's grain.
+- **Tiles:** photos go through the model in 320-pixel squares that overlap by 24 pixels, and only each square's middle is kept. The model sees 34 pixels around each pixel; with 24, tiled results differed from a whole-photo run by at most 2 of 255 steps in tests. All squares are the same size so a graphics card can reuse its work.
+- **2x** is the model's 4x result with each 2 × 2 block averaged, so it takes as long as 4x.
+- **Size limits:** results can be at most 4096 × 4096 pixels (16.8 megapixels, the largest canvas phones' browsers allow) and 16384 pixels on a side. So photos can be up to about 4 megapixels for 2x and 1 megapixel for 4x.
+- **Transparency:** the model only sees colors. See-through pixels are given their neighbours' colors first, so the subject's edges don't darken, and the see-through parts are then enlarged smoothly by the browser.
+- **Speed:** without a graphics card it is slow. The site is not cross-origin isolated, so the engine uses one processor thread: about 105 seconds per megapixel of model input in a test on a cloud server, plus about 40% for the overlap.
+- **Quality:** good at 2x and on photos where faces are at least about 100 pixels wide. On very small faces and small text it invents or breaks details and can look worse than normal resizing, and thin, saturated colored lines can come out darker. The page warns about this.
 
 ## Video Converter
 
@@ -133,9 +148,10 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 | `components/` | Shared UI: header, footer, tool cards, search, privacy notices |
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
-| `workers/` | Web workers for the AI tools and Video Converter, and `engine.ts`, which sets up the AI engine |
+| `workers/` | Web workers for the AI tools and Video Converter, `engine.ts`, which sets up the AI engine for Transformers.js, and `models/`, the Photo Upscaler's model |
 | `vendor/` | An empty stand-in for a large server-only package (see "AI tools") |
 | `scripts/third-party-notices.mjs` | Creates the third-party licence notices |
+| `scripts/convert-upscaler-model.py` | Makes the Photo Upscaler's model files from the official weights |
 | `lib/search.ts` | Tool search used on the homepage and Tools page |
 | `lib/site.ts` | Site-wide constants such as the GitHub and donation links |
 | `lib/tool-content.ts` | The tools to show, with admin changes from the database applied. Public pages use `getTools()`, which leaves out hidden tools |

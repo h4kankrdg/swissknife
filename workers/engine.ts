@@ -6,7 +6,10 @@
  * model is pinned to one exact revision.
  */
 import { env, type ProgressInfo } from '@huggingface/transformers'
-import type { AiError, AiProgress } from '@/lib/ai-client'
+import type { AiProgress } from '@/lib/ai-client'
+import { post } from './messages'
+
+export { post, reportError } from './messages'
 
 env.allowLocalModels = false
 
@@ -15,10 +18,6 @@ if (wasm) {
   wasm.wasmPaths = {
     wasm: new URL('onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm', import.meta.url).href,
   }
-}
-
-export function post(message: unknown, transfer: Transferable[] = []) {
-  ;(self as unknown as Worker).postMessage(message, transfer)
 }
 
 /**
@@ -43,12 +42,4 @@ export function downloadReporter(megabytes: number) {
     reported = percent
     post({ type: 'download', loaded, total } satisfies AiProgress)
   }
-}
-
-/** Tell the page what went wrong, separating failed downloads from engine problems. */
-export function reportError(error: unknown) {
-  console.error(error)
-  const text = error instanceof Error ? error.message : String(error)
-  const download = !navigator.onLine || /fetch|network|could not locate file|error \(\d+\)/i.test(text)
-  post({ type: 'error', reason: download ? 'download' : 'engine' } satisfies AiError)
 }

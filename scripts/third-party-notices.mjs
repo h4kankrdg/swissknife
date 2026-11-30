@@ -79,6 +79,16 @@ they use the Apache License 2.0, which is included below.
   Converted versions: https://huggingface.co/Xenova/whisper-small
   and https://huggingface.co/onnx-community/whisper-base
 
+This site serves this one itself:
+
+- Real-ESRGAN general x4v3, by Xintao Wang, used by the Photo Upscaler
+  https://github.com/xinntao/Real-ESRGAN
+  Converted from the official v0.2.5.0 weights (realesr-general-x4v3 and
+  realesr-general-wdn-x4v3, mixed half and half) by
+  scripts/convert-upscaler-model.py. Its licence:
+
+${readFileSync('workers/models/LICENSE', 'utf8').trim()}
+
 ONNX RUNTIME
 
 The AI engine, ONNX Runtime, also contains other open-source components. Its

@@ -88,6 +88,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/background-remover').then((m) => m.BackgroundRemover),
     { loading: Loading },
   ),
+  'photo-upscaler': dynamic(
+    () => import('@/components/tools/photo-upscaler').then((m) => m.PhotoUpscaler),
+    { loading: Loading },
+  ),
   transcriber: dynamic(
     () => import('@/components/tools/transcriber').then((m) => m.Transcriber),
     { loading: Loading },

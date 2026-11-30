@@ -40,6 +40,11 @@ export default function PrivacyPage() {
             site. Your browser may keep the models for next time. Clearing this
             site&apos;s data removes them.
           </p>
+          <p className="mt-2">
+            The AI Photo Upscaler also runs on your device, but its AI model comes
+            from this site, so it contacts no other service. Your photos and results
+            are not uploaded.
+          </p>
         </section>
         <section>
           <h2 className="text-xl font-semibold text-foreground">No account required</h2>

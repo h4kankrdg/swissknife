@@ -26,14 +26,16 @@ export function AiProgressBar({
   loaded,
   total,
   showBytes = false,
+  showTimeLeft = showBytes,
 }: {
   label: string
   loaded?: number
   total?: number
   showBytes?: boolean
+  showTimeLeft?: boolean
 }) {
   const known = loaded !== undefined && total !== undefined && total > 0
-  const secondsLeft = useSecondsLeft(loaded, total, showBytes)
+  const secondsLeft = useSecondsLeft(loaded, total, showTimeLeft)
   const percent = known ? Math.min(100, Math.floor((loaded / total) * 100)) : undefined
   return (
     <div className="space-y-2 rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
