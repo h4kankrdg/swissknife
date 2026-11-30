@@ -2,12 +2,14 @@
 
 import dynamic from 'next/dynamic'
 import type { ComponentType } from 'react'
+import { useT } from '@/components/i18n'
 import { ToolErrorBoundary } from '@/components/tool-error-boundary'
 
 function Loading() {
+  const t = useT()
   return (
     <div className="rounded-lg border border-border bg-muted/40 p-8 text-center text-sm text-muted-foreground">
-      Loading tool…
+      {t('Loading tool…')}
     </div>
   )
 }
@@ -103,12 +105,13 @@ const REGISTRY: Record<string, ComponentType> = {
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {
+  const t = useT()
   const Component = REGISTRY[toolId]
 
   if (!Component) {
     return (
       <div className="rounded-lg border border-border bg-muted/40 p-8 text-sm text-muted-foreground">
-        This tool is not available yet.
+        {t('This tool is not available yet.')}
       </div>
     )
   }

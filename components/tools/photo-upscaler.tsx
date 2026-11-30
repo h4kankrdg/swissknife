@@ -1,10 +1,12 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { AiProgressBar } from '@/components/ai-progress'
 import { FilePicker } from '@/components/file-picker'
 import { btnGhost, btnPrimary, btnSecondary, fieldBase } from '@/lib/ui'
 import { formatBytes } from '@/lib/format'
+import type { Translate } from '@/lib/i18n'
 import { canvasToBlob } from '@/lib/save-image'
 import { CPU_FAILED, GPU_FAILED, canLoadEarly, detectDevice, type AiDevice } from '@/lib/ai-client'
 import {
@@ -85,16 +87,20 @@ async function openPhoto(file: File): Promise<Photo> {
 }
 
 /** What to expect without a graphics card, where the model is slow. */
-function processorNote(photo: Photo | null): string {
+function processorNote(photo: Photo | null, t: Translate): string {
   if (!photo) {
-    return 'The model runs on your processor, which is slow. The largest photos can take 15 minutes or more, especially on phones.'
+    return t('The model runs on your processor, which is slow. The largest photos can take 15 minutes or more, especially on phones.')
   }
   const minutes = processorMinutes(photo.width, photo.height)
-  const time = minutes < 1 ? 'up to a minute' : `about ${Math.ceil(minutes)} minutes`
-  return `The model runs on your processor, which is slow. This photo could take ${time} on a laptop, and longer on a phone.`
+  const time = minutes < 1 ? t('up to a minute') : t('about {0} minutes', Math.ceil(minutes))
+  return t(
+    'The model runs on your processor, which is slow. This photo could take {0} on a laptop, and longer on a phone.',
+    time,
+  )
 }
 
 export function PhotoUpscaler() {
+  const t = useT()
   const [file, setFile] = useState<File | null>(null)
   const [photo, setPhoto] = useState<Photo | null>(null)
   const [scale, setScale] = useState<Scale>(2)
@@ -321,11 +327,11 @@ export function PhotoUpscaler() {
     <div className="space-y-5">
       <FilePicker
         id="upscale-file"
-        label={file ? file.name : 'Choose a photo'}
+        label={file ? file.name : t('Choose a photo')}
         hint={
           file && photo
-            ? `${photo.width}×${photo.height} · ${formatBytes(file.size)} · click or drop to replace`
-            : 'JPEG, PNG or WebP, up to 50 MB. Click or drop a file here.'
+            ? t('{0} · click or drop to replace', `${photo.width}×${photo.height} · ${formatBytes(file.size)}`)
+            : t('JPEG, PNG or WebP, up to 50 MB. Click or drop a file here.')
         }
         accept={ACCEPTED_TYPES.join(',')}
         onFiles={chooseFile}
@@ -334,7 +340,7 @@ export function PhotoUpscaler() {
 
       <div className="flex flex-wrap items-end gap-4">
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-foreground">Make it</legend>
+          <legend className="mb-1.5 text-sm font-medium text-foreground">{t('Make it')}</legend>
           <div className="flex flex-wrap gap-2">
             {SCALES.map((s) => (
               <label
@@ -353,7 +359,7 @@ export function PhotoUpscaler() {
                   }}
                   className="sr-only"
                 />
-                {s} times larger
+                {t('{0} times larger', s)}
                 {photo && scales.includes(s) && (
                   <span className="text-muted-foreground">
                     {photo.width * s}×{photo.height * s}
@@ -365,7 +371,7 @@ export function PhotoUpscaler() {
         </fieldset>
         <div>
           <label htmlFor="upscale-format" className="mb-1.5 block text-sm font-medium text-foreground">
-            Save as
+            {t('Save as')}
           </label>
           <select
             id="upscale-format"
@@ -374,54 +380,50 @@ export function PhotoUpscaler() {
             onChange={(e) => setFormat(e.target.value as Format)}
             className={`${fieldBase} h-10`}
           >
-            <option value="png">PNG (exact, larger file)</option>
-            <option value="jpeg">JPEG (smaller file)</option>
+            <option value="png">{t('PNG (exact, larger file)')}</option>
+            <option value="jpeg">{t('JPEG (smaller file)')}</option>
           </select>
         </div>
       </div>
       {scale === 4 && (
         <p className="text-sm text-muted-foreground">
-          4 times larger can change eyes, small faces and text. 2 times larger usually looks more
-          natural.
+          {t('4 times larger can change eyes, small faces and text. 2 times larger usually looks more natural.')}
         </p>
       )}
       {photo && !scales.includes(4) && (
         <p className="text-sm text-muted-foreground">
-          4 times larger is only for photos up to about 1 megapixel, because results can be at most{' '}
-          {MAX_MEGAPIXELS.toFixed(1)} megapixels.
+          {t('4 times larger is only for photos up to about 1 megapixel, because results can be at most {0} megapixels.', MAX_MEGAPIXELS.toFixed(1))}
         </p>
       )}
       {photo?.transparent && (
         <p className="text-sm text-muted-foreground">
-          This photo has see-through parts, so it is saved as a PNG to keep them.
+          {t('This photo has see-through parts, so it is saved as a PNG to keep them.')}
         </p>
       )}
 
       <p id="upscale-download" className="text-sm text-muted-foreground">
         {size === null
-          ? 'Checking what your device can use…'
+          ? t('Checking what your device can use…')
           : modelReady
-            ? `The AI model is loaded, so your next photo needs no download.${
-                device === 'wasm' ? ` ${processorNote(photo)}` : ''
+            ? `${t('The AI model is loaded, so your next photo needs no download.')}${
+                device === 'wasm' ? ` ${processorNote(photo, t)}` : ''
               }`
-            : `The first time, your browser downloads an AI model (${size}) and its engine (about 6 MB) from this site. This can start as soon as you choose a photo. It normally keeps them for next time. ${
-                device === 'webgpu'
-                  ? 'The model runs on your graphics card.'
-                  : processorNote(photo)
-              }`}
+            : t('The first time, your browser downloads an AI model ({0}) and its engine (about 6 MB) from this site. This can start as soon as you choose a photo. It normally keeps them for next time. {1}', size, device === 'webgpu'
+                  ? t('The model runs on your graphics card.')
+                  : processorNote(photo, t))}
       </p>
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={upscale} disabled={!device || busy}>
-          {busy ? 'Upscaling…' : 'Upscale photo'}
+          {busy ? t('Upscaling…') : t('Upscale photo')}
         </button>
         {busy ? (
           <button type="button" className={btnGhost} onClick={stopWorker}>
-            Cancel
+            {t('Cancel')}
           </button>
         ) : (
           <button type="button" className={btnGhost} onClick={reset}>
-            Reset
+            {t('Reset')}
           </button>
         )}
       </div>
@@ -430,7 +432,7 @@ export function PhotoUpscaler() {
         // Each step has its own key, so one step's speed never sets another's time left.
         <AiProgressBar
           key="download"
-          label="Getting the AI model"
+          label={t('Getting the AI model')}
           loaded={progress.loaded}
           total={progress.total}
           showBytes
@@ -440,14 +442,14 @@ export function PhotoUpscaler() {
           key="first"
           label={
             device === 'wasm'
-              ? 'Upscaling. The first part can take 20 seconds or more'
-              : 'Upscaling'
+              ? t('Upscaling. The first part can take 20 seconds or more')
+              : t('Upscaling')
           }
         />
       ) : progress?.step === 'working' ? (
         <AiProgressBar
           key="working"
-          label="Upscaling"
+          label={t('Upscaling')}
           loaded={progress.done}
           total={progress.total}
           showTimeLeft
@@ -455,12 +457,16 @@ export function PhotoUpscaler() {
       ) : progress ? (
         <AiProgressBar
           key={progress.step}
-          label={progress.step === 'saving' ? 'Saving the result' : 'Starting the AI model'}
+          label={progress.step === 'saving' ? t('Saving the result') : t('Starting the AI model')}
         />
       ) : early ? (
         <AiProgressBar
           key="early"
-          label={`${early.loaded < early.total ? 'Getting' : 'Starting'} the AI model. You can press the button now`}
+          label={
+            early.loaded < early.total
+              ? t('Getting the AI model. You can press the button now')
+              : t('Starting the AI model. You can press the button now')
+          }
           loaded={early.loaded}
           total={early.total}
           showBytes
@@ -470,7 +476,7 @@ export function PhotoUpscaler() {
       <div aria-live="polite">
         {error && (
           <p id="upscale-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -487,7 +493,7 @@ export function PhotoUpscaler() {
             {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
             <img
               src={result.url}
-              alt="Your upscaled photo"
+              alt={t('Your upscaled photo')}
               className={
                 fullSize
                   ? 'max-w-none'
@@ -510,10 +516,10 @@ export function PhotoUpscaler() {
               download={`${file.name.replace(/\.[^.]+$/, '') || 'photo'}-${output.scale}x.${result.format === 'jpeg' ? 'jpg' : 'png'}`}
               className={btnPrimary}
             >
-              Download {result.format === 'jpeg' ? 'JPEG' : 'PNG'}
+              {t('Download {0}', result.format === 'jpeg' ? t('JPEG') : t('PNG'))}
             </a>
             <button type="button" className={btnSecondary} onClick={() => setFullSize((v) => !v)}>
-              {fullSize ? 'Fit to screen' : 'View actual size'}
+              {fullSize ? t('Fit to screen') : t('View actual size')}
             </button>
             <span className="text-sm text-muted-foreground">
               {output.canvas.width}×{output.canvas.height} · {formatBytes(result.size)}
@@ -523,9 +529,7 @@ export function PhotoUpscaler() {
       )}
 
       <p className="text-sm text-muted-foreground">
-        The AI adds detail that was not in the photo. Faces, small text and fine patterns can
-        come out changed or wrong, especially in very small photos. Don&apos;t rely on the
-        result as evidence, or to read text, numbers or faces that are unclear in the original.
+        {t("The AI adds detail that was not in the photo. Faces, small text and fine patterns can come out changed or wrong, especially in very small photos. Don't rely on the result as evidence, or to read text, numbers or faces that are unclear in the original.")}
       </p>
     </div>
   )

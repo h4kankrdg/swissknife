@@ -1,12 +1,13 @@
 'use client'
 
+import { Link, useT } from '@/components/i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
 import { searchTools } from '@/lib/search'
 import { ToolCard } from '@/components/tool-card'
 import type { Tool } from '@/lib/tools'
 
 export function HomeSearch({ tools }: { tools: Tool[] }) {
+  const t = useT()
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -26,14 +27,14 @@ export function HomeSearch({ tools }: { tools: Tool[] }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  const results = useMemo(() => searchTools(query, tools), [query, tools])
+  const results = useMemo(() => searchTools(query, tools, t), [query, tools, t])
   const trimmed = query.trim()
 
   return (
     <div>
       <form role="search" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="home-search" className="sr-only">
-          Search tools
+          {t('Search tools')}
         </label>
         <div className="relative">
           <span
@@ -52,7 +53,7 @@ export function HomeSearch({ tools }: { tools: Tool[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoComplete="off"
-            placeholder="Search tools, e.g. 'compress image'"
+            placeholder={t("Search tools, e.g. 'compress image'")}
             className="h-14 w-full rounded-lg border border-border bg-card pl-12 pr-4 text-base sm:pr-14 text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
           />
           <kbd
@@ -69,8 +70,9 @@ export function HomeSearch({ tools }: { tools: Tool[] }) {
           {results.length > 0 ? (
             <>
               <p className="mb-3 text-sm text-muted-foreground">
-                {results.length} {results.length === 1 ? 'tool' : 'tools'} match
-                {' '}&ldquo;{trimmed}&rdquo;
+                {results.length === 1
+                  ? t('1 tool matches “{0}”', trimmed)
+                  : t('{0} tools match “{1}”', results.length, trimmed)}
               </p>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {results.map((r) => (
@@ -83,16 +85,16 @@ export function HomeSearch({ tools }: { tools: Tool[] }) {
           ) : (
             <div className="rounded-lg border border-border bg-muted/40 p-6 text-center">
               <p className="text-[15px] font-medium text-foreground">
-                No tool matches that yet.
+                {t('No tool matches that yet.')}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Want it to exist? Requesting it helps us prioritize.
+                {t('Want it to exist? Requesting it helps us prioritize.')}
               </p>
               <Link
                 href="/feedback"
                 className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
-                Request this tool
+                {t('Request this tool')}
               </Link>
             </div>
           )}

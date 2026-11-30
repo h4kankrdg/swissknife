@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { FilePicker } from '@/components/file-picker'
 import { moveItem, OrderedFileList } from '@/components/ordered-file-list'
@@ -24,6 +25,8 @@ interface Result {
 }
 
 export function PdfMerger() {
+  const t = useT()
+  const pageCount = (n: number) => (n === 1 ? t('1 page') : t('{0} pages', n))
   const [items, setItems] = useState<Item[]>([])
   const [errors, setErrors] = useState<string[]>([])
   const [result, setResult] = useState<Result | null>(null)
@@ -117,27 +120,30 @@ export function PdfMerger() {
     <div className="space-y-5">
       <FilePicker
         id="pdf-files"
-        label="Add PDF files"
-        hint={`Choose or drop PDFs. Up to ${MAX_FILES} files, ${formatBytes(MAX_TOTAL_BYTES)} in total.`}
+        label={t('Add PDF files')}
+        hint={t('Choose or drop PDFs. Up to {0} files, {1} in total.', MAX_FILES, formatBytes(MAX_TOTAL_BYTES))}
         accept="application/pdf,.pdf"
         multiple
         onFiles={addFiles}
         describedBy={errors.length ? 'pdf-errors' : undefined}
       />
 
-      {busy === 'reading' && <p className="text-sm text-muted-foreground">Reading files…</p>}
+      {busy === 'reading' && <p className="text-sm text-muted-foreground">{t('Reading files…')}</p>}
 
       {items.length > 0 && (
         <div>
           <h2 className="mb-2 text-sm font-medium text-foreground">
-            Merge order ({items.length} {items.length === 1 ? 'file' : 'files'}, {totalPages}{' '}
-            {totalPages === 1 ? 'page' : 'pages'})
+            {t(
+              'Merge order ({0}, {1})',
+              items.length === 1 ? t('1 file') : t('{0} files', items.length),
+              pageCount(totalPages),
+            )}
           </h2>
           <OrderedFileList
             items={items.map(({ id, file, pages }) => ({
               id,
               name: file.name,
-              detail: `${pages} ${pages === 1 ? 'page' : 'pages'} · ${formatBytes(file.size)}`,
+              detail: `${pageCount(pages)} · ${formatBytes(file.size)}`,
             }))}
             disabled={busy !== null}
             onMove={move}
@@ -148,10 +154,10 @@ export function PdfMerger() {
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={merge} disabled={busy !== null}>
-          {busy === 'merging' ? 'Merging…' : 'Merge PDFs'}
+          {busy === 'merging' ? t('Merging…') : t('Merge PDFs')}
         </button>
         <button type="button" className={btnGhost} onClick={reset} disabled={busy !== null}>
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
@@ -159,7 +165,7 @@ export function PdfMerger() {
         {errors.length > 0 && (
           <ul id="pdf-errors" role="alert" className="space-y-1 text-sm text-destructive">
             {errors.map((e) => (
-              <li key={e}>{e}</li>
+              <li key={e}>{t(e)}</li>
             ))}
           </ul>
         )}
@@ -168,11 +174,10 @@ export function PdfMerger() {
       {result && (
         <div className="space-y-3" aria-live="polite">
           <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
-            Merged {result.files} files into one PDF: {result.pages}{' '}
-            {result.pages === 1 ? 'page' : 'pages'}, {formatBytes(result.size)}.
+            {t('Merged {0} files into one PDF: {1}, {2}.', result.files, pageCount(result.pages), formatBytes(result.size))}
           </p>
           <a href={result.url} download="merged.pdf" className={btnPrimary}>
-            Download merged.pdf
+            {t('Download merged.pdf')}
           </a>
         </div>
       )}

@@ -1,3 +1,7 @@
+'use client'
+
+import { useT } from '@/components/i18n'
+import { rich } from '@/lib/rich-text'
 import type { ProcessingMode } from '@/lib/tools'
 
 function ShieldIcon() {
@@ -50,6 +54,7 @@ export function PrivacyNotice({
   usesAiModel?: boolean
   serverNote?: string
 }) {
+  const t = useT()
   if (mode === 'local') {
     return (
       <div
@@ -58,10 +63,9 @@ export function PrivacyNotice({
       >
         <ShieldIcon />
         <p className="leading-relaxed">
-          <span className="font-semibold">Processed locally</span> — your data
-          stays in your browser. Nothing is uploaded.
+          {rich(t('{0} — your data stays in your browser. Nothing is uploaded.'), <span className="font-semibold">{t('Processed locally')}</span>)}
           {usesAiModel &&
-            ' The AI model is downloaded from Hugging Face, which can see your IP address but not your files.'}
+            ` ${t('The AI model is downloaded from Hugging Face, which can see your IP address but not your files.')}`}
         </p>
       </div>
     )
@@ -74,9 +78,8 @@ export function PrivacyNotice({
     >
       <InfoIcon />
       <p className="leading-relaxed">
-        <span className="font-semibold">Server processing required</span> — your
-        file will be processed temporarily and deleted automatically.
-        {serverNote ? ` ${serverNote}` : ''}
+        {rich(t('{0} — your file will be processed temporarily and deleted automatically.'), <span className="font-semibold">{t('Server processing required')}</span>)}
+        {serverNote ? ` ${t(serverNote)}` : ''}
       </p>
     </div>
   )

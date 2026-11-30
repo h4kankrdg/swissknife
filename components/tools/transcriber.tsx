@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { AiProgressBar } from '@/components/ai-progress'
 import { CopyButton } from '@/components/copy-button'
@@ -123,6 +124,7 @@ async function readSound(file: File): Promise<Float32Array<ArrayBuffer>> {
 }
 
 export function Transcriber() {
+  const t = useT()
   const [file, setFile] = useState<File | null>(null)
   const [language, setLanguage] = useState('en')
   const [model, setModel] = useState<ModelId>('accurate')
@@ -356,11 +358,11 @@ export function Transcriber() {
     <div className="space-y-5">
       <FilePicker
         id="transcribe-file"
-        label={file ? file.name : 'Choose an audio or video file'}
+        label={file ? file.name : t('Choose an audio or video file')}
         hint={
           file
-            ? `${formatBytes(file.size)} · click or drop to replace`
-            : `MP3, MP4 and other formats your browser can play. Up to ${MAX_SECONDS / 60} minutes and ${formatBytes(MAX_BYTES)}.`
+            ? t('{0} · click or drop to replace', formatBytes(file.size))
+            : t('MP3, MP4 and other formats your browser can play. Up to {0} minutes and {1}.', MAX_SECONDS / 60, formatBytes(MAX_BYTES))
         }
         accept="audio/*,video/*"
         onFiles={chooseFile}
@@ -373,7 +375,7 @@ export function Transcriber() {
             htmlFor="transcribe-language"
             className="mb-1.5 block text-sm font-medium text-foreground"
           >
-            Language spoken
+            {t('Language spoken')}
           </label>
           <select
             id="transcribe-language"
@@ -388,7 +390,7 @@ export function Transcriber() {
           >
             {LANGUAGES.map(([code, name]) => (
               <option key={code} value={code}>
-                {name}
+                {t(name)}
               </option>
             ))}
           </select>
@@ -398,7 +400,7 @@ export function Transcriber() {
             htmlFor="transcribe-model"
             className="mb-1.5 block text-sm font-medium text-foreground"
           >
-            AI model
+            {t('AI model')}
           </label>
           <select
             id="transcribe-model"
@@ -409,23 +411,23 @@ export function Transcriber() {
           >
             {(Object.keys(MODELS) as ModelId[]).map((id) => (
               <option key={id} value={id}>
-                {MODEL_NAMES[id]}
-                {device ? ` (${MODELS[id].setups[device].megabytes} MB)` : ''}
+                {t(MODEL_NAMES[id])}
+                {device ? t(' ({0} MB)', MODELS[id].setups[device].megabytes) : ''}
               </option>
             ))}
           </select>
         </div>
       </div>
       <p id="transcribe-language-help" className="text-sm text-muted-foreground">
-        Choose the language people speak in the file. The wrong one gives wrong text.
+        {t('Choose the language people speak in the file. The wrong one gives wrong text.')}
       </p>
 
       <p id="transcribe-download" className="text-sm text-muted-foreground">
         {device === null
-          ? 'Checking what your device can use…'
+          ? t('Checking what your device can use…')
           : ready === setup
-            ? 'The AI model is loaded, so your next file needs no download.'
-            : `The first time, your browser downloads the chosen AI model (${MODELS[model].setups[device].megabytes} MB) from Hugging Face and its engine (about 6 MB) from this site. This can start as soon as you choose a file. It normally keeps them for next time. Be careful on mobile data.`}
+            ? t('The AI model is loaded, so your next file needs no download.')
+            : t('The first time, your browser downloads the chosen AI model ({0} MB) from Hugging Face and its engine (about 6 MB) from this site. This can start as soon as you choose a file. It normally keeps them for next time. Be careful on mobile data.', MODELS[model].setups[device].megabytes)}
       </p>
 
       <div className="flex flex-wrap gap-2">
@@ -435,41 +437,40 @@ export function Transcriber() {
           onClick={transcribe}
           disabled={!device || busy}
         >
-          {busy ? 'Transcribing…' : 'Transcribe'}
+          {busy ? t('Transcribing…') : t('Transcribe')}
         </button>
         {busy ? (
           <button type="button" className={btnGhost} onClick={stopEarly}>
-            {progress.step === 'working' && result ? 'Stop and keep the text' : 'Cancel'}
+            {progress.step === 'working' && result ? t('Stop and keep the text') : t('Cancel')}
           </button>
         ) : (
           <button type="button" className={btnGhost} onClick={reset}>
-            Reset
+            {t('Reset')}
           </button>
         )}
       </div>
 
       {progress?.step === 'download' && progress.loaded < progress.total ? (
         <AiProgressBar
-          label="Getting the AI model"
+          label={t('Getting the AI model')}
           loaded={progress.loaded}
           total={progress.total}
           showBytes
         />
       ) : progress?.step === 'working' ? (
         <div className="space-y-2">
-          <AiProgressBar label="Transcribing" loaded={progress.seconds} total={progress.total} />
+          <AiProgressBar label={t('Transcribing')} loaded={progress.seconds} total={progress.total} />
           <p className="text-sm text-muted-foreground">
-            {wholeSeconds(progress.seconds)} of {wholeSeconds(progress.total)} done. Keep this page
-            open. Long files can take a while, especially on phones.
+            {t('{0} of {1} done. Keep this page open. Long files can take a while, especially on phones.', wholeSeconds(progress.seconds), wholeSeconds(progress.total))}
           </p>
         </div>
       ) : progress ? (
         <AiProgressBar
-          label={progress.step === 'reading' ? 'Reading the file' : 'Starting the AI model'}
+          label={progress.step === 'reading' ? t('Reading the file') : t('Starting the AI model')}
         />
       ) : early ? (
         <AiProgressBar
-          label="Getting the AI model. You can press the button now"
+          label={t('Getting the AI model. You can press the button now')}
           loaded={early.loaded}
           total={early.total}
           showBytes
@@ -479,7 +480,7 @@ export function Transcriber() {
       <div aria-live="polite">
         {error && (
           <p id="transcribe-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -488,15 +489,14 @@ export function Transcriber() {
         <div className="space-y-3">
           {result.stopped && (
             <p role="status" className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
-              This text is incomplete. It covers the first {wholeSeconds(result.stopped.seconds)} of{' '}
-              {wholeSeconds(result.stopped.total)}.
+              {t('This text is incomplete. It covers the first {0} of {1}.', wholeSeconds(result.stopped.seconds), wholeSeconds(result.stopped.total))}
             </p>
           )}
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="transcribe-output" className="text-sm font-medium text-foreground">
-              Text
+              {t('Text')}
             </label>
-            <CopyButton value={text} label="Copy text" className="h-9 px-3" />
+            <CopyButton value={text} label={t('Copy text')} className="h-9 px-3" />
           </div>
           <textarea
             id="transcribe-output"
@@ -510,13 +510,13 @@ export function Transcriber() {
           {!busy && (
             <div className="flex flex-wrap gap-2">
               <button type="button" className={btnPrimary} onClick={() => download('txt')}>
-                Download text
+                {t('Download text')}
               </button>
               <button type="button" className={btnSecondary} onClick={() => download('srt')}>
-                Subtitles (SRT)
+                {t('Subtitles (SRT)')}
               </button>
               <button type="button" className={btnSecondary} onClick={() => download('vtt')}>
-                Subtitles (VTT)
+                {t('Subtitles (VTT)')}
               </button>
             </div>
           )}
@@ -524,9 +524,7 @@ export function Transcriber() {
       )}
 
       <p className="text-sm text-muted-foreground">
-        Transcripts can contain mistakes, missing words or words nobody said. Accuracy depends on
-        the language, accents, background noise and several people talking at once. Check the text
-        before relying on it, especially names and numbers.
+        {t('Transcripts can contain mistakes, missing words or words nobody said. Accuracy depends on the language, accents, background noise and several people talking at once. Check the text before relying on it, especially names and numbers.')}
       </p>
     </div>
   )

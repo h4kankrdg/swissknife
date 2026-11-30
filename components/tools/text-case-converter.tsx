@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary, btnGhost } from '@/lib/ui'
@@ -16,6 +17,7 @@ const OPTIONS: { id: CaseId; label: string }[] = [
 ]
 
 export function TextCaseConverter() {
+  const t = useT()
   const [input, setInput] = useState('')
   const [mode, setMode] = useState<CaseId>('sentence')
   const [output, setOutput] = useState('')
@@ -51,7 +53,7 @@ export function TextCaseConverter() {
           htmlFor="case-input"
           className="mb-1.5 block text-sm font-medium text-foreground"
         >
-          Text
+          {t('Text')}
         </label>
         <textarea
           id="case-input"
@@ -61,7 +63,7 @@ export function TextCaseConverter() {
             clearResult()
           }}
           rows={6}
-          placeholder="Type or paste text"
+          placeholder={t('Type or paste text')}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'case-error' : undefined}
           className="w-full rounded-md border border-border bg-card p-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
@@ -74,7 +76,7 @@ export function TextCaseConverter() {
             htmlFor="case-mode"
             className="mb-1.5 block text-sm font-medium text-foreground"
           >
-            Convert to
+            {t('Convert to')}
           </label>
           <select
             id="case-mode"
@@ -87,13 +89,13 @@ export function TextCaseConverter() {
           >
             {OPTIONS.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.label}
+                {t(o.label)}
               </option>
             ))}
           </select>
         </div>
         <button type="button" className={btnPrimary} onClick={run}>
-          Convert text
+          {t('Convert text')}
         </button>
         <button
           type="button"
@@ -103,14 +105,14 @@ export function TextCaseConverter() {
             clearResult()
           }}
         >
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
       <div aria-live="polite">
         {error && (
           <p id="case-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -119,7 +121,7 @@ export function TextCaseConverter() {
         <div aria-live="polite">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label htmlFor="case-output" className="text-sm font-medium text-foreground">
-              Result
+              {t('Result')}
             </label>
             <CopyButton value={output} className="h-9 px-3" />
           </div>

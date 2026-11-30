@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { AiProgressBar } from '@/components/ai-progress'
 import { FilePicker } from '@/components/file-picker'
@@ -52,6 +53,7 @@ interface Result {
 type Work = { step: 'opening' } | { step: 'converting'; attempt: number; fraction: number }
 
 export function VideoConverter() {
+  const t = useT()
   const [file, setFile] = useState<{ file: File; url: string } | null>(null)
   const [info, setInfo] = useState<VideoInfo | null>(null)
   const [canPreview, setCanPreview] = useState(true)
@@ -239,7 +241,7 @@ export function VideoConverter() {
   ) => (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
-        {label}
+        {t(label)}
       </label>
       <div className="flex flex-wrap gap-2">
         <input
@@ -250,7 +252,7 @@ export function VideoConverter() {
           maxLength={20}
           value={value}
           disabled={converting}
-          placeholder={id === 'video-end' ? (info ? formatTime(info.seconds) : 'End') : '0:00'}
+          placeholder={id === 'video-end' ? (info ? formatTime(info.seconds) : t('End')) : '0:00'}
           onChange={(e) => {
             set(e.target.value)
             clearResult()
@@ -268,7 +270,7 @@ export function VideoConverter() {
               clearResult()
             }}
           >
-            {button}
+            {t(button)}
           </button>
         )}
       </div>
@@ -279,11 +281,11 @@ export function VideoConverter() {
     <div className="space-y-5">
       <FilePicker
         id="video-file"
-        label={file ? file.file.name : 'Choose a video'}
+        label={file ? file.file.name : t('Choose a video')}
         hint={
           file
-            ? `${formatBytes(file.file.size)} · click or drop to replace`
-            : 'MP4, MOV, MKV, WebM or TS, up to 2 GB. Click or drop a file here.'
+            ? t('{0} · click or drop to replace', formatBytes(file.file.size))
+            : t('MP4, MOV, MKV, WebM or TS, up to 2 GB. Click or drop a file here.')
         }
         accept="video/*,.mkv,.mts,.m2ts"
         onFiles={choose}
@@ -300,18 +302,18 @@ export function VideoConverter() {
               controls
               playsInline
               preload="metadata"
-              aria-label={`Watch ${file.file.name}`}
+              aria-label={t('Watch {0}', file.file.name)}
               className="max-h-80 w-full rounded-md bg-black"
               onError={() => setCanPreview(false)}
             />
           ) : (
             <p className="text-sm text-muted-foreground">
-              Your browser can&apos;t play this video, but it may still be able to convert it.
+              {t("Your browser can't play this video, but it may still be able to convert it.")}
             </p>
           )}
           <p className="text-sm text-muted-foreground">
             {info.width}×{info.height} · {formatTime(Math.round(info.seconds))} ·{' '}
-            {info.hasSound ? 'has sound' : 'no sound'}
+            {info.hasSound ? t('has sound') : t('no sound')}
           </p>
         </div>
       )}
@@ -319,7 +321,7 @@ export function VideoConverter() {
       {info && (
         <>
           <fieldset disabled={converting} className="space-y-3">
-            <legend className="mb-1.5 text-sm font-medium text-foreground">Save as</legend>
+            <legend className="mb-1.5 text-sm font-medium text-foreground">{t('Save as')}</legend>
             {(
               [
                 ['mp4', 'MP4', 'Keeps the original quality when possible, and plays on most devices.'],
@@ -341,8 +343,8 @@ export function VideoConverter() {
                   className="mt-0.5 size-4 accent-primary"
                 />
                 <span>
-                  <span className="font-medium">{label}</span>
-                  <span className="block text-muted-foreground">{help}</span>
+                  <span className="font-medium">{t(label)}</span>
+                  <span className="block text-muted-foreground">{t(help)}</span>
                 </span>
               </label>
             ))}
@@ -354,7 +356,7 @@ export function VideoConverter() {
                 htmlFor="video-size"
                 className="mb-1.5 block text-sm font-medium text-foreground"
               >
-                Biggest size (MB)
+                {t('Biggest size (MB)')}
               </label>
               <input
                 id="video-size"
@@ -372,7 +374,7 @@ export function VideoConverter() {
                 className={`${fieldBase} h-10 w-32`}
               />
               <p id="video-size-help" className="mt-1.5 text-xs text-muted-foreground">
-                Check the limit of the app or website you&apos;re sending it with.
+                {t("Check the limit of the app or website you're sending it with.")}
               </p>
             </div>
           )}
@@ -389,7 +391,7 @@ export function VideoConverter() {
                 }}
                 className="size-4 accent-primary"
               />
-              Remove the sound
+              {t('Remove the sound')}
             </label>
           )}
 
@@ -399,14 +401,13 @@ export function VideoConverter() {
               {timeField('video-end', 'End (optional)', end, setEnd, 'End at player position')}
             </div>
             <p id="video-trim-help" className="text-xs text-muted-foreground">
-              To keep only part of the video, enter times as 1:15 or 75.5 (seconds). Trimmed video is
-              re-encoded, so nothing outside your chosen part stays in the file.
+              {t('To keep only part of the video, enter times as 1:15 or 75.5 (seconds). Trimmed video is re-encoded, so nothing outside your chosen part stays in the file.')}
             </p>
           </div>
 
           {info.hdr && saveAs !== 'sound' && (
             <p className="text-sm text-muted-foreground">
-              This is an HDR video. Its colors may look different after converting.
+              {t('This is an HDR video. Its colors may look different after converting.')}
             </p>
           )}
         </>
@@ -419,26 +420,26 @@ export function VideoConverter() {
           onClick={convert}
           disabled={work !== null}
         >
-          {converting ? 'Converting…' : 'Convert'}
+          {converting ? t('Converting…') : t('Convert')}
         </button>
         {converting ? (
           <button type="button" className={btnGhost} onClick={stopWorker}>
-            Cancel
+            {t('Cancel')}
           </button>
         ) : (
           <button type="button" className={btnGhost} onClick={reset}>
-            Reset
+            {t('Reset')}
           </button>
         )}
       </div>
 
-      {work?.step === 'opening' && <AiProgressBar label="Opening the video" />}
+      {work?.step === 'opening' && <AiProgressBar label={t('Opening the video')} />}
       {work?.step === 'converting' && (
         <AiProgressBar
           label={
             work.attempt === 1
-              ? 'Converting. Keep this tab open'
-              : 'That came out too big, so trying again at a lower quality'
+              ? t('Converting. Keep this tab open')
+              : t('That came out too big, so trying again at a lower quality')
           }
           loaded={work.fraction}
           total={1}
@@ -448,20 +449,19 @@ export function VideoConverter() {
       <div aria-live="polite">
         {error && (
           <p id="video-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
         {result && file && (
           <div className="space-y-3">
             <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
               {result.isVideo
-                ? `Your video is ready: ${result.width}×${result.height}, ${formatBytes(result.size)}. The original is ${formatBytes(file.file.size)}.`
-                : `Your sound file is ready (${formatBytes(result.size)}).`}
+                ? t('Your video is ready: {0}×{1}, {2}. The original is {3}.', result.width, result.height, formatBytes(result.size), formatBytes(file.file.size))
+                : t('Your sound file is ready ({0}).', formatBytes(result.size))}
             </p>
             {result.unusualFormat && (
               <p className="text-sm text-muted-foreground">
-                Your browser can&apos;t make the most common kind of MP4, so some apps and devices
-                may not play this file. Chrome or Edge may work better.
+                {t("Your browser can't make the most common kind of MP4, so some apps and devices may not play this file. Chrome or Edge may work better.")}
               </p>
             )}
             {result.isVideo ? (
@@ -469,28 +469,26 @@ export function VideoConverter() {
                 src={result.url}
                 controls
                 playsInline
-                aria-label="Watch the new video"
+                aria-label={t('Watch the new video')}
                 className="max-h-80 w-full rounded-md bg-black"
               />
             ) : (
               <audio
                 src={result.url}
                 controls
-                aria-label="Listen to the sound"
+                aria-label={t('Listen to the sound')}
                 className="w-full"
               />
             )}
             <a href={result.url} download={result.name} className={btnPrimary}>
-              Download {result.isVideo ? 'video' : 'sound'}
+              {result.isVideo ? t('Download video') : t('Download sound')}
             </a>
           </div>
         )}
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Converting uses your device&apos;s own power, so long or high-resolution videos can take a
-        while, especially on phones. Location and other extra details saved with the video
-        aren&apos;t copied to the new file.
+        {t("Converting uses your device's own power, so long or high-resolution videos can take a while, especially on phones. Location and other extra details saved with the video aren't copied to the new file.")}
       </p>
     </div>
   )

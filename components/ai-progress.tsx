@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { formatBytes, formatTimeLeft } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -34,6 +35,7 @@ export function AiProgressBar({
   showBytes?: boolean
   showTimeLeft?: boolean
 }) {
+  const t = useT()
   const known = loaded !== undefined && total !== undefined && total > 0
   const secondsLeft = useSecondsLeft(loaded, total, showTimeLeft)
   const percent = known ? Math.min(100, Math.floor((loaded / total) * 100)) : undefined
@@ -43,8 +45,8 @@ export function AiProgressBar({
         <span role="status">{label}</span>
         {known && (
           <span className="tabular-nums text-muted-foreground">
-            {showBytes && `${formatBytes(loaded)} of ${formatBytes(total)} · `}
-            {percent}%{secondsLeft !== null && ` · ${formatTimeLeft(secondsLeft)}`}
+            {showBytes && `${t('{0} of {1}', formatBytes(loaded), formatBytes(total))} · `}
+            {percent}%{secondsLeft !== null && ` · ${t(formatTimeLeft(secondsLeft))}`}
           </span>
         )}
       </p>

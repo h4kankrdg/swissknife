@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { SkipLink } from '@/components/skip-link'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Swiss Knife — Useful tools. One place.',
-    template: '%s — Swiss Knife',
-  },
+  metadataBase: new URL(SITE_URL),
+  // Each language's layout adds "— Swiss Knife" to its pages' titles.
+  title: 'Swiss Knife — Useful tools. One place.',
   description:
     'Swiss Knife is a free, open-source, local-first collection of useful tools that make complicated things simple. No accounts. No ads. No paywalls.',
   applicationName: 'Swiss Knife',
@@ -38,16 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className="font-sans antialiased">
-        <SkipLink />
-        <div className="flex min-h-dvh flex-col">
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </div>
-      </body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }

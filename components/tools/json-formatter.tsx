@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary, btnSecondary, btnGhost } from '@/lib/ui'
@@ -13,6 +14,7 @@ function listSome(items: string[]): string {
 }
 
 export function JsonFormatter() {
+  const t = useT()
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -86,7 +88,7 @@ export function JsonFormatter() {
           htmlFor="json-input"
           className="mb-1.5 block text-sm font-medium text-foreground"
         >
-          JSON input
+          {t('JSON input')}
         </label>
         <textarea
           id="json-input"
@@ -97,7 +99,7 @@ export function JsonFormatter() {
           }}
           spellCheck={false}
           rows={10}
-          placeholder='{"hello": "world"}'
+          placeholder={t('{"hello": "world"}')}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'json-error' : undefined}
           className="w-full rounded-md border border-border bg-card p-3 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
@@ -106,13 +108,13 @@ export function JsonFormatter() {
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={() => process(false)}>
-          Format JSON
+          {t('Format JSON')}
         </button>
         <button type="button" className={btnSecondary} onClick={() => process(true)}>
-          Compact JSON
+          {t('Compact JSON')}
         </button>
         <button type="button" className={btnGhost} onClick={reset}>
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
@@ -123,11 +125,11 @@ export function JsonFormatter() {
             role="alert"
             className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
           >
-            {error}
+            {t(error)}
           </p>
         )}
         {valid && !error && (
-          <p className="text-sm font-medium text-success">Valid JSON.</p>
+          <p className="text-sm font-medium text-success">{t('Valid JSON.')}</p>
         )}
         {warnings.length > 0 && (
           <div
@@ -137,7 +139,7 @@ export function JsonFormatter() {
           >
             {warnings.map((w) => (
               <p key={w}>
-                <span className="font-semibold">Check the result:</span> {w}
+                <span className="font-semibold">{t('Check the result:')}</span> {t(w)}
               </p>
             ))}
           </div>
@@ -148,7 +150,7 @@ export function JsonFormatter() {
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label htmlFor="json-output" className="text-sm font-medium text-foreground">
-              Result
+              {t('Result')}
             </label>
             <CopyButton value={output} className="h-9 px-3" />
           </div>

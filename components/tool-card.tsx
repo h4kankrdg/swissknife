@@ -1,4 +1,7 @@
-import Link from 'next/link'
+'use client'
+
+import { Link, useT } from '@/components/i18n'
+import { rich } from '@/lib/rich-text'
 import { getCategory, type Tool } from '@/lib/tools'
 import { ProcessingBadge, SourceBadge, StatusBadge } from '@/components/processing-badge'
 
@@ -9,6 +12,7 @@ export function ToolCard({
   tool: Tool
   matchedPhrase?: string
 }) {
+  const t = useT()
   const category = getCategory(tool.category)
 
   return (
@@ -29,14 +33,14 @@ export function ToolCard({
 
       {matchedPhrase && (
         <p className="mt-2 text-xs text-muted-foreground">
-          Matches: <span className="font-medium text-foreground">{matchedPhrase}</span>
+          {rich(t('Matches: {0}'), <span className="font-medium text-foreground">{matchedPhrase}</span>)}
         </p>
       )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2 pt-1">
         {category && (
           <span className="text-xs font-medium text-muted-foreground">
-            {category.name}
+            {t(category.name)}
           </span>
         )}
         <span aria-hidden="true" className="text-border">·</span>

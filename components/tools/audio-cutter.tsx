@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { FilePicker } from '@/components/file-picker'
 import { btnGhost, btnPrimary, btnSecondary, fieldBase } from '@/lib/ui'
@@ -36,6 +37,7 @@ async function decode(file: File): Promise<AudioBuffer> {
 }
 
 export function AudioCutter() {
+  const t = useT()
   const [file, setFile] = useState<{ file: File; url: string } | null>(null)
   /** Length in seconds; null until known, Infinity if the file does not say. */
   const [duration, setDuration] = useState<number | null>(null)
@@ -160,7 +162,7 @@ export function AudioCutter() {
   ) => (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
-        {label}
+        {t(label)}
       </label>
       <div className="flex flex-wrap gap-2">
         <input
@@ -169,7 +171,7 @@ export function AudioCutter() {
           value={value}
           autoComplete="off"
           maxLength={20}
-          placeholder={id === 'cut-end' ? 'End of file' : '0:00'}
+          placeholder={id === 'cut-end' ? t('End of file') : '0:00'}
           onChange={(e) => {
             set(e.target.value)
             clearResult()
@@ -187,7 +189,7 @@ export function AudioCutter() {
             clearResult()
           }}
         >
-          {button}
+          {t(button)}
         </button>
       </div>
     </div>
@@ -197,11 +199,11 @@ export function AudioCutter() {
     <div className="space-y-5">
       <FilePicker
         id="cut-file"
-        label={file ? file.file.name : 'Choose an audio or video file'}
+        label={file ? file.file.name : t('Choose an audio or video file')}
         hint={
           file
-            ? `${formatBytes(file.file.size)} · click or drop to replace`
-            : `Up to ${MAX_SECONDS / 60} minutes and ${formatBytes(MAX_BYTES)}. For a video, only its sound is used.`
+            ? t('{0} · click or drop to replace', formatBytes(file.file.size))
+            : t('Up to {0} minutes and {1}. For a video, only its sound is used.', MAX_SECONDS / 60, formatBytes(MAX_BYTES))
         }
         accept="audio/*,video/*"
         onFiles={choose}
@@ -215,7 +217,7 @@ export function AudioCutter() {
           src={file.url}
           controls
           preload="metadata"
-          aria-label={`Listen to ${file.file.name}`}
+          aria-label={t('Listen to {0}', file.file.name)}
           className="w-full"
           onLoadedMetadata={(e) => onLength(e.currentTarget.duration)}
           onError={() => {
@@ -232,33 +234,32 @@ export function AudioCutter() {
         {timeField('cut-end', 'End', end, setEnd, 'End at player position')}
       </div>
       <p id="cut-help" className="text-xs text-muted-foreground">
-        Enter times as 1:15 or 75.5 (seconds), or play the file, pause it and use the buttons.
+        {t('Enter times as 1:15 or 75.5 (seconds), or play the file, pause it and use the buttons.')}
       </p>
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={cut} disabled={busy}>
-          {busy ? 'Cutting…' : 'Cut audio'}
+          {busy ? t('Cutting…') : t('Cut audio')}
         </button>
         <button type="button" className={btnGhost} onClick={reset}>
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
       <div aria-live="polite">
         {error && (
           <p id="cut-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
         {result && (
           <div className="space-y-3">
             <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
-              Your clip is {formatTime(result.seconds)} long ({formatBytes(result.size)}). It is a WAV
-              file, which is usually larger than an MP3.
+              {t('Your clip is {0} long ({1}). It is a WAV file, which is usually larger than an MP3.', formatTime(result.seconds), formatBytes(result.size))}
             </p>
-            <audio src={result.url} controls aria-label="Listen to the clip" className="w-full" />
+            <audio src={result.url} controls aria-label={t('Listen to the clip')} className="w-full" />
             <a href={result.url} download={result.name} className={btnPrimary}>
-              Download clip
+              {t('Download clip')}
             </a>
           </div>
         )}

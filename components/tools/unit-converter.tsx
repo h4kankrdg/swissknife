@@ -1,11 +1,13 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnSecondary, fieldBase } from '@/lib/ui'
 import { convertUnit, formatAmount, parseAmount, UNIT_GROUPS } from '@/lib/units'
 
 export function UnitConverter() {
+  const t = useT()
   const [group, setGroup] = useState(UNIT_GROUPS[0])
   const [from, setFrom] = useState(group.from)
   const [to, setTo] = useState(group.to)
@@ -21,12 +23,12 @@ export function UnitConverter() {
 
   const parsed = parseAmount(amount)
   const result = parsed.ok ? convertUnit(group.id, parsed.value, from, to) : parsed
-  const label = (id: string) => group.units.find((x) => x.id === id)?.label ?? ''
+  const label = (id: string) => t(group.units.find((x) => x.id === id)?.label ?? '')
 
   const unitSelect = (id: string, text: string, value: string, onChange: (v: string) => void) => (
     <div className="min-w-0 flex-1 basis-48">
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
-        {text}
+        {t(text)}
       </label>
       <select
         id={id}
@@ -36,7 +38,7 @@ export function UnitConverter() {
       >
         {group.units.map((unit) => (
           <option key={unit.id} value={unit.id}>
-            {unit.label}
+            {t(unit.label)}
           </option>
         ))}
       </select>
@@ -48,7 +50,7 @@ export function UnitConverter() {
       <div className="flex flex-wrap gap-4">
         <div>
           <label htmlFor="unit-group" className="mb-1.5 block text-sm font-medium text-foreground">
-            Type
+            {t('Type')}
           </label>
           <select
             id="unit-group"
@@ -58,14 +60,14 @@ export function UnitConverter() {
           >
             {UNIT_GROUPS.map((g) => (
               <option key={g.id} value={g.id}>
-                {g.label}
+                {t(g.label)}
               </option>
             ))}
           </select>
         </div>
         <div>
           <label htmlFor="unit-amount" className="mb-1.5 block text-sm font-medium text-foreground">
-            Amount
+            {t('Amount')}
           </label>
           <input
             id="unit-amount"
@@ -92,7 +94,7 @@ export function UnitConverter() {
             setTo(from)
           }}
         >
-          Swap
+          {t('Swap')}
         </button>
         {unitSelect('unit-to', 'To', to, setTo)}
       </div>
@@ -112,11 +114,11 @@ export function UnitConverter() {
             <CopyButton value={formatAmount(result.value)} className="h-9 px-3" />
           </div>
         ) : (
-          !result.ok && <p className="text-sm text-destructive">{result.message}</p>
+          !result.ok && <p className="text-sm text-destructive">{t(result.message)}</p>
         )}
       </div>
       <p className="text-xs text-muted-foreground">
-        Results are rounded to 10 significant digits. You can use a dot or comma for decimals.
+        {t('Results are rounded to 10 significant digits. You can use a dot or comma for decimals.')}
       </p>
     </div>
   )

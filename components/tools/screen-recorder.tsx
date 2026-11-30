@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { btnPrimary } from '@/lib/ui'
 import { formatBytes } from '@/lib/format'
@@ -31,6 +32,7 @@ function release(session: Session) {
 }
 
 export function ScreenRecorder() {
+  const t = useT()
   // Unknown until the page has loaded in a browser.
   const [supported, setSupported] = useState<boolean | null>(null)
   const [status, setStatus] = useState<'idle' | 'starting' | 'recording'>('idle')
@@ -179,8 +181,7 @@ export function ScreenRecorder() {
   if (supported === false) {
     return (
       <p className="rounded-md border border-border bg-muted/40 p-4 text-sm text-foreground">
-        This browser cannot record the screen. Most phones and tablets cannot either. Try a recent
-        version of Chrome, Edge, Firefox or Safari on a computer.
+        {t('This browser cannot record the screen. Most phones and tablets cannot either. Try a recent version of Chrome, Edge, Firefox or Safari on a computer.')}
       </p>
     )
   }
@@ -188,9 +189,7 @@ export function ScreenRecorder() {
   return (
     <div className="space-y-5">
       <p className="text-sm leading-relaxed text-muted-foreground">
-        Your browser will ask which screen, window or tab to record. Depending on your browser and
-        choice, you may also be able to share its sound. Only record other people with their
-        permission.
+        {t('Your browser will ask which screen, window or tab to record. Depending on your browser and choice, you may also be able to share its sound. Only record other people with their permission.')}
       </p>
 
       <label className="flex min-h-10 items-center gap-2.5 text-sm text-foreground">
@@ -201,12 +200,12 @@ export function ScreenRecorder() {
           disabled={status !== 'idle'}
           onChange={(e) => setMicrophone(e.target.checked)}
         />
-        Record my microphone too
+        {t('Record my microphone too')}
       </label>
 
       {status === 'recording' ? (
         <button type="button" className={btnPrimary} onClick={stop}>
-          Stop recording
+          {t('Stop recording')}
         </button>
       ) : (
         <button
@@ -215,7 +214,7 @@ export function ScreenRecorder() {
           onClick={start}
           disabled={supported !== true || status === 'starting'}
         >
-          {status === 'starting' ? 'Waiting for permission…' : 'Start recording'}
+          {status === 'starting' ? t('Waiting for permission…') : t('Start recording')}
         </button>
       )}
 
@@ -223,13 +222,12 @@ export function ScreenRecorder() {
         <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
           <p>
             <span role="status" className="font-semibold">
-              Recording {hasSound ? 'with sound' : 'without sound'}.
+              {t('Recording {0}.', hasSound ? t('with sound') : t('without sound'))}
             </span>{' '}
             <span aria-hidden="true">{formatTime(seconds)}</span>
           </p>
           <p className="mt-1 text-muted-foreground">
-            Keep this page open. You can use other tabs and windows. Recordings use your
-            computer&apos;s memory, so keep them fairly short.
+            {t("Keep this page open. You can use other tabs and windows. Recordings use your computer's memory, so keep them fairly short.")}
           </p>
         </div>
       )}
@@ -237,7 +235,7 @@ export function ScreenRecorder() {
       <div aria-live="polite">
         {error && (
           <p role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -245,21 +243,20 @@ export function ScreenRecorder() {
       {result && status !== 'recording' && (
         <div className="space-y-3">
           <p role="status" className="text-sm font-medium text-foreground">
-            Your recording is ready ({formatBytes(result.size)}). Download it before you leave this
-            page or start a new recording.
+            {t('Your recording is ready ({0}). Download it before you leave this page or start a new recording.', formatBytes(result.size))}
           </p>
           <video
             src={result.url}
             controls
             playsInline
-            aria-label="Preview of your recording"
+            aria-label={t('Preview of your recording')}
             className="max-h-96 w-full rounded-md border border-border bg-black"
           />
           <a href={result.url} download={result.name} className={btnPrimary}>
-            Download recording
+            {t('Download recording')}
           </a>
           <p className="text-xs text-muted-foreground">
-            Some video players may not show the recording&apos;s length or let you skip through it.
+            {t("Some video players may not show the recording's length or let you skip through it.")}
           </p>
         </div>
       )}

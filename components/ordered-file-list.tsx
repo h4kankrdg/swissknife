@@ -1,3 +1,6 @@
+'use client'
+
+import { useT } from '@/components/i18n'
 const iconBtn =
   'inline-flex size-9 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-40'
 
@@ -21,6 +24,7 @@ export function OrderedFileList({
   onMove: (index: number, delta: -1 | 1) => void
   onRemove: (id: number) => void
 }) {
+  const t = useT()
   return (
     <ol className="space-y-2">
       {items.map((item, index) => (
@@ -41,7 +45,7 @@ export function OrderedFileList({
               className={iconBtn}
               onClick={() => onMove(index, -1)}
               disabled={disabled || index === 0}
-              aria-label={`Move ${item.name} up`}
+              aria-label={t('Move {0} up', item.name)}
             >
               <Icon d="M6 15l6-6 6 6" />
             </button>
@@ -50,7 +54,7 @@ export function OrderedFileList({
               className={iconBtn}
               onClick={() => onMove(index, 1)}
               disabled={disabled || index === items.length - 1}
-              aria-label={`Move ${item.name} down`}
+              aria-label={t('Move {0} down', item.name)}
             >
               <Icon d="M6 9l6 6 6-6" />
             </button>
@@ -59,7 +63,7 @@ export function OrderedFileList({
               className={iconBtn}
               onClick={() => onRemove(item.id)}
               disabled={disabled}
-              aria-label={`Remove ${item.name}`}
+              aria-label={t('Remove {0}', item.name)}
             >
               <Icon d="M6 6l12 12M18 6L6 18" />
             </button>

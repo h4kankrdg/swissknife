@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { FilePicker } from '@/components/file-picker'
 import { moveItem, OrderedFileList } from '@/components/ordered-file-list'
@@ -65,6 +66,8 @@ async function prepare(file: File): Promise<PreparedImage> {
 }
 
 export function ImagesToPdf() {
+  const t = useT()
+  const pageCount = (n: number) => (n === 1 ? t('1 page') : t('{0} pages', n))
   const [items, setItems] = useState<{ id: number; file: File }[]>([])
   const [size, setSize] = useState<PageSize>('a4')
   const [errors, setErrors] = useState<string[]>([])
@@ -147,8 +150,8 @@ export function ImagesToPdf() {
     <div className="space-y-5">
       <FilePicker
         id="pdf-images"
-        label="Add images"
-        hint={`JPEG, PNG or WebP. Up to ${MAX_FILES} images, ${formatBytes(MAX_TOTAL_BYTES)} in total.`}
+        label={t('Add images')}
+        hint={t('JPEG, PNG or WebP. Up to {0} images, {1} in total.', MAX_FILES, formatBytes(MAX_TOTAL_BYTES))}
         accept={ACCEPT.join(',')}
         multiple
         onFiles={add}
@@ -158,7 +161,7 @@ export function ImagesToPdf() {
       {items.length > 0 && (
         <div>
           <h2 className="mb-2 text-sm font-medium text-foreground">
-            Page order ({items.length} {items.length === 1 ? 'page' : 'pages'})
+            {t('Page order ({0})', pageCount(items.length))}
           </h2>
           <OrderedFileList
             items={items.map(({ id, file }) => ({ id, name: file.name, detail: formatBytes(file.size) }))}
@@ -177,7 +180,7 @@ export function ImagesToPdf() {
 
       <div>
         <label htmlFor="pdf-page-size" className="mb-1.5 block text-sm font-medium text-foreground">
-          Page size
+          {t('Page size')}
         </label>
         <select
           id="pdf-page-size"
@@ -190,19 +193,18 @@ export function ImagesToPdf() {
         >
           {SIZES.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.label}
+              {t(s.label)}
             </option>
           ))}
         </select>
         <p className="mt-1 text-xs text-muted-foreground">
-          Each image gets its own page. On A4 and Letter, wide images use sideways pages. Images are
-          never cropped or stretched, but very large ones are scaled down.
+          {t('Each image gets its own page. On A4 and Letter, wide images use sideways pages. Images are never cropped or stretched, but very large ones are scaled down.')}
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={create} disabled={busy}>
-          {busy ? `Adding image ${Math.max(1, progress)} of ${items.length}…` : 'Create PDF'}
+          {busy ? t('Adding image {0} of {1}…', Math.max(1, progress), items.length) : t('Create PDF')}
         </button>
         <button
           type="button"
@@ -213,7 +215,7 @@ export function ImagesToPdf() {
             setSize('a4')
           }}
         >
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
@@ -221,18 +223,17 @@ export function ImagesToPdf() {
         {errors.length > 0 && (
           <ul id="pdf-images-errors" role="alert" className="space-y-1 text-sm text-destructive">
             {errors.map((e, i) => (
-              <li key={i}>{e}</li>
+              <li key={i}>{t(e)}</li>
             ))}
           </ul>
         )}
         {result && (
           <div className="space-y-3">
             <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
-              Your PDF is ready: {result.pages} {result.pages === 1 ? 'page' : 'pages'},{' '}
-              {formatBytes(result.size)}.
+              {t('Your PDF is ready: {0}, {1}.', pageCount(result.pages), formatBytes(result.size))}
             </p>
             <a href={result.url} download="images.pdf" className={btnPrimary}>
-              Download PDF
+              {t('Download PDF')}
             </a>
           </div>
         )}

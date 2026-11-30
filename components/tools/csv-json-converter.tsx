@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnGhost, btnPrimary, btnSecondary, fieldBase } from '@/lib/ui'
@@ -56,6 +57,7 @@ function convert(input: string, direction: Direction, choice: Delimiter | 'auto'
 }
 
 export function CsvJsonConverter() {
+  const t = useT()
   const [direction, setDirection] = useState<Direction>('csv-to-json')
   const [delimiter, setDelimiter] = useState<Delimiter | 'auto'>('auto')
   const [input, setInput] = useState('')
@@ -99,7 +101,7 @@ export function CsvJsonConverter() {
       <div className="flex flex-wrap gap-4">
         <div>
           <label htmlFor="csv-direction" className="mb-1.5 block text-sm font-medium text-foreground">
-            Convert
+            {t('Convert')}
           </label>
           <select
             id="csv-direction"
@@ -110,13 +112,13 @@ export function CsvJsonConverter() {
             }}
             className={`${fieldBase} h-10`}
           >
-            <option value="csv-to-json">CSV to JSON</option>
-            <option value="json-to-csv">JSON to CSV</option>
+            <option value="csv-to-json">{t('CSV to JSON')}</option>
+            <option value="json-to-csv">{t('JSON to CSV')}</option>
           </select>
         </div>
         <div>
           <label htmlFor="csv-delimiter" className="mb-1.5 block text-sm font-medium text-foreground">
-            CSV separator
+            {t('CSV separator')}
           </label>
           <select
             id="csv-delimiter"
@@ -127,10 +129,10 @@ export function CsvJsonConverter() {
             }}
             className={`${fieldBase} h-10`}
           >
-            <option value="auto">{toJson ? 'Detect automatically' : 'Automatic (comma)'}</option>
+            <option value="auto">{toJson ? t('Detect automatically') : t('Automatic (comma)')}</option>
             {DELIMITERS.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.label}
+                {t(d.label)}
               </option>
             ))}
           </select>
@@ -139,14 +141,14 @@ export function CsvJsonConverter() {
 
       <div>
         <label htmlFor="csv-input" className="mb-1.5 block text-sm font-medium text-foreground">
-          {toJson ? 'CSV input' : 'JSON input'}
+          {toJson ? t('CSV input') : t('JSON input')}
         </label>
         <textarea
           id="csv-input"
           value={input}
           rows={9}
           spellCheck={false}
-          placeholder={toJson ? 'name,city\nAda,London' : '[{"name": "Ada", "city": "London"}]'}
+          placeholder={toJson ? t('name,city\nAda,London') : t('[{"name": "Ada", "city": "London"}]')}
           onChange={(e) => {
             setInput(e.target.value)
             clearResult()
@@ -157,14 +159,14 @@ export function CsvJsonConverter() {
         />
         <p id="csv-help" className="mt-1 text-xs text-muted-foreground">
           {toJson
-            ? 'The first row must be the column names. Every value stays as text, so 007 keeps its zeros.'
-            : 'Use an object or a list of objects. Some versions of Excel need a semicolon as the separator.'}
+            ? t('The first row must be the column names. Every value stays as text, so 007 keeps its zeros.')
+            : t('Use an object or a list of objects. Some versions of Excel need a semicolon as the separator.')}
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={run}>
-          {toJson ? 'Convert to JSON' : 'Convert to CSV'}
+          {toJson ? t('Convert to JSON') : t('Convert to CSV')}
         </button>
         <button
           type="button"
@@ -174,24 +176,24 @@ export function CsvJsonConverter() {
             clearResult()
           }}
         >
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
       <div aria-live="polite">
         {error && (
           <p id="csv-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
         {result && (
           <div className="space-y-3">
-            <p className="text-sm font-medium text-success">{result.summary}</p>
+            <p className="text-sm font-medium text-success">{t(result.summary)}</p>
             {result.notes.length > 0 && (
               <ul className="space-y-1 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-foreground">
                 {result.notes.map((note) => (
                   <li key={note} className="break-words">
-                    {note}
+                    {t(note)}
                   </li>
                 ))}
               </ul>
@@ -204,12 +206,12 @@ export function CsvJsonConverter() {
         <div>
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="csv-output" className="text-sm font-medium text-foreground">
-              Result
+              {t('Result')}
             </label>
             <div className="flex flex-wrap gap-2">
               <CopyButton value={result.text} className="h-9 px-3" />
               <button type="button" className={`${btnSecondary} h-9 px-3`} onClick={download}>
-                Download
+                {t('Download')}
               </button>
             </div>
           </div>

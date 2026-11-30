@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { AiProgressBar } from '@/components/ai-progress'
 import { FilePicker } from '@/components/file-picker'
@@ -104,6 +105,7 @@ async function toPng(cutout: HTMLCanvasElement, color: string | null): Promise<B
 }
 
 export function BackgroundRemover() {
+  const t = useT()
   const [file, setFile] = useState<File | null>(null)
   const [device, setDevice] = useState<AiDevice | null>(null)
   const [modelReady, setModelReady] = useState(false)
@@ -310,11 +312,11 @@ export function BackgroundRemover() {
     <div className="space-y-5">
       <FilePicker
         id="background-file"
-        label={file ? file.name : 'Choose a photo'}
+        label={file ? file.name : t('Choose a photo')}
         hint={
           file
-            ? `${formatBytes(file.size)} · click or drop to replace`
-            : 'JPEG, PNG or WebP, up to 50 MB. Click or drop a file here.'
+            ? t('{0} · click or drop to replace', formatBytes(file.size))
+            : t('JPEG, PNG or WebP, up to 50 MB. Click or drop a file here.')
         }
         accept={ACCEPTED_TYPES.join(',')}
         onFiles={chooseFile}
@@ -323,14 +325,12 @@ export function BackgroundRemover() {
 
       <p id="background-download" className="text-sm text-muted-foreground">
         {size === null
-          ? 'Checking what your device can use…'
+          ? t('Checking what your device can use…')
           : modelReady
-            ? 'The AI model is loaded, so your next photo needs no download.'
-            : `The first time, your browser downloads an AI model (${size} MB) from Hugging Face and its engine (about 6 MB) from this site. This can start as soon as you choose a photo. It normally keeps them for next time. ${
-                device === 'webgpu'
-                  ? 'The model runs on your graphics card, usually in a few seconds.'
-                  : 'The model runs on your processor, which can take 20 seconds or more per photo.'
-              }`}
+            ? t('The AI model is loaded, so your next photo needs no download.')
+            : t('The first time, your browser downloads an AI model ({0} MB) from Hugging Face and its engine (about 6 MB) from this site. This can start as soon as you choose a photo. It normally keeps them for next time. {1}', size, device === 'webgpu'
+                  ? t('The model runs on your graphics card, usually in a few seconds.')
+                  : t('The model runs on your processor, which can take 20 seconds or more per photo.'))}
       </p>
 
       <div className="flex flex-wrap gap-2">
@@ -340,33 +340,33 @@ export function BackgroundRemover() {
           onClick={removeBackground}
           disabled={!device || progress !== null}
         >
-          {progress ? 'Removing…' : 'Remove background'}
+          {progress ? t('Removing…') : t('Remove background')}
         </button>
         {progress ? (
           <button type="button" className={btnGhost} onClick={stopWorker}>
-            Cancel
+            {t('Cancel')}
           </button>
         ) : (
           <button type="button" className={btnGhost} onClick={reset}>
-            Reset
+            {t('Reset')}
           </button>
         )}
       </div>
 
       {progress?.step === 'download' && progress.loaded < progress.total ? (
         <AiProgressBar
-          label="Getting the AI model"
+          label={t('Getting the AI model')}
           loaded={progress.loaded}
           total={progress.total}
           showBytes
         />
       ) : progress ? (
         <AiProgressBar
-          label={progress.step === 'working' ? 'Removing the background' : 'Starting the AI model'}
+          label={progress.step === 'working' ? t('Removing the background') : t('Starting the AI model')}
         />
       ) : early ? (
         <AiProgressBar
-          label="Getting the AI model. You can press the button now"
+          label={t('Getting the AI model. You can press the button now')}
           loaded={early.loaded}
           total={early.total}
           showBytes
@@ -376,7 +376,7 @@ export function BackgroundRemover() {
       <div aria-live="polite">
         {error && (
           <p id="background-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -389,7 +389,7 @@ export function BackgroundRemover() {
                 htmlFor="background-fill"
                 className="mb-1.5 block text-sm font-medium text-foreground"
               >
-                New background
+                {t('New background')}
               </label>
               <select
                 id="background-fill"
@@ -397,10 +397,10 @@ export function BackgroundRemover() {
                 onChange={(e) => setBackground(e.target.value as Background)}
                 className={`${fieldBase} h-10`}
               >
-                <option value="transparent">Transparent</option>
-                <option value="white">White</option>
-                <option value="black">Black</option>
-                <option value="custom">Choose a color</option>
+                <option value="transparent">{t('Transparent')}</option>
+                <option value="white">{t('White')}</option>
+                <option value="black">{t('Black')}</option>
+                <option value="custom">{t('Choose a color')}</option>
               </select>
             </div>
             {background === 'custom' && (
@@ -409,7 +409,7 @@ export function BackgroundRemover() {
                   htmlFor="background-color"
                   className="mb-1.5 block text-sm font-medium text-foreground"
                 >
-                  Color
+                  {t('Color')}
                 </label>
                 <input
                   id="background-color"
@@ -428,7 +428,7 @@ export function BackgroundRemover() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
                 <img
                   src={result.url}
-                  alt="Your photo with the background removed"
+                  alt={t('Your photo with the background removed')}
                   className="max-h-96 max-w-full rounded-md border border-border object-contain"
                   // The checkerboard shows which parts are transparent.
                   style={{
@@ -442,7 +442,7 @@ export function BackgroundRemover() {
                     download={`${file.name.replace(/\.[^.]+$/, '') || 'photo'}-no-background.png`}
                     className={btnPrimary}
                   >
-                    Download PNG
+                    {t('Download PNG')}
                   </a>
                   <span className="text-sm text-muted-foreground">
                     {cutout.canvas.width}×{cutout.canvas.height} · {formatBytes(result.size)}
@@ -450,22 +450,20 @@ export function BackgroundRemover() {
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">Preparing the PNG…</p>
+              <p className="text-sm text-muted-foreground">{t('Preparing the PNG…')}</p>
             )}
           </div>
 
           {cutout.scaledDown && (
             <p className="text-sm text-muted-foreground">
-              This photo was very large, so the result was scaled down to about 24 megapixels.
+              {t('This photo was very large, so the result was scaled down to about 24 megapixels.')}
             </p>
           )}
         </div>
       )}
 
       <p className="text-sm text-muted-foreground">
-        Works best with people. Pets and simple objects often work too, but patterned or shiny
-        products, glass and busy scenes may have missing or see-through parts. Check the result
-        before using it.
+        {t('Works best with people. Pets and simple objects often work too, but patterned or shiny products, glass and busy scenes may have missing or see-through parts. Check the result before using it.')}
       </p>
     </div>
   )

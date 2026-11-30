@@ -6,8 +6,16 @@ export interface SearchResult {
   matchedPhrase?: string
 }
 
+/** Ignores capitals and accents, so "sikistir" finds "sıkıştır". */
 function normalize(value: string): string {
-  return value.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/ı/g, 'i')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 /**
@@ -27,9 +35,14 @@ function containsWords(text: string, phrase: string): boolean {
  * Task-based tool search. Matches against the tool name, description,
  * category, and aliases so natural phrases like "make image smaller"
  * resolve to the right tool. Runs entirely in the browser. `tools` is the
- * list to search, including any admin-edited text.
+ * list to search, including any admin-edited text, in the page's language.
+ * `t` translates category names.
  */
-export function searchTools(query: string, tools: Tool[]): SearchResult[] {
+export function searchTools(
+  query: string,
+  tools: Tool[],
+  t: (text: string) => string = (text) => text,
+): SearchResult[] {
   const q = normalize(query)
   if (!q) return []
 
@@ -38,7 +51,7 @@ export function searchTools(query: string, tools: Tool[]): SearchResult[] {
   const scored = tools.map((tool): { result: SearchResult; score: number } => {
     const name = normalize(tool.name)
     const description = normalize(tool.description)
-    const categoryName = normalize(getCategory(tool.category)?.name ?? '')
+    const categoryName = normalize(t(getCategory(tool.category)?.name ?? ''))
     const aliases = tool.aliases.map(normalize)
 
     let score = 0

@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { FilePicker } from '@/components/file-picker'
 import { btnGhost, btnPrimary, fieldBase } from '@/lib/ui'
@@ -17,6 +18,8 @@ interface Result {
 }
 
 export function PdfSplitter() {
+  const t = useT()
+  const pageCount = (n: number) => (n === 1 ? t('1 page') : t('{0} pages', n))
   const [file, setFile] = useState<{ file: File; pages: number } | null>(null)
   const [ranges, setRanges] = useState('')
   const [result, setResult] = useState<Result | null>(null)
@@ -95,21 +98,21 @@ export function PdfSplitter() {
     <div className="space-y-5">
       <FilePicker
         id="split-file"
-        label={file ? file.file.name : 'Choose a PDF'}
+        label={file ? file.file.name : t('Choose a PDF')}
         hint={
           file
-            ? `${file.pages} ${file.pages === 1 ? 'page' : 'pages'} · ${formatBytes(file.file.size)} · click or drop to replace`
-            : `Up to ${formatBytes(MAX_BYTES)}. Click or drop a file here.`
+            ? t('{0} · click or drop to replace', `${pageCount(file.pages)} · ${formatBytes(file.file.size)}`)
+            : t('Up to {0}. Click or drop a file here.', formatBytes(MAX_BYTES))
         }
         accept="application/pdf,.pdf"
         onFiles={choose}
         describedBy={error ? 'split-error' : undefined}
       />
-      {busy === 'reading' && <p className="text-sm text-muted-foreground">Reading the PDF…</p>}
+      {busy === 'reading' && <p className="text-sm text-muted-foreground">{t('Reading the PDF…')}</p>}
 
       <div>
         <label htmlFor="split-pages" className="mb-1.5 block text-sm font-medium text-foreground">
-          Pages to keep
+          {t('Pages to keep')}
         </label>
         <input
           id="split-pages"
@@ -127,13 +130,13 @@ export function PdfSplitter() {
           className={`${fieldBase} h-10 w-full max-w-sm`}
         />
         <p id="split-help" className="mt-1 text-xs text-muted-foreground">
-          The new PDF uses the order you type. &ldquo;8-&rdquo; means page 8 to the end.
+          {t('The new PDF uses the order you type. “8-” means page 8 to the end.')}
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={split} disabled={busy !== null}>
-          {busy === 'splitting' ? 'Creating…' : 'Create new PDF'}
+          {busy === 'splitting' ? t('Creating…') : t('Create new PDF')}
         </button>
         <button
           type="button"
@@ -144,24 +147,23 @@ export function PdfSplitter() {
             setRanges('')
           }}
         >
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
       <div aria-live="polite">
         {error && (
           <p id="split-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
         {result && (
           <div className="space-y-3">
             <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
-              Your new PDF has {result.pages} {result.pages === 1 ? 'page' : 'pages'} (
-              {formatBytes(result.size)}). The original is unchanged.
+              {t('Your new PDF has {0} ({1}). The original is unchanged.', pageCount(result.pages), formatBytes(result.size))}
             </p>
             <a href={result.url} download={result.name} className={btnPrimary}>
-              Download PDF
+              {t('Download PDF')}
             </a>
           </div>
         )}

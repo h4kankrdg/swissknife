@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useMemo, useState } from 'react'
 import { btnPrimary, btnSecondary, btnGhost } from '@/lib/ui'
 import { createQr, qrToSvg, QrTooLongError, QUIET_ZONE, type ErrorCorrection } from '@/lib/qr'
@@ -32,6 +33,7 @@ function downloadBlob(blob: Blob, name: string) {
 }
 
 export function QrGenerator() {
+  const t = useT()
   const [input, setInput] = useState('')
   const [level, setLevel] = useState<ErrorCorrection>('M')
   const [pngSize, setPngSize] = useState(512)
@@ -107,7 +109,7 @@ export function QrGenerator() {
     <div className="space-y-5">
       <div>
         <label htmlFor="qr-input" className="mb-1.5 block text-sm font-medium text-foreground">
-          Text or link
+          {t('Text or link')}
         </label>
         <textarea
           id="qr-input"
@@ -117,7 +119,7 @@ export function QrGenerator() {
             clearResult()
           }}
           rows={4}
-          placeholder="https://example.com"
+          placeholder={t('https://example.com')}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'qr-error qr-count' : 'qr-count'}
           className="w-full rounded-md border border-border bg-card p-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
@@ -126,14 +128,14 @@ export function QrGenerator() {
           id="qr-count"
           className={`mt-1 text-xs ${bytes > maxBytes ? 'text-destructive' : 'text-muted-foreground'}`}
         >
-          {bytes} of {maxBytes} bytes
+          {t('{0} of {1} bytes', bytes, maxBytes)}
         </p>
       </div>
 
       <div className="flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor="qr-level" className="mb-1.5 block text-sm font-medium text-foreground">
-            Error correction
+            {t('Error correction')}
           </label>
           <select
             id="qr-level"
@@ -146,13 +148,13 @@ export function QrGenerator() {
           >
             {LEVELS.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.label}
+                {t(l.label)}
               </option>
             ))}
           </select>
         </div>
         <button type="button" className={btnPrimary} onClick={generate}>
-          Generate QR code
+          {t('Generate QR code')}
         </button>
         <button
           type="button"
@@ -162,18 +164,17 @@ export function QrGenerator() {
             clearResult()
           }}
         >
-          Reset
+          {t('Reset')}
         </button>
       </div>
       <p className="text-xs text-muted-foreground">
-        Higher error correction keeps the code readable if it is damaged or partly covered, but
-        makes it denser.
+        {t('Higher error correction keeps the code readable if it is damaged or partly covered, but makes it denser.')}
       </p>
 
       <div aria-live="polite">
         {error && (
           <p id="qr-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -183,23 +184,22 @@ export function QrGenerator() {
           {/* eslint-disable-next-line @next/next/no-img-element -- generated SVG data URL */}
           <img
             src={result.svgUrl}
-            alt={`QR code for: ${input.length > 80 ? `${input.slice(0, 80)}…` : input}`}
+            alt={t('QR code for: {0}', input.length > 80 ? `${input.slice(0, 80)}…` : input)}
             width={256}
             height={256}
             className="rounded-md border border-border"
           />
           <p className="text-sm text-muted-foreground">
-            {result.modules}×{result.modules} modules. Test it with your phone camera before
-            printing.
+            {t('{0}×{1} modules. Test it with your phone camera before printing.', result.modules, result.modules)}
           </p>
           <div className="flex flex-wrap items-end gap-3">
             <button type="button" className={btnPrimary} onClick={downloadSvg}>
-              Download SVG
+              {t('Download SVG')}
             </button>
             <div className="flex items-end gap-2">
               <div>
                 <label htmlFor="qr-png-size" className="mb-1.5 block text-sm font-medium text-foreground">
-                  PNG size
+                  {t('PNG size')}
                 </label>
                 <select
                   id="qr-png-size"
@@ -209,13 +209,13 @@ export function QrGenerator() {
                 >
                   {PNG_SIZES.map((s) => (
                     <option key={s} value={s}>
-                      about {s}px
+                      {t('about {0}px', s)}
                     </option>
                   ))}
                 </select>
               </div>
               <button type="button" className={btnSecondary} onClick={downloadPng}>
-                Download PNG
+                {t('Download PNG')}
               </button>
             </div>
           </div>

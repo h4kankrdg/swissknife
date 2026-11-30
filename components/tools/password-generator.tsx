@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary } from '@/lib/ui'
@@ -29,6 +30,7 @@ function strength(bits: number): string {
 const checkbox = 'size-4 accent-primary'
 
 export function PasswordGenerator() {
+  const t = useT()
   const [options, setOptions] = useState<PasswordOptions>({
     length: 20,
     sets: ['lower', 'upper', 'digits', 'symbols'],
@@ -60,7 +62,7 @@ export function PasswordGenerator() {
     <div className="space-y-5">
       <div>
         <label htmlFor="password-length" className="mb-1.5 block text-sm font-medium text-foreground">
-          Length: {options.length}
+          {t('Length: {0}', options.length)}
         </label>
         <input
           id="password-length"
@@ -74,7 +76,7 @@ export function PasswordGenerator() {
       </div>
 
       <fieldset aria-describedby={error ? 'password-error' : undefined}>
-        <legend className="mb-1.5 text-sm font-medium text-foreground">Include</legend>
+        <legend className="mb-1.5 text-sm font-medium text-foreground">{t('Include')}</legend>
         <div className="grid gap-x-4 sm:grid-cols-2">
           {SETS.map(({ id, label }) => (
             <label key={id} className="flex min-h-10 items-center gap-2.5 text-sm text-foreground">
@@ -90,7 +92,7 @@ export function PasswordGenerator() {
                   })
                 }
               />
-              {label}
+              {t(label)}
             </label>
           ))}
           <label className="flex min-h-10 items-center gap-2.5 text-sm text-foreground">
@@ -100,35 +102,34 @@ export function PasswordGenerator() {
               checked={options.avoidLookalikes}
               onChange={(e) => change({ avoidLookalikes: e.target.checked })}
             />
-            Leave out lookalikes (I, l, 1, O, 0, o)
+            {t('Leave out lookalikes (I, l, 1, O, 0, o)')}
           </label>
         </div>
       </fieldset>
 
       <button type="button" className={btnPrimary} onClick={generate}>
-        Generate password
+        {t('Generate password')}
       </button>
 
       <div aria-live="polite">
         {error && (
           <p id="password-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
         {password && (
           <div>
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <span className="text-sm font-medium text-foreground">
-                {strength(bits)} ({Math.floor(bits)} bits)
+                {t('{0} ({1} bits)', t(strength(bits)), Math.floor(bits))}
               </span>
-              <CopyButton value={password} label="Copy password" className="h-9 px-3" />
+              <CopyButton value={password} label={t('Copy password')} className="h-9 px-3" />
             </div>
             <p className="break-all rounded-md border border-border bg-muted/40 p-3 font-mono text-base text-foreground">
               {password}
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              It is made in your browser and never saved or sent. Use a different password for each
-              account, and keep them in a password manager.
+              {t('It is made in your browser and never saved or sent. Use a different password for each account, and keep them in a password manager.')}
             </p>
           </div>
         )}

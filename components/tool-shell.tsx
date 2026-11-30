@@ -1,5 +1,7 @@
+'use client'
+
+import { Link, useT } from '@/components/i18n'
 import type { ReactNode } from 'react'
-import Link from 'next/link'
 import { getCategory, type Tool } from '@/lib/tools'
 import { PrivacyNotice } from '@/components/privacy-notice'
 import { SourceBadge } from '@/components/processing-badge'
@@ -10,6 +12,7 @@ import { SourceBadge } from '@/components/processing-badge'
  * then the tool's own input -> processing -> result UI as children.
  */
 export function ToolShell({ tool, children }: { tool: Tool; children: ReactNode }) {
+  const t = useT()
   const category = getCategory(tool.category)
 
   return (
@@ -21,7 +24,7 @@ export function ToolShell({ tool, children }: { tool: Tool; children: ReactNode 
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        Back to tools
+        {t('Back to tools')}
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -30,7 +33,7 @@ export function ToolShell({ tool, children }: { tool: Tool; children: ReactNode 
             href={`/categories/${category.id}`}
             className="text-xs font-medium text-primary hover:underline"
           >
-            {category.name}
+            {t(category.name)}
           </Link>
         )}
         <SourceBadge source={tool.source} />

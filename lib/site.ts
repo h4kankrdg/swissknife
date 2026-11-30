@@ -1,3 +1,6 @@
+/** The live site. Search engines need full addresses for its languages. */
+export const SITE_URL = 'https://swissknifeproject.vercel.app'
+
 /** Public source code repository for Swiss Knife. */
 export const GITHUB_URL = 'https://github.com/h4kankrdg/swissknife'
 

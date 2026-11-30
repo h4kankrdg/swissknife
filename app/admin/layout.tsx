@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SiteShell } from '@/components/site-shell'
 
 export const metadata: Metadata = {
   title: { default: 'Admin', template: '%s — Swiss Knife admin' },
@@ -9,5 +10,9 @@ export const metadata: Metadata = {
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto max-w-3xl px-4 py-8 md:py-10">{children}</div>
+  return (
+    <SiteShell>
+      <div className="mx-auto max-w-3xl px-4 py-8 md:py-10">{children}</div>
+    </SiteShell>
+  )
 }

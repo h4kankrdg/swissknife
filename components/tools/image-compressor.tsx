@@ -1,5 +1,7 @@
 'use client'
 
+import { useT } from '@/components/i18n'
+import { rich } from '@/lib/rich-text'
 import { useEffect, useState } from 'react'
 import { FilePicker } from '@/components/file-picker'
 import { btnPrimary, btnGhost } from '@/lib/ui'
@@ -102,6 +104,7 @@ function outputName(original: string, ext: string): string {
 }
 
 export function ImageCompressor() {
+  const t = useT()
   const [file, setFile] = useState<File | null>(null)
   const [format, setFormat] = useState<OutputFormat>('image/jpeg')
   const [quality, setQuality] = useState(80)
@@ -187,8 +190,8 @@ export function ImageCompressor() {
     <div className="space-y-5">
       <FilePicker
         id="image-file"
-        label={file ? file.name : 'Choose an image'}
-        hint={file ? `${formatBytes(file.size)} · click or drop to replace` : 'JPEG, PNG or WebP, up to 50 MB. Click or drop a file here.'}
+        label={file ? file.name : t('Choose an image')}
+        hint={file ? t('{0} · click or drop to replace', formatBytes(file.size)) : t('JPEG, PNG or WebP, up to 50 MB. Click or drop a file here.')}
         accept={ACCEPTED_TYPES.join(',')}
         onFiles={chooseFile}
         describedBy={error ? 'image-error' : undefined}
@@ -197,7 +200,7 @@ export function ImageCompressor() {
       <div className="flex flex-wrap items-end gap-4">
         <div>
           <label htmlFor="image-format" className="mb-1.5 block text-sm font-medium text-foreground">
-            Format
+            {t('Format')}
           </label>
           <select
             id="image-format"
@@ -218,7 +221,7 @@ export function ImageCompressor() {
 
         <div className="min-w-48 flex-1">
           <label htmlFor="image-quality" className="mb-1.5 block text-sm font-medium text-foreground">
-            Quality: {quality}%
+            {t('Quality: {0}%', quality)}
           </label>
           <input
             id="image-quality"
@@ -237,7 +240,7 @@ export function ImageCompressor() {
 
         <div>
           <label htmlFor="image-max" className="mb-1.5 block text-sm font-medium text-foreground">
-            Max size (px) <span className="font-normal text-muted-foreground">(optional)</span>
+            {rich(t('Max size (px) {0}'), <span className="font-normal text-muted-foreground">{t('(optional)')}</span>)}
           </label>
           <input
             id="image-max"
@@ -245,7 +248,7 @@ export function ImageCompressor() {
             inputMode="numeric"
             min={1}
             max={MAX_SIDE_LIMIT}
-            placeholder="Keep size"
+            placeholder={t('Keep size')}
             value={maxSide}
             onChange={(e) => {
               setMaxSide(e.target.value)
@@ -258,23 +261,23 @@ export function ImageCompressor() {
 
       {file?.type === 'image/png' && format === 'image/jpeg' && (
         <p className="text-sm text-muted-foreground">
-          JPEG has no transparency: transparent areas become white. Choose WebP to keep them.
+          {t('JPEG has no transparency: transparent areas become white. Choose WebP to keep them.')}
         </p>
       )}
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className={btnPrimary} onClick={run} disabled={pending}>
-          {pending ? 'Compressing…' : 'Compress image'}
+          {pending ? t('Compressing…') : t('Compress image')}
         </button>
         <button type="button" className={btnGhost} onClick={reset}>
-          Reset
+          {t('Reset')}
         </button>
       </div>
 
       <div aria-live="polite">
         {error && (
           <p id="image-error" role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
@@ -283,24 +286,23 @@ export function ImageCompressor() {
         <div className="space-y-3" aria-live="polite">
           <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
             <p>
-              Original: {formatBytes(file.size)} ({result.originalWidth}×{result.originalHeight}) → Result:{' '}
-              <span className="font-semibold">{formatBytes(result.size)}</span> ({result.width}×{result.height})
+              {rich(t('Original: {0} ({1}×{2}) → Result: {3} ({4}×{5})'), formatBytes(file.size), result.originalWidth, result.originalHeight, <span className="font-semibold">{formatBytes(result.size)}</span>, result.width, result.height)}
             </p>
             <p className="mt-1 font-medium">
               {saved > 0
-                ? `${Math.min(99, Math.round(saved * 100))}% smaller.`
-                : 'The result is not smaller than the original. Try a lower quality, a smaller max size, or keep the original.'}
+                ? t('{0}% smaller.', Math.min(99, Math.round(saved * 100)))
+                : t('The result is not smaller than the original. Try a lower quality, a smaller max size, or keep the original.')}
             </p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
           <img
             src={result.url}
-            alt="Preview of the compressed image"
+            alt={t('Preview of the compressed image')}
             className="max-h-80 rounded-md border border-border bg-muted/40 object-contain"
           />
           <div className="flex flex-wrap items-center gap-3">
             <a href={result.url} download={result.name} className={btnPrimary}>
-              Download image
+              {t('Download image')}
             </a>
             <span className="break-all text-sm text-muted-foreground">{result.name}</span>
           </div>

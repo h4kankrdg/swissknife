@@ -1,5 +1,6 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { btnPrimary } from '@/lib/ui'
@@ -23,6 +24,7 @@ function generateUuid(): string {
 }
 
 export function UuidGenerator() {
+  const t = useT()
   const [quantity, setQuantity] = useState(1)
   const [uuids, setUuids] = useState<string[]>([])
 
@@ -40,7 +42,7 @@ export function UuidGenerator() {
             htmlFor="uuid-qty"
             className="mb-1.5 block text-sm font-medium text-foreground"
           >
-            How many? ({MIN}–{MAX})
+            {t('How many? ({0}–{1})', MIN, MAX)}
           </label>
           <input
             id="uuid-qty"
@@ -53,7 +55,7 @@ export function UuidGenerator() {
           />
         </div>
         <button type="button" className={btnPrimary} onClick={generate}>
-          Generate UUIDs
+          {t('Generate UUIDs')}
         </button>
       </div>
 
@@ -61,7 +63,7 @@ export function UuidGenerator() {
         <div aria-live="polite">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <span className="text-sm font-medium text-foreground">
-              Result ({uuids.length})
+              {t('Result ({0})', uuids.length)}
             </span>
             <CopyButton value={uuids.join('\n')} className="h-9 px-3" />
           </div>

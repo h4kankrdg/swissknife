@@ -33,6 +33,20 @@ A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not b
 
 All tools run entirely in the browser; their input and files are never uploaded. The Background Remover and Transcriber download their models from Hugging Face when first used; the Photo Upscaler's model is served by this site (see "AI tools"). The site includes no analytics SDK. The only tool or form input sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
 
+## Languages
+
+The site is in English (the main language), Turkish and Spanish. Visitors choose with the menu at the top right. English pages have no prefix (`/tools`), and the others do (`/tr/tools`, `/es/tools`). The choice is saved only in the visitor's browser (`localStorage`). Addresses without a prefix then open in that language, and addresses with one always open in their own language. The admin panel is only in English.
+
+- **Text:** English text stays in the code and is also the key for its translations in `messages/tr.ts` and `messages/es.ts`. Client components use `const t = useT()`, and server components use `getTranslate(lang)`. Write `t('Merged {0} files.', count)` for values, and `rich(t('See the {0}.'), <Link …>)` for links. Keep sentences whole, because word order differs between languages. Use separate texts for one and many (`1 page`, `{0} pages`).
+- **Messages made outside components**, such as errors, stay in English and are translated when shown: `t(error)`. If a message already contains its values, it is matched to a key such as `This file is {0}. The limit is {1}.` Keys need at least 10 characters besides their placeholders, so short ones don't match unrelated text.
+- **Missing translations** are shown in English. Tool names and descriptions changed in the admin panel are shown exactly as written in every language. Extra details in JSON errors come from the browser, so they may be in English.
+- **Search** uses the translated text, the words in `messages/search-words.ts` and the English search words. It ignores accents.
+- **Pages:** the content is in `views/`. `app/(en)` has the English addresses, and `app/[lang]` has the others. Import `Link` from `@/components/i18n` and write English addresses, so links stay in the visitor's language. English pages load no translations, and other pages load only their own.
+
+After changing text, run `node scripts/check-translations.mjs`. It finds missing translations for text passed straight to `t('…')`, and for tool, category, unit and style names. It can't find messages made outside components, so add those by hand.
+
+To add a language, add it to `lib/i18n.ts`, then add its `messages/` file, search words and provider (like `components/lang-tr.tsx`). Include it in `components/translations.tsx`, `lib/messages.ts` and `scripts/check-translations.mjs`.
+
 ## AI tools
 
 The Background Remover and Transcriber run in web workers (`workers/`) with [Transformers.js](https://github.com/huggingface/transformers.js) and ONNX Runtime Web. The Photo Upscaler uses ONNX Runtime Web directly (see "Photo Upscaler").
@@ -75,7 +89,7 @@ It uses [Mediabunny](https://github.com/Vanilagy/mediabunny) and the browser's o
 
 ## Feedback form setup
 
-The form on `/feedback` sends email through Resend's API (`app/feedback/actions.ts`). Set these environment variables (in Vercel: Project → Settings → Environment Variables):
+The form on `/feedback` sends email through Resend's API (`lib/feedback-actions.ts`). Set these environment variables (in Vercel: Project → Settings → Environment Variables):
 
 | Variable | Required | Default |
 |---|---|---|
@@ -145,12 +159,15 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
 | Path | Contents |
 |---|---|
-| `app/` | Pages and routes: home, tools, categories, about, build, docs, feedback, license, privacy |
+| `app/` | Page addresses: `(en)` for English, `[lang]` for the other languages, and `admin` |
+| `views/` | What each page shows, in every language |
+| `messages/` | Turkish and Spanish text, and search words (see "Languages") |
 | `components/` | Shared UI: header, footer, tool cards, search, privacy notices |
 | `components/tools/` | One component per tool, plus `tool-runner.tsx`, which loads them |
 | `lib/tools.ts` | The tool and category registry: names, descriptions, search aliases, status |
 | `workers/` | Web workers for the AI tools and Video Converter, `engine.ts`, which sets up the AI engine for Transformers.js, and `models/`, the Photo Upscaler's model |
 | `vendor/` | An empty stand-in for a large server-only package (see "AI tools") |
+| `scripts/check-translations.mjs` | Finds missing translations |
 | `scripts/third-party-notices.mjs` | Creates the third-party licence notices |
 | `scripts/convert-upscaler-model.py` | Makes the Photo Upscaler's model files from the official weights |
 | `lib/save-image.ts` | Saves large pictures in a worker |
@@ -168,6 +185,7 @@ Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 2. Create the tool component in `components/tools/`. It should validate its input and show a clear message when the input is invalid.
 3. If the tool downloads an AI model, set `usesAiModel: true` so its page says where the model comes from.
 4. Register the component in `REGISTRY` in `components/tools/tool-runner.tsx`, using the same `id`.
+5. Show text with `t('…')`. Add its translations, any error messages and the tool's name and description to `messages/`, plus its search words. Then run `node scripts/check-translations.mjs`.
 
 The tool page at `/tools/<id>`, search, the Tools page and category pages pick up the new tool automatically, and it appears in the admin panel for later text changes. A category with no tools is hidden from navigation until a tool is added to it.
 

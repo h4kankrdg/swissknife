@@ -1,9 +1,11 @@
 'use client'
 
+import { Link, useT } from '@/components/i18n'
 import { useState } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { LanguageMenu } from '@/components/language-menu'
 import { Logo } from '@/components/logo'
+import { splitPath } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
@@ -15,11 +17,12 @@ const NAV_LINKS = [
 ]
 
 export function SiteHeader() {
+  const t = useT()
   const [open, setOpen] = useState(false)
-  const pathname = usePathname()
+  const { path } = splitPath(usePathname())
 
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(href + '/')
+    path === href || path.startsWith(href + '/')
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
@@ -27,13 +30,13 @@ export function SiteHeader() {
         <Link
           href="/"
           className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          aria-label="Swiss Knife, home"
+          aria-label={t('Swiss Knife, home')}
           onClick={() => setOpen(false)}
         >
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label={t('Primary')} className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -47,19 +50,21 @@ export function SiteHeader() {
                       : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <button
+        <div className="flex items-center gap-1">
+          <LanguageMenu />
+          <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-md text-foreground hover:bg-muted md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-md text-foreground hover:bg-muted lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? t('Close menu') : t('Open menu')}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? (
@@ -81,14 +86,15 @@ export function SiteHeader() {
               />
             </svg>
           )}
-        </button>
+          </button>
+        </div>
       </div>
 
       {open && (
         <nav
           id="mobile-nav"
-          aria-label="Primary"
-          className="border-t border-border md:hidden"
+          aria-label={t('Primary')}
+          className="border-t border-border lg:hidden"
         >
           <ul className="mx-auto max-w-5xl px-4 py-2">
             {NAV_LINKS.map((link) => (
@@ -104,7 +110,7 @@ export function SiteHeader() {
                       : 'text-foreground hover:bg-muted',
                   )}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               </li>
             ))}

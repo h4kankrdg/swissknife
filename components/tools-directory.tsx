@@ -1,7 +1,7 @@
 'use client'
 
+import { Link, useT } from '@/components/i18n'
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
 import { getCategoriesWithTools, type CategoryId, type Tool } from '@/lib/tools'
 import { searchTools } from '@/lib/search'
 import { ToolCard } from '@/components/tool-card'
@@ -10,14 +10,15 @@ import { cn } from '@/lib/utils'
 type Filter = 'all' | CategoryId
 
 export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
+  const t = useT()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
 
   const tools = useMemo(() => {
     const trimmed = query.trim()
-    const base = trimmed ? searchTools(trimmed, allTools).map((r) => r.tool) : allTools
-    return filter === 'all' ? base : base.filter((t) => t.category === filter)
-  }, [query, filter, allTools])
+    const base = trimmed ? searchTools(trimmed, allTools, t).map((r) => r.tool) : allTools
+    return filter === 'all' ? base : base.filter((tool) => tool.category === filter)
+  }, [query, filter, allTools, t])
 
   // Only show category chips that actually contain tools.
   const availableCategories = getCategoriesWithTools(allTools)
@@ -26,7 +27,7 @@ export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
     <div>
       <form role="search" onSubmit={(e) => e.preventDefault()} className="max-w-xl">
         <label htmlFor="tools-search" className="sr-only">
-          Search tools
+          {t('Search tools')}
         </label>
         <input
           id="tools-search"
@@ -34,17 +35,17 @@ export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           autoComplete="off"
-          placeholder="Search tools"
+          placeholder={t('Search tools')}
           className="h-11 w-full rounded-md border border-border bg-card px-4 text-[15px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
         />
       </form>
 
       <div className="mt-4">
-        <h2 className="sr-only">Filter by category</h2>
+        <h2 className="sr-only">{t('Filter by category')}</h2>
         <ul className="flex flex-wrap gap-2">
           <li>
             <FilterChip active={filter === 'all'} onClick={() => setFilter('all')}>
-              All
+              {t('All')}
             </FilterChip>
           </li>
           {availableCategories.map((c) => (
@@ -53,7 +54,7 @@ export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
                 active={filter === c.id}
                 onClick={() => setFilter(c.id)}
               >
-                {c.name}
+                {t(c.name)}
               </FilterChip>
             </li>
           ))}
@@ -72,13 +73,13 @@ export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
         ) : (
           <div className="rounded-lg border border-border bg-muted/40 p-8 text-center">
             <p className="text-[15px] font-medium text-foreground">
-              No tool matches that yet.
+              {t('No tool matches that yet.')}
             </p>
             <Link
               href="/feedback"
               className="mt-4 inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
-              Request this tool
+              {t('Request this tool')}
             </Link>
           </div>
         )}

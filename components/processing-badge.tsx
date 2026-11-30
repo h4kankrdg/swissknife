@@ -1,3 +1,6 @@
+'use client'
+
+import { useT } from '@/components/i18n'
 import type { ProcessingMode, ToolSource, ToolStatus } from '@/lib/tools'
 import { cn } from '@/lib/utils'
 
@@ -30,6 +33,7 @@ export function ProcessingBadge({
   mode: ProcessingMode
   className?: string
 }) {
+  const t = useT()
   if (mode === 'local') {
     return (
       <span
@@ -39,7 +43,7 @@ export function ProcessingBadge({
         )}
       >
         <LockIcon />
-        Processed locally
+        {t('Processed locally')}
       </span>
     )
   }
@@ -51,15 +55,16 @@ export function ProcessingBadge({
       )}
     >
       <CloudIcon />
-      Server processing required
+      {t('Server processing required')}
     </span>
   )
 }
 
 export function SourceBadge({ source }: { source: ToolSource }) {
+  const t = useT()
   return (
     <span className="inline-flex items-center rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
-      {source === 'official' ? 'Official tool' : 'Community tool'}
+      {source === 'official' ? t('Official tool') : t('Community tool')}
     </span>
   )
 }
@@ -71,10 +76,11 @@ const STATUS_LABELS: Record<Exclude<ToolStatus, 'available'>, string> = {
 }
 
 export function StatusBadge({ status }: { status: ToolStatus }) {
+  const t = useT()
   if (status === 'available') return null
   return (
     <span className="inline-flex items-center rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
-      {STATUS_LABELS[status]}
+      {t(STATUS_LABELS[status])}
     </span>
   )
 }

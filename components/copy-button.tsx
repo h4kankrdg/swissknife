@@ -1,11 +1,12 @@
 'use client'
 
+import { useT } from '@/components/i18n'
 import { useState, useRef, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 
 export function CopyButton({
   value,
-  label = 'Copy result',
+  label,
   itemName,
   disabled,
   className,
@@ -17,6 +18,7 @@ export function CopyButton({
   disabled?: boolean
   className?: string
 }) {
+  const t = useT()
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   const copied = status === 'copied'
@@ -62,13 +64,13 @@ export function CopyButton({
           <path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" strokeWidth="2" />
         </svg>
       )}
-      {copied ? 'Copied' : status === 'failed' ? 'Copy failed' : label}
+      {copied ? t('Copied') : status === 'failed' ? t('Copy failed') : (label ?? t('Copy result'))}
       {itemName && <span className="sr-only">{` ${itemName}`}</span>}
       <span aria-live="polite" className="sr-only">
         {copied
-          ? 'Copied to clipboard'
+          ? t('Copied to clipboard')
           : status === 'failed'
-            ? 'Could not copy. Select the result and copy it manually.'
+            ? t('Could not copy. Select the result and copy it manually.')
             : ''}
       </span>
     </button>
