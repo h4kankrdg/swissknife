@@ -231,6 +231,7 @@ const help: Record<string, HelpText> = {
       'Kodu kopyala düğmesine basıp kodu sayfanıza yapıştırın. Ayrı ayrı kopyalamak için HTML ve CSS’yi göster bölümünü açın.',
     ],
     faq: [
+      ['Kodu kendi sitemde veya bir müşterinin sitesinde kullanabilir miyim?', 'Evet. Ticari projeler dahil ücretsiz kullanabilirsiniz ve kaynak göstermeniz gerekmez. Kodu değiştirebilir ve paylaşabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur. Bu izin yalnızca bu aracın verdiği HTML ve CSS için geçerlidir.'],
       ['JavaScript veya kütüphane gerekir mi?', 'Animasyonlar için gerekmez, yalnızca HTML ve CSS kullanırlar. Gerçek ilerlemeyi göstermek için kendi kodunuzun --value ve aria-valuenow değerlerini güncellemesi gerekir. Dairedeki sayı da güncellenmelidir. Düğmelerin ve anahtarların kullanıldıklarında bir iş yapması için de kendi kodunuz gerekir.'],
       ['Bir efekti aynı sayfada birden fazla kullanabilir miyim?', 'Evet. CSS’yi bir kez ekleyin ve HTML’yi tekrarlayın. Birine farklı renk vermek için style özelliğine --color ekleyin, örneğin style="--color: blue". Zaten bir style özelliği varsa rengi onun içine ekleyin. Düğmelerde ve onay kutularında --text renginin yeni renk üzerinde kolay okunduğunu da kontrol edin.'],
       ['Efektler hangi tarayıcılarda çalışır?', 'Efektler color-mix() gibi modern CSS özellikleri kullanır. Bu yüzden çok eski tarayıcılar bazı efektleri yanlış gösterebilir. Sayfanızı ziyaretçilerinizin kullandığı tarayıcılarda kontrol edin.'],

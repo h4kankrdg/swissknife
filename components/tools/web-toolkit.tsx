@@ -221,6 +221,9 @@ export function WebToolkit() {
       <p className="text-sm text-muted-foreground">
         {t('Copy code gives you the CSS and HTML together, ready to paste into a page. The copied animations stop for people who have asked their device to reduce motion.')}
       </p>
+      <p className="text-sm text-muted-foreground">
+        {t('You can use, change and share the code for free, without credit, including in commercial projects. It comes as is, with no guarantees.')}
+      </p>
     </div>
   )
 }

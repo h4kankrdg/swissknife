@@ -1129,6 +1129,9 @@ const messages: Messages = {
   "The sender isn't answering. Ask them to open the page where they made the link, then try again.": 'Quien envía el archivo no responde. Pídele que abra la página donde creó el enlace y vuelve a intentarlo.',
   "This link doesn't match the sender's. Ask them to copy it again.": 'Este enlace no coincide con el de quien lo envía. Pídele que vuelva a copiarlo.',
   "The sender's browser couldn't read the file. Ask them to choose it again and send a new link.": 'El navegador de quien envía el archivo no pudo leerlo. Pídele que vuelva a elegirlo y te envíe un enlace nuevo.',
+  'You can use, change and share the code for free, without credit, including in commercial projects. It comes as is, with no guarantees.': 'Puedes usar, modificar y compartir el código gratis y sin mencionar la fuente, también en proyectos comerciales. Se ofrece tal cual, sin garantías.',
+  'Web Toolkit code': 'Código del Kit de herramientas web',
+  'You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This permission covers only that HTML and CSS, not the rest of the Swiss Knife code.': 'Puedes usar, modificar y compartir gratis y sin mencionar la fuente el HTML y el CSS que te da el Kit de herramientas web, también en proyectos comerciales. Se ofrecen tal cual, sin garantías. Este permiso solo cubre ese HTML y CSS, no el resto del código de Swiss Knife.',
 }
 
 export default messages

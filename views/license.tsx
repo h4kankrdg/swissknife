@@ -19,6 +19,13 @@ export function LicenseView({ lang }: { lang: Lang }) {
       </div>
 
       <section className="mt-8 text-[15px] leading-relaxed text-muted-foreground">
+        <h2 className="text-xl font-semibold text-foreground">{t('Web Toolkit code')}</h2>
+        <p className="mt-2">
+          {t('You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This permission covers only that HTML and CSS, not the rest of the Swiss Knife code.')}
+        </p>
+      </section>
+
+      <section className="mt-8 text-[15px] leading-relaxed text-muted-foreground">
         <h2 className="text-xl font-semibold text-foreground">{t('Software and AI models we use')}</h2>
         <p className="mt-2">
           {t('Swiss Knife is built with open-source software, and its AI tools use openly licensed models: ORMBG by schirrmacher for the Background Remover, Whisper by OpenAI for the Transcriber, and Real-ESRGAN by Xintao Wang for the Photo Upscaler. These projects do not run or endorse Swiss Knife.')}

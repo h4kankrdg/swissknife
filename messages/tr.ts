@@ -1129,6 +1129,9 @@ const messages: Messages = {
   "The sender isn't answering. Ask them to open the page where they made the link, then try again.": 'Gönderen yanıt vermiyor. Linki oluşturduğu sayfayı açmasını isteyip tekrar deneyin.',
   "This link doesn't match the sender's. Ask them to copy it again.": 'Bu link, gönderenin linkiyle eşleşmiyor. Linki yeniden kopyalamasını isteyin.',
   "The sender's browser couldn't read the file. Ask them to choose it again and send a new link.": 'Gönderenin tarayıcısı dosyayı okuyamadı. Dosyayı yeniden seçip yeni bir link göndermesini isteyin.',
+  'You can use, change and share the code for free, without credit, including in commercial projects. It comes as is, with no guarantees.': 'Kodu ticari projeler dahil ücretsiz olarak ve kaynak göstermeden kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur.',
+  'Web Toolkit code': 'Web Araç Seti kodu',
+  'You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This permission covers only that HTML and CSS, not the rest of the Swiss Knife code.': 'Web Araç Seti’nin verdiği HTML ve CSS’yi ticari projeler dahil ücretsiz olarak ve kaynak göstermeden kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur. Bu izin yalnızca bu HTML ve CSS için geçerlidir, Swiss Knife kodunun geri kalanını kapsamaz.',
 }
 
 export default messages
