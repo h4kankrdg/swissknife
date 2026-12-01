@@ -236,6 +236,20 @@ const help: Record<string, HelpText> = {
       ['¿Qué navegadores necesitan los efectos?', 'Usan CSS moderno, como color-mix(), así que los navegadores muy antiguos pueden mostrar mal algunos efectos. Comprueba tu página en los navegadores que usan tus visitantes.'],
     ],
   },
+  'file-transfer': {
+    title: 'Enviar archivos directamente por enlace, hasta 2 GB',
+    steps: [
+      'Elige un archivo de hasta 2 GB, copia tu enlace y envíaselo a la otra persona.',
+      'Deja la página abierta. La otra persona abre el enlace y pulsa Conectar.',
+      'Comprueba el nombre y el tamaño del archivo y pulsa Guardar archivo. Dejad las dos páginas abiertas hasta que se guarde.',
+    ],
+    faq: [
+      ['¿Se sube mi archivo o se guarda en internet?', 'No. Va directamente de un navegador al otro mediante una conexión cifrada y no se guarda en nuestro servidor. Nuestro servidor solo transmite datos cifrados que les ayudan a conectarse.'],
+      ['¿Por qué deja de funcionar el enlace?', 'Tu navegador envía el archivo, así que el enlace solo funciona mientras tu página está abierta. También se cierra después de 60 minutos. Los envíos que ya han empezado pueden terminar si las dos páginas siguen abiertas.'],
+      ['¿Por qué no podemos conectarnos?', 'Algunas redes móviles, de trabajo y de centros educativos bloquean las conexiones directas. Conectar los dos dispositivos a la misma wifi suele ayudar, aunque algunas redes para invitados también lo bloquean. Comprueba además que la página de quien envía el archivo sigue abierta.'],
+      ['¿Puede todo el mundo recibir archivos grandes?', 'Los ordenadores con Chrome o Edge normalmente pueden guardar archivos de hasta 2 GB directamente en el disco. Otros navegadores, incluidos los de la mayoría de los teléfonos, guardan primero el archivo en la memoria, así que su límite es de 500 MB. Los dispositivos con poca memoria quizá no puedan con tanto.'],
+    ],
+  },
 }
 
 export default help

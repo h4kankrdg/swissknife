@@ -29,6 +29,18 @@ export function PrivacyView({ lang }: { lang: Lang }) {
           </p>
         </section>
         <section>
+          <h2 className="text-xl font-semibold text-foreground">{t('Direct File Transfer')}</h2>
+          <p className="mt-2">
+            {t("When you connect, your file and its name go straight from your browser to the other person's, over an encrypted connection. They don't go through our server and aren't stored on it. Anyone with the whole link can get the file while the link is open.")}
+          </p>
+          <p className="mt-2">
+            {t("To connect, the two browsers swap details such as their IP addresses through our server. These are encrypted with a key that is only in the link, so our server can't read them. Connection details expire after a minute and are normally deleted within a few minutes. The link is deleted when the sender closes it. If that doesn't work, it expires after an hour, and any of its data still in our database is deleted the next time someone makes a link. To prevent misuse, our server briefly keeps IP addresses in its memory and counts how many links are made.")}
+          </p>
+          <p className="mt-2">
+            {t("Both browsers also contact Cloudflare's STUN service, which tells them their public IP address. Cloudflare can see your IP address, but not your file. It is a separate service with its own privacy policy. The sender and receiver may be able to see each other's IP addresses.")}
+          </p>
+        </section>
+        <section>
           <h2 className="text-xl font-semibold text-foreground">{t('No account required')}</h2>
           <p className="mt-2">
             {t('You do not need to create an account to use Swiss Knife tools. The site may store small preferences in your browser when you choose to use them, such as your language.')}

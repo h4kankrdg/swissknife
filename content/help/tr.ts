@@ -236,6 +236,20 @@ const help: Record<string, HelpText> = {
       ['Efektler hangi tarayıcılarda çalışır?', 'Efektler color-mix() gibi modern CSS özellikleri kullanır. Bu yüzden çok eski tarayıcılar bazı efektleri yanlış gösterebilir. Sayfanızı ziyaretçilerinizin kullandığı tarayıcılarda kontrol edin.'],
     ],
   },
+  'file-transfer': {
+    title: 'Linkle Doğrudan Dosya Gönderme: 2 GB’a Kadar',
+    steps: [
+      'En fazla 2 GB boyutunda bir dosya seçin, linkinizi kopyalayıp karşı tarafa gönderin.',
+      'Sayfayı açık tutun. Karşı taraf linki açıp Bağlan düğmesine basar.',
+      'Dosyanın adını ve boyutunu kontrol edip Dosyayı kaydet düğmesine basar. Dosya kaydedilene kadar iki sayfa da açık kalsın.',
+    ],
+    faq: [
+      ['Dosyam internete yüklenir veya saklanır mı?', 'Hayır. Dosya, şifreli bir bağlantıyla doğrudan iki tarayıcı arasında gider ve sunucumuzda saklanmaz. Sunucumuz yalnızca bağlanmaya yardımcı olan şifrelenmiş bilgileri iletir.'],
+      ['Link neden çalışmayı bırakıyor?', 'Dosyayı tarayıcınız gönderir, bu yüzden link yalnızca sayfanız açıkken çalışır. Ayrıca 60 dakika sonra kapanır. Başlamış gönderimler, iki sayfa da açık kaldığı sürece tamamlanabilir.'],
+      ['Neden bağlanamıyoruz?', 'Bazı mobil ağlar ile iş ve okul ağları doğrudan bağlantıları engeller. İki cihazı aynı Wi-Fi ağına bağlamak çoğunlukla işe yarar, ancak bazı misafir ağları bunu da engeller. Gönderenin sayfasının hâlâ açık olduğunu da kontrol edin.'],
+      ['Herkes büyük dosyaları alabilir mi?', 'Chrome veya Edge kullanılan bilgisayarlar genellikle 2 GB’a kadar dosyaları doğrudan diske kaydedebilir. Çoğu telefon dahil diğer tarayıcılar dosyayı önce bellekte tutar, bu yüzden sınırları 500 MB’tır. Belleği az olan cihazlar bu kadarını kaldıramayabilir.'],
+    ],
+  },
 }
 
 export default help

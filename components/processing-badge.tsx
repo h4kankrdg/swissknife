@@ -26,6 +26,20 @@ function CloudIcon() {
   )
 }
 
+function ArrowsIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function ProcessingBadge({
   mode,
   className,
@@ -54,8 +68,8 @@ export function ProcessingBadge({
         className,
       )}
     >
-      <CloudIcon />
-      {t('Server processing required')}
+      {mode === 'direct' ? <ArrowsIcon /> : <CloudIcon />}
+      {mode === 'direct' ? t('Sent directly') : t('Server processing required')}
     </span>
   )
 }

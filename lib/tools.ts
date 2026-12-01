@@ -1,4 +1,5 @@
-export type ProcessingMode = 'local' | 'server'
+/** 'direct' sends data straight to someone else, with our server's help to connect. */
+export type ProcessingMode = 'local' | 'direct' | 'server'
 export type ToolStatus = 'available' | 'planned' | 'experimental' | 'disabled'
 export type ToolSource = 'official' | 'community'
 
@@ -38,7 +39,7 @@ export interface Tool {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: 'files', name: 'Files', description: 'Check files and remove their hidden data.' },
+  { id: 'files', name: 'Files', description: 'Send files, or check them and remove their hidden data.' },
   {
     id: 'documents',
     name: 'Documents',
@@ -520,6 +521,30 @@ export const TOOLS: Tool[] = [
     ],
     source: 'official',
     processing: 'local',
+    status: 'available',
+  },
+  {
+    id: 'file-transfer',
+    name: 'Direct File Transfer',
+    description: 'Send a file straight to someone with a link, without storing it online.',
+    category: 'files',
+    aliases: [
+      'send file',
+      'share file',
+      'file sharing',
+      'download link',
+      'send large files',
+      'transfer files',
+      'p2p',
+      'peer to peer',
+      'file link',
+      'phone to pc',
+      'pc to phone',
+      'send video',
+      'webrtc',
+    ],
+    source: 'official',
+    processing: 'direct',
     status: 'available',
   },
 ]

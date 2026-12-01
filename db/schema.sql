@@ -74,3 +74,29 @@ CREATE TABLE IF NOT EXISTS display_settings_history (
   changed_at timestamptz NOT NULL DEFAULT now(),
   changed_by text NOT NULL
 );
+
+-- Open links for direct file transfers. Files never come to the server. Only
+-- a SHA-256 hash of the secret that lets the sender manage the link is stored.
+CREATE TABLE IF NOT EXISTS transfer_links (
+  id         text PRIMARY KEY,
+  owner_hash text NOT NULL,
+  expires_at timestamptz NOT NULL
+);
+
+-- Connection details that two browsers swap through the server. They are
+-- encrypted with a key that is only in the link.
+CREATE TABLE IF NOT EXISTS transfer_requests (
+  id         text PRIMARY KEY,
+  link_id    text NOT NULL REFERENCES transfer_links (id) ON DELETE CASCADE,
+  offer      text NOT NULL,
+  answer     text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS transfer_requests_link_idx ON transfer_requests (link_id, created_at);
+
+-- 10-minute slots when transfers used the database, and how many links were
+-- made in each. They keep transfers within the free plans' limits.
+CREATE TABLE IF NOT EXISTS transfer_usage (
+  slot  integer PRIMARY KEY,
+  links integer NOT NULL DEFAULT 0
+);

@@ -94,6 +94,16 @@ export const SEARCH_WORDS: Record<OtherLang, Record<string, string[]>> = {
       'html css kodları',
       'web tasarım',
     ],
+    'file-transfer': [
+      'dosya gönder',
+      'dosya paylaş',
+      'büyük dosya gönder',
+      'indirme linki',
+      'dosya linki',
+      'dosya transferi',
+      'telefondan bilgisayara',
+      'video gönder',
+    ],
   },
   es: {
     'json-formatter': ['formatear json', 'validar json', 'embellecer json', 'minificar json'],
@@ -189,6 +199,15 @@ export const SEARCH_WORDS: Record<OtherLang, Record<string, string[]>> = {
       'animación de texto',
       'código html css',
       'diseño web',
+    ],
+    'file-transfer': [
+      'enviar archivo',
+      'compartir archivo',
+      'enviar archivos grandes',
+      'enlace de descarga',
+      'transferir archivos',
+      'del móvil al pc',
+      'enviar vídeo',
     ],
   },
 }

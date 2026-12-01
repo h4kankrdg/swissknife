@@ -78,7 +78,9 @@ export function PrivacyNotice({
     >
       <InfoIcon />
       <p className="leading-relaxed">
-        {rich(t('{0} — your file will be processed temporarily and deleted automatically.'), <span className="font-semibold">{t('Server processing required')}</span>)}
+        {mode === 'direct'
+          ? rich(t("{0} — the file goes straight to the other person and isn't stored on our server. Our server only passes on encrypted connection details. The other person may see your IP address, and Cloudflare sees it when it helps you connect."), <span className="font-semibold">{t('Sent directly')}</span>)
+          : rich(t('{0} — your file will be processed temporarily and deleted automatically.'), <span className="font-semibold">{t('Server processing required')}</span>)}
         {serverNote ? ` ${t(serverNote)}` : ''}
       </p>
     </div>

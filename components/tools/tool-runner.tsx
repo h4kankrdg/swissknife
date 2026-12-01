@@ -110,6 +110,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/web-toolkit').then((m) => m.WebToolkit),
     { loading: Loading, ssr: false },
   ),
+  'file-transfer': dynamic(
+    () => import('@/components/tools/file-transfer').then((m) => m.FileTransfer),
+    { loading: Loading, ssr: false },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

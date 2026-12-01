@@ -27,13 +27,14 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
 | Metadata Inspector & Remover | Show and remove hidden data in JPEG, PNG, WebP and PDF files, such as location, camera and author | Files |
 | Web Toolkit | Customize loading animations, progress bars, placeholders, buttons, switches and text effects, and copy their HTML and CSS | Developer |
+| Direct File Transfer | Send a file of up to 2 GB straight to another browser with a link that works while the sender's page is open | Files |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept off the homepage's tool lists.
 
 ## Privacy
 
-All tools run entirely in the browser; their input and files are never uploaded. The Background Remover and Transcriber download their models from Hugging Face when first used; the Photo Upscaler's model is served by this site (see "AI tools"). The site includes no analytics SDK. The only tool or form input sent to a server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
+All tools run in the browser, and their input and files are never uploaded to our server. Direct File Transfer sends a file straight to the other person's browser. Our server only passes on encrypted connection details, and Cloudflare's STUN service sees both IP addresses (see "Direct File Transfer"). The Background Remover and Transcriber download their models from Hugging Face when first used; the Photo Upscaler's model is served by this site (see "AI tools"). The site includes no analytics SDK. The only readable tool or form input sent to our server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
 
 ## Languages
 
@@ -113,6 +114,16 @@ The effects are in `lib/web-toolkit.ts`, in plain HTML and CSS without JavaScrip
 - **Options:** each effect's CSS must start with its main class, which gets `--color`, `--size` and, when needed, `--speed` and `--text` (black or white, whichever is easier to read on the color). Class and animation names start with `wt-`, so effects can be used together.
 - **Reduced motion:** copied code turns animations off for people who prefer less motion, so every effect must still be visible without animation. Previews start paused for them too, and anyone can pause or play them.
 - **Adding an effect:** add it to the list, and translate its name and label in `messages/`.
+
+## Direct File Transfer
+
+Two browsers connect with WebRTC. `lib/file-transfer.ts` runs in the browser, and `app/api/transfer` and `lib/transfer-links.ts` run on the server. It needs the admin panel's database and its `transfer_` tables from `db/schema.sql`.
+
+- **Link:** the link's ID and key come after the `#`, which browsers don't send to websites. The key encrypts the connection details (AES-GCM), and each message is tied to its link, request and purpose. The details include the certificates that protect the connection, so the server can't read them or put itself between the browsers. A separate secret, stored only as a hash, lets the sender answer requests and close the link.
+- **Connecting:** browsers check the database for messages. The sender's checks are timed by a worker, because browsers slow down timers in hidden pages. Cloudflare's free STUN service finds each browser's public address. There is no relay (TURN), because it costs money, so some networks can't connect.
+- **Sending:** data is sent in pieces of up to 64 KB. The sender pauses when more than 16 MB hasn't been saved yet, so a slow disk doesn't fill the memory. A file is only complete when its exact size has arrived.
+- **Saving:** browsers with `showSaveFilePicker` save straight to disk. Others use memory, with a 500 MB limit. File names are cleaned first.
+- **Limits:** links close after 60 minutes, and up to 5 people can be connected to one at the same time. The whole site can make 50 links in about 24 hours, to save Vercel requests. Transfers also pause after about 300 hours of database time in 31 days, because open links keep Neon awake and the admin panel needs its monthly free hours too. The numbers are at the top of `lib/transfer-links.ts`. Check both plans' limits before raising them.
 
 ## Feedback form setup
 
