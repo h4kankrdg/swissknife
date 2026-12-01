@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from 'next'
+import { SiteAnalytics } from '@/components/site-analytics'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Requests, including those to analytics, only say which site they're from,
+  // not the full page address. Admin pages don't say anything.
+  referrer: 'strict-origin',
   // Shows Google Search Console who owns the site. It is public, so it's safe
   // here, but Search Console stops working if it is removed.
   verification: { google: '09q4ZNo4QRpMI8JMNQayQqAK3vx8Hc9EKK1Hsl9icgE' },
@@ -38,7 +42,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        {/* Only on the live site, not on previews or other people's copies. */}
+        {process.env.VERCEL_ENV === 'production' && <SiteAnalytics />}
+      </body>
     </html>
   )
 }

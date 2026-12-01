@@ -47,9 +47,15 @@ export function PrivacyView({ lang }: { lang: Lang }) {
           </p>
         </section>
         <section>
-          <h2 className="text-xl font-semibold text-foreground">{t('No analytics by default')}</h2>
+          <h2 className="text-xl font-semibold text-foreground">{t('Visitor statistics')}</h2>
           <p className="mt-2">
-            {t('This version does not include an analytics SDK or collect tool inputs, filenames, or private content for analytics.')}
+            {t('We use Vercel Web Analytics to see how many people visit and which pages they use. For each page view, Vercel records the time, the page address, the site that sent you here if known, your approximate location, and your device type, operating system and browser. The page address can show which tool you opened. What you enter, your files and their names are not sent to analytics.')}
+          </p>
+          <p className="mt-2">
+            {t('Before a page address is sent to analytics, we remove everything after ? or #. Nothing is sent from the Direct File Transfer page or admin pages, so file transfer links and their keys are not included.')}
+          </p>
+          <p className="mt-2">
+            {t('Vercel says it recognizes visitors with a code made from the request, without third-party cookies, and discards visitor session data after 24 hours. It also says this data is not tied to a person or an IP address. Vercel also hosts this site, so like any web host, it receives your IP address when you visit. If you block analytics, the tools still work.')}
           </p>
         </section>
         <section>
