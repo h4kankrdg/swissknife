@@ -13,7 +13,6 @@ const messages: Messages = {
   'Email us': 'Escríbenos',
   'Send feedback or contact The Swiss Knife Project.': 'Envía tus comentarios o contacta con The Swiss Knife Project.',
   License: 'Licencia',
-  'Swiss Knife licensing status.': 'Estado de la licencia de Swiss Knife.',
   Privacy: 'Privacidad',
   'How Swiss Knife handles data and privacy.': 'Cómo trata Swiss Knife los datos y la privacidad.',
   Tools: 'Herramientas',
@@ -374,8 +373,6 @@ const messages: Messages = {
   'Browse categories': 'Explorar categorías',
   'Built to be useful, not complicated.': 'Hecho para ser útil, no complicado.',
   'No accounts. No ads. No paywalls. Your data stays on your device whenever it can.': 'Sin cuentas. Sin anuncios. Sin muros de pago. Tus datos se quedan en tu dispositivo siempre que sea posible.',
-  'License decision pending': 'Licencia pendiente de decidir',
-  'MIT has been discussed as a likely option, but the project has not yet made a final license decision. Until the final license text is published, do not assume this source code is released under a specific open-source license.': 'Se ha hablado de MIT como una opción probable, pero el proyecto todavía no ha tomado una decisión definitiva sobre la licencia. Hasta que se publique el texto definitivo, no des por hecho que este código fuente se publica bajo una licencia de código abierto concreta.',
   'Software and AI models we use': 'Software y modelos de IA que usamos',
   'Swiss Knife is built with open-source software, and its AI tools use openly licensed models: ORMBG by schirrmacher for the Background Remover, Whisper by OpenAI for the Transcriber, and Real-ESRGAN by Xintao Wang for the Photo Upscaler. These projects do not run or endorse Swiss Knife.': 'Swiss Knife está hecho con software de código abierto, y sus herramientas de IA usan modelos con licencias abiertas: ORMBG, de schirrmacher, para el Eliminador de fondos; Whisper, de OpenAI, para el Transcriptor; y Real-ESRGAN, de Xintao Wang, para el Ampliador de fotos. Estos proyectos no gestionan ni respaldan Swiss Knife.',
   'Read the third-party notices': 'Leer los avisos de terceros (en inglés)',
@@ -1131,7 +1128,11 @@ const messages: Messages = {
   "The sender's browser couldn't read the file. Ask them to choose it again and send a new link.": 'El navegador de quien envía el archivo no pudo leerlo. Pídele que vuelva a elegirlo y te envíe un enlace nuevo.',
   'You can use, change and share the code for free, without credit, including in commercial projects. It comes as is, with no guarantees.': 'Puedes usar, modificar y compartir el código gratis y sin mencionar la fuente, también en proyectos comerciales. Se ofrece tal cual, sin garantías.',
   'Web Toolkit code': 'Código del Kit de herramientas web',
-  'You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This permission covers only that HTML and CSS, not the rest of the Swiss Knife code.': 'Puedes usar, modificar y compartir gratis y sin mencionar la fuente el HTML y el CSS que te da el Kit de herramientas web, también en proyectos comerciales. Se ofrecen tal cual, sin garantías. Este permiso solo cubre ese HTML y CSS, no el resto del código de Swiss Knife.',
+  'MIT License': 'Licencia MIT',
+  'The source code made for Swiss Knife uses the MIT License. You can use, change, share and sell it, as long as you include the copyright and license notice with copies or large parts of it. It comes as is, with no guarantees. Software and AI models made by others keep their own licenses.': 'El código fuente creado para Swiss Knife usa la Licencia MIT. Puedes usarlo, modificarlo, compartirlo y venderlo, siempre que incluyas el aviso de derechos de autor y de licencia en las copias o en partes importantes del código. Se ofrece tal cual, sin garantías. El software y los modelos de IA creados por otros conservan sus propias licencias.',
+  'Read the MIT License': 'Leer la Licencia MIT',
+  "How you can use Swiss Knife's code under the MIT License.": 'Cómo puedes usar el código de Swiss Knife con la Licencia MIT.',
+  'You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This extra permission covers only that HTML and CSS. The rest of the code made for Swiss Knife uses the MIT License.': 'Puedes usar, modificar y compartir gratis y sin mencionar la fuente el HTML y el CSS que te da el Kit de herramientas web, también en proyectos comerciales. Se ofrecen tal cual, sin garantías. Este permiso adicional solo cubre ese HTML y CSS. El resto del código creado para Swiss Knife usa la Licencia MIT.',
 }
 
 export default messages

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props) {
     lang,
     '/license',
     'License',
-    'Swiss Knife licensing status.',
+    "How you can use Swiss Knife's code under the MIT License.",
   )
 }
 

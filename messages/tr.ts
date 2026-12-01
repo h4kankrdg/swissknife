@@ -13,7 +13,6 @@ const messages: Messages = {
   'Email us': 'Bize yazın',
   'Send feedback or contact The Swiss Knife Project.': 'Geri bildirim gönderin veya The Swiss Knife Project ile iletişime geçin.',
   License: 'Lisans',
-  'Swiss Knife licensing status.': "Swiss Knife'ın lisans durumu.",
   Privacy: 'Gizlilik',
   'How Swiss Knife handles data and privacy.': 'Swiss Knife verileri ve gizliliği nasıl ele alır?',
   Tools: 'Araçlar',
@@ -374,8 +373,6 @@ const messages: Messages = {
   'Browse categories': 'Kategorilere göz at',
   'Built to be useful, not complicated.': 'Karmaşık değil, kullanışlı olsun diye geliştirildi.',
   'No accounts. No ads. No paywalls. Your data stays on your device whenever it can.': 'Hesap yok. Reklam yok. Ödeme duvarı yok. Verileriniz mümkün olduğunda cihazınızda kalır.',
-  'License decision pending': 'Lisans kararı henüz verilmedi',
-  'MIT has been discussed as a likely option, but the project has not yet made a final license decision. Until the final license text is published, do not assume this source code is released under a specific open-source license.': 'MIT olası bir seçenek olarak konuşuldu ama proje henüz kesin bir lisans kararı vermedi. Kesin lisans metni yayımlanana kadar bu kaynak kodun belirli bir açık kaynak lisansıyla sunulduğunu varsaymayın.',
   'Software and AI models we use': 'Kullandığımız yazılımlar ve yapay zekâ modelleri',
   'Swiss Knife is built with open-source software, and its AI tools use openly licensed models: ORMBG by schirrmacher for the Background Remover, Whisper by OpenAI for the Transcriber, and Real-ESRGAN by Xintao Wang for the Photo Upscaler. These projects do not run or endorse Swiss Knife.': "Swiss Knife açık kaynaklı yazılımlarla geliştirildi. Yapay zekâ araçları açık lisanslı modeller kullanır: Arka Plan Kaldırıcı'da schirrmacher'in ORMBG modeli, Ses ve Video Yazıya Dökme aracında OpenAI'ın Whisper modeli, Fotoğraf Büyütücü'de Xintao Wang'ın Real-ESRGAN modeli. Bu projeler Swiss Knife'ı yönetmez veya desteklediklerini belirtmez.",
   'Read the third-party notices': 'Üçüncü taraf bildirimlerini oku (İngilizce)',
@@ -1131,7 +1128,11 @@ const messages: Messages = {
   "The sender's browser couldn't read the file. Ask them to choose it again and send a new link.": 'Gönderenin tarayıcısı dosyayı okuyamadı. Dosyayı yeniden seçip yeni bir link göndermesini isteyin.',
   'You can use, change and share the code for free, without credit, including in commercial projects. It comes as is, with no guarantees.': 'Kodu ticari projeler dahil ücretsiz olarak ve kaynak göstermeden kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur.',
   'Web Toolkit code': 'Web Araç Seti kodu',
-  'You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This permission covers only that HTML and CSS, not the rest of the Swiss Knife code.': 'Web Araç Seti’nin verdiği HTML ve CSS’yi ticari projeler dahil ücretsiz olarak ve kaynak göstermeden kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur. Bu izin yalnızca bu HTML ve CSS için geçerlidir, Swiss Knife kodunun geri kalanını kapsamaz.',
+  'MIT License': 'MIT Lisansı',
+  'The source code made for Swiss Knife uses the MIT License. You can use, change, share and sell it, as long as you include the copyright and license notice with copies or large parts of it. It comes as is, with no guarantees. Software and AI models made by others keep their own licenses.': 'Swiss Knife için yazılan kaynak kod MIT Lisansı ile sunulur. Kopyalarında veya büyük bölümlerinde telif hakkı ve lisans bildirimine yer vermeniz koşuluyla kodu kullanabilir, değiştirebilir, paylaşabilir ve satabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur. Başkalarının yazılımları ve yapay zekâ modelleri kendi lisanslarına tabidir.',
+  'Read the MIT License': 'MIT Lisansı’nı oku',
+  "How you can use Swiss Knife's code under the MIT License.": 'Swiss Knife kodunu MIT Lisansı ile nasıl kullanabileceğiniz.',
+  'You can use, change and share the HTML and CSS that Web Toolkit gives you for free, without credit, including in commercial projects. It comes as is, with no guarantees. This extra permission covers only that HTML and CSS. The rest of the code made for Swiss Knife uses the MIT License.': 'Web Araç Seti’nin verdiği HTML ve CSS’yi ticari projeler dahil ücretsiz olarak ve kaynak göstermeden kullanabilir, değiştirebilir ve paylaşabilirsiniz. Kod olduğu gibi, hiçbir garanti verilmeden sunulur. Bu ek izin yalnızca bu HTML ve CSS için geçerlidir. Swiss Knife için yazılan kodun geri kalanı MIT Lisansı ile sunulur.',
 }
 
 export default messages

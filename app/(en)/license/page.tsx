@@ -5,7 +5,7 @@ export const metadata = pageMetadata(
   'en',
   '/license',
   'License',
-  'Swiss Knife licensing status.',
+  "How you can use Swiss Knife's code under the MIT License.",
 )
 
 export default function Page() {

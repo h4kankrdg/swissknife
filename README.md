@@ -234,6 +234,6 @@ The source code is at https://github.com/h4kankrdg/swissknife. Bug reports, tool
 
 ## License
 
-No license has been chosen yet. MIT has been discussed, but until the final license text is published, do not assume this code is released under a specific open-source license.
+The code made for Swiss Knife uses the [MIT License](LICENSE). Software and AI models made by others keep their own licenses: see [the third-party notices](public/third-party-notices.txt). The Photo Upscaler's model files use the BSD 3-Clause license in [`workers/models/LICENSE`](workers/models/LICENSE).
 
-**Web Toolkit code:** people can use, change and share the HTML and CSS that the Web Toolkit gives them for free, without credit, including in commercial projects. It comes as is, with no guarantees. This covers only that HTML and CSS, not the rest of this repository.
+**Web Toolkit code:** people can use, change and share the HTML and CSS that the Web Toolkit gives them for free, without credit, including in commercial projects. It comes as is, with no guarantees. This extra permission covers only that HTML and CSS.
