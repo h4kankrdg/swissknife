@@ -223,6 +223,19 @@ const help: Record<string, HelpText> = {
       ['¿Funciona con PDF, fotos HEIC y vídeos?', 'Funciona con PDF, pero se conservan los comentarios, los datos de los formularios y los archivos adjuntos. Las fotos HEIC todavía no son compatibles. Para los vídeos, usa el Conversor de vídeo, que no copia la ubicación.'],
     ],
   },
+  'web-toolkit': {
+    title: 'Animaciones de carga, barras y botones CSS gratis',
+    steps: [
+      'Elige un tipo de efecto, como Animaciones de carga o Barras de progreso.',
+      'Cambia el color, el tamaño y la velocidad. Las vistas previas se actualizan al momento.',
+      'Pulsa Copiar código y pégalo en tu página, o abre Mostrar HTML y CSS para copiarlos por separado.',
+    ],
+    faq: [
+      ['¿Necesito JavaScript o una biblioteca?', 'No para las animaciones, que solo usan HTML y CSS. Para mostrar un progreso real, tu propio código debe actualizar --value y aria-valuenow. También hay que actualizar el número del círculo. Los botones e interruptores necesitan tu propio código para hacer algo al usarlos.'],
+      ['¿Puedo usar un efecto varias veces en una página?', 'Sí. Añade su CSS una vez y repite el HTML. Para cambiar el color de una copia, añade --color a su atributo style, por ejemplo style="--color: blue". Si ya tiene un atributo style, añádelo ahí. En los botones y las casillas, comprueba también que --text se lea bien sobre el nuevo color.'],
+      ['¿Qué navegadores necesitan los efectos?', 'Usan CSS moderno, como color-mix(), así que los navegadores muy antiguos pueden mostrar mal algunos efectos. Comprueba tu página en los navegadores que usan tus visitantes.'],
+    ],
+  },
 }
 
 export default help

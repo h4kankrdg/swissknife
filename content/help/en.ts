@@ -226,6 +226,19 @@ const help: Record<string, HelpText> = {
       ['Does it work with PDFs, HEIC photos and videos?', 'It works with PDFs, but comments, form entries and attachments stay in them. HEIC photos are not supported yet. For videos, use the Video Converter, which leaves out the location.'],
     ],
   },
+  'web-toolkit': {
+    title: 'Free CSS Loaders, Progress Bars & Button Effects',
+    steps: [
+      'Choose a type of effect, such as Loaders or Progress bars.',
+      'Change the color, size and speed. The previews update as you go.',
+      'Choose Copy code and paste it into your page, or open Show HTML and CSS to copy them separately.',
+    ],
+    faq: [
+      ['Do I need JavaScript or a library?', 'Not for the animations, which use only HTML and CSS. To show real progress, your own code needs to update --value and aria-valuenow. The circle’s number also needs to be updated. Buttons and switches need your own code to do something when they are used.'],
+      ['Can I use an effect more than once on a page?', 'Yes. Add its CSS once and repeat the HTML. To give one copy another color, add --color to its style, such as style="--color: blue". If it already has a style, add it there. For buttons and checkboxes, also check that --text is easy to read on the new color.'],
+      ['Which browsers do the effects need?', 'They use modern CSS, such as color-mix(), so very old browsers can show some effects incorrectly. Check your page in the browsers your visitors use.'],
+    ],
+  },
 }
 
 export default help

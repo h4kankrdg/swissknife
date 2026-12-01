@@ -106,6 +106,10 @@ const REGISTRY: Record<string, ComponentType> = {
     () => import('@/components/tools/metadata-remover').then((m) => m.MetadataRemover),
     { loading: Loading },
   ),
+  'web-toolkit': dynamic(
+    () => import('@/components/tools/web-toolkit').then((m) => m.WebToolkit),
+    { loading: Loading, ssr: false },
+  ),
 }
 
 export function ToolRunner({ toolId }: { toolId: string }) {

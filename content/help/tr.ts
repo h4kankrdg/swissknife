@@ -223,6 +223,19 @@ const help: Record<string, HelpText> = {
       ['PDF, HEIC ve videolarda çalışır mı?', 'PDF’lerde çalışır ama yorumlar, form girişleri ve ekler dosyada kalır. HEIC fotoğraflar henüz desteklenmiyor. Videolar için konumu kopyalamayan Video Dönüştürücü’yü kullanın.'],
     ],
   },
+  'web-toolkit': {
+    title: 'CSS Yükleme Animasyonları, Çubuklar ve Buton Efektleri',
+    steps: [
+      'Yükleme animasyonları veya İlerleme çubukları gibi bir efekt türü seçin.',
+      'Rengi, boyutu ve hızı değiştirin. Önizlemeler hemen güncellenir.',
+      'Kodu kopyala düğmesine basıp kodu sayfanıza yapıştırın. Ayrı ayrı kopyalamak için HTML ve CSS’yi göster bölümünü açın.',
+    ],
+    faq: [
+      ['JavaScript veya kütüphane gerekir mi?', 'Animasyonlar için gerekmez, yalnızca HTML ve CSS kullanırlar. Gerçek ilerlemeyi göstermek için kendi kodunuzun --value ve aria-valuenow değerlerini güncellemesi gerekir. Dairedeki sayı da güncellenmelidir. Düğmelerin ve anahtarların kullanıldıklarında bir iş yapması için de kendi kodunuz gerekir.'],
+      ['Bir efekti aynı sayfada birden fazla kullanabilir miyim?', 'Evet. CSS’yi bir kez ekleyin ve HTML’yi tekrarlayın. Birine farklı renk vermek için style özelliğine --color ekleyin, örneğin style="--color: blue". Zaten bir style özelliği varsa rengi onun içine ekleyin. Düğmelerde ve onay kutularında --text renginin yeni renk üzerinde kolay okunduğunu da kontrol edin.'],
+      ['Efektler hangi tarayıcılarda çalışır?', 'Efektler color-mix() gibi modern CSS özellikleri kullanır. Bu yüzden çok eski tarayıcılar bazı efektleri yanlış gösterebilir. Sayfanızı ziyaretçilerinizin kullandığı tarayıcılarda kontrol edin.'],
+    ],
+  },
 }
 
 export default help

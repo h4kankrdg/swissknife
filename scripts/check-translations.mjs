@@ -1,6 +1,6 @@
 /*
  * Checks that every language has each text that the site passes to t('…'),
- * plus tool, category, unit and style names, with the same {0} placeholders,
+ * plus tool, category, unit, style and effect names, with the same {0} placeholders,
  * and that every tool has help text in every language:
  *   node scripts/check-translations.mjs
  * It can't find messages made outside components, such as error messages.
@@ -46,6 +46,10 @@ for (const { label, units } of UNIT_GROUPS) {
 }
 const { FANCY_STYLES } = await load('lib/fancy-text.ts')
 for (const { name } of FANCY_STYLES) keys.set(name, 'lib/fancy-text.ts')
+const { WEB_EFFECTS } = await load('lib/web-toolkit.ts')
+for (const { name, group, label } of WEB_EFFECTS) {
+  for (const text of [name, group, label]) if (text) keys.set(text, 'lib/web-toolkit.ts')
+}
 
 const placeholders = (text) => (text.match(/\{\d\}/g) ?? []).sort().join()
 let problems = 0

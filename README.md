@@ -26,6 +26,7 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | AI Photo Upscaler | Make photos 2 or 4 times larger and sharper with AI, as PNG or JPEG, keeping transparency (results up to 16.8 megapixels) | Images |
 | Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
 | Metadata Inspector & Remover | Show and remove hidden data in JPEG, PNG, WebP and PDF files, such as location, camera and author | Files |
+| Web Toolkit | Customize loading animations, progress bars, placeholders, buttons, switches and text effects, and copy their HTML and CSS | Developer |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept off the homepage's tool lists.
@@ -103,6 +104,15 @@ It uses [Mediabunny](https://github.com/Vanilagy/mediabunny) and the browser's o
 - **PDFs** lose their document details, XMP, editing data, document ID, hidden data in ordinary JPEG photos, and unused parts, which can hold older versions. Visible content, comments, forms and attachments stay. Signatures become invalid, and the page warns about this.
 - **Check:** the clean file is inspected again, and it isn't offered if anything is left.
 - **Not supported:** HEIC photos, Office files, and hidden data inside PDF attachments or other kinds of pictures in PDFs.
+
+## Web Toolkit
+
+The effects are in `lib/web-toolkit.ts`, in plain HTML and CSS without JavaScript.
+
+- **Same code:** each preview uses the same HTML and effect CSS that people copy. It's in a shadow root, so the site's styles don't change how it looks.
+- **Options:** each effect's CSS must start with its main class, which gets `--color`, `--size` and, when needed, `--speed` and `--text` (black or white, whichever is easier to read on the color). Class and animation names start with `wt-`, so effects can be used together.
+- **Reduced motion:** copied code turns animations off for people who prefer less motion, so every effect must still be visible without animation. Previews start paused for them too, and anyone can pause or play them.
+- **Adding an effect:** add it to the list, and translate its name and label in `messages/`.
 
 ## Feedback form setup
 
