@@ -30,8 +30,10 @@ export const metadata: Metadata = {
   },
 }
 
+const THEME_SCRIPT = `try{var t=localStorage.getItem('swiss-knife-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`
+
 export const viewport: Viewport = {
-  colorScheme: 'light',
+  colorScheme: 'light dark',
   themeColor: '#da291c',
 }
 
@@ -41,7 +43,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    // The theme script changes the class before React starts, so React mustn't complain.
+    <html lang="en" className="bg-background" suppressHydrationWarning>
+      <head>
+        {/* Sets dark mode before the page is drawn, so it never flashes white. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased">
         {children}
         {/* Only on the live site, not on previews or other people's copies. */}

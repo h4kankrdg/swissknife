@@ -10,8 +10,8 @@ const CONTACT_EMAIL = 'theswissknifeproject@gmail.com'
 export function SiteFooter() {
   const t = useT()
   return (
-    <footer className="border-t border-border bg-muted/40">
-      <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-4">
+    <footer className="mt-auto">
+      <div className="mx-auto grid max-w-6xl gap-8 border-t-2 border-foreground px-4 py-10 sm:grid-cols-2 md:grid-cols-4 md:px-8">
         <div className="sm:col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -20,7 +20,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label={t('Community')}>
-          <h2 className="text-sm font-semibold text-foreground">{t('Community')}</h2>
+          <h2 className="text-sm font-medium text-foreground">{t('Community')}</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link href="/build" className="text-muted-foreground hover:text-primary hover:underline">
@@ -46,7 +46,7 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label={t('Project')}>
-          <h2 className="text-sm font-semibold text-foreground">{t('Project')}</h2>
+          <h2 className="text-sm font-medium text-foreground">{t('Project')}</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link href="/privacy" className="text-muted-foreground hover:text-primary hover:underline">
@@ -67,7 +67,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold text-foreground">{t('Contact')}</h2>
+          <h2 className="text-sm font-medium text-foreground">{t('Contact')}</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <a
@@ -81,8 +81,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <div className="mx-auto max-w-5xl px-4 py-4">
+      <div>
+        <div className="mx-auto max-w-6xl border-t border-border px-4 py-4 md:px-8">
           <p className="text-xs text-muted-foreground">
             {t('Swiss Knife — free, open source, local-first. Make complicated things simple.')}
           </p>

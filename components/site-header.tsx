@@ -4,6 +4,7 @@ import { Link, useT } from '@/components/i18n'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { LanguageMenu } from '@/components/language-menu'
+import { ThemeSwitch } from '@/components/theme-switch'
 import { Logo } from '@/components/logo'
 import { splitPath } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -26,7 +27,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
         <Link
           href="/"
           className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -58,6 +59,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <ThemeSwitch />
           <LanguageMenu />
           <button
           type="button"
@@ -96,7 +98,7 @@ export function SiteHeader() {
           aria-label={t('Primary')}
           className="border-t border-border lg:hidden"
         >
-          <ul className="mx-auto max-w-5xl px-4 py-2">
+          <ul className="mx-auto max-w-6xl px-4 py-2 md:px-8">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link

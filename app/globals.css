@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Dark mode follows the .dark class on <html>, set by components/theme-switch.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
@@ -79,6 +82,43 @@
   --info-surface: oklch(0.965 0.03 245);
 
   --radius: 0.5rem;
+}
+
+/* The same graphite ramp, dark. Red is lighter so red text stays readable,
+   and red buttons get dark text for contrast. */
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.17 0.004 285);
+  --foreground: oklch(0.95 0.002 285);
+  --card: oklch(0.205 0.004 285);
+  --card-foreground: oklch(0.95 0.002 285);
+  --popover: oklch(0.205 0.004 285);
+  --popover-foreground: oklch(0.95 0.002 285);
+
+  --primary: oklch(0.68 0.19 27.5);
+  --primary-foreground: oklch(0.17 0.004 285);
+
+  --secondary: oklch(0.24 0.004 285);
+  --secondary-foreground: oklch(0.95 0.002 285);
+  --muted: oklch(0.23 0.004 285);
+  --muted-foreground: oklch(0.72 0.006 285);
+  --accent: oklch(0.24 0.004 285);
+  --accent-foreground: oklch(0.95 0.002 285);
+
+  --destructive: oklch(0.7 0.18 27.5);
+  --destructive-foreground: oklch(0.17 0.004 285);
+
+  --border: oklch(0.3 0.005 285);
+  --input: oklch(0.3 0.005 285);
+  --ring: oklch(0.68 0.19 27.5);
+
+  --success: oklch(0.78 0.13 155);
+  --success-foreground: oklch(0.17 0.004 285);
+  --success-surface: oklch(0.25 0.04 155);
+  --info: oklch(0.78 0.11 245);
+  --info-foreground: oklch(0.17 0.004 285);
+  --info-surface: oklch(0.25 0.04 245);
 }
 
 @layer base {

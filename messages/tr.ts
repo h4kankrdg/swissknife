@@ -1194,6 +1194,8 @@ const messages: Messages = {
   'Virus scanning isn’t available right now.': 'Virüs tarama şu anda kullanılamıyor.',
   "Couldn't reach VirusTotal. Please try again later.": 'VirusTotal’a ulaşılamadı. Lütfen daha sonra tekrar deneyin.',
   'VirusTotal is taking a long time. Open its report later to see the result.': 'VirusTotal’ın taraması uzun sürüyor. Sonucu görmek için raporunu daha sonra açın.',
+  'Switch to dark mode': 'Koyu temaya geç',
+  'Switch to light mode': 'Açık temaya geç',
 }
 
 export default messages

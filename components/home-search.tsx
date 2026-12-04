@@ -74,7 +74,7 @@ export function HomeSearch({ tools }: { tools: Tool[] }) {
                   ? t('1 tool matches “{0}”', trimmed)
                   : t('{0} tools match “{1}”', results.length, trimmed)}
               </p>
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid gap-x-8 sm:grid-cols-2">
                 {results.map((r) => (
                   <li key={r.tool.id}>
                     <ToolCard tool={r.tool} matchedPhrase={r.matchedPhrase} />

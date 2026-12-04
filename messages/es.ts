@@ -1194,6 +1194,8 @@ const messages: Messages = {
   'Virus scanning isn’t available right now.': 'El análisis de virus no está disponible ahora mismo.',
   "Couldn't reach VirusTotal. Please try again later.": 'No se pudo conectar con VirusTotal. Inténtalo de nuevo más tarde.',
   'VirusTotal is taking a long time. Open its report later to see the result.': 'VirusTotal está tardando mucho. Abre su informe más tarde para ver el resultado.',
+  'Switch to dark mode': 'Cambiar al modo oscuro',
+  'Switch to light mode': 'Cambiar al modo claro',
 }
 
 export default messages

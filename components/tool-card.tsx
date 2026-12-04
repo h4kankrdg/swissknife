@@ -12,12 +12,16 @@ const PROCESSING = {
   server: 'Server processing required',
 } as const
 
+/** A tool in a list: an entry under a hairline, numbered on the homepage. */
 export function ToolCard({
   tool,
   matchedPhrase,
+  number,
 }: {
   tool: Tool
   matchedPhrase?: string
+  /** Its place in the homepage's index, shown as 01, 02 and so on. */
+  number?: number
 }) {
   const t = useT()
   const category = getCategory(tool.category)
@@ -25,31 +29,31 @@ export function ToolCard({
   return (
     <Link
       href={`/tools/${tool.id}`}
-      className="group flex h-full flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group flex h-full gap-3 border-t border-border py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="text-base font-semibold text-foreground group-hover:text-primary">
-          {tool.name}
-        </h3>
-        <StatusBadge status={tool.status} />
-      </div>
-
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-        {tool.description}
-      </p>
-
-      {matchedPhrase && (
-        <p className="mt-2 text-xs text-muted-foreground">
-          {rich(t('Matches: {0}'), <span className="font-medium text-foreground">{matchedPhrase}</span>)}
-        </p>
+      {number !== undefined && (
+        <span className="w-6 shrink-0 pt-0.5 font-mono text-xs tabular-nums text-muted-foreground group-hover:text-primary">
+          {String(number).padStart(2, '0')}
+        </span>
       )}
-
-      {/* At the bottom, so the lines of cards in a row line up. */}
-      <p className="mt-auto pt-4 text-xs text-muted-foreground">
-        {[category && t(category.name), t(PROCESSING[tool.processing]), tool.source === 'community' && t('Community tool')]
-          .filter(Boolean)
-          .join(' · ')}
-      </p>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="flex items-start justify-between gap-3">
+          <span className="text-base font-medium text-foreground group-hover:text-primary">{tool.name}</span>
+          <StatusBadge status={tool.status} />
+        </span>
+        <span className="mt-1 text-sm leading-relaxed text-muted-foreground">{tool.description}</span>
+        {matchedPhrase && (
+          <span className="mt-2 text-xs text-muted-foreground">
+            {rich(t('Matches: {0}'), <span className="font-medium text-foreground">{matchedPhrase}</span>)}
+          </span>
+        )}
+        {/* At the bottom, so the lines of entries in a row line up. */}
+        <span className="mt-auto pt-3 text-xs text-muted-foreground">
+          {[category && t(category.name), t(PROCESSING[tool.processing]), tool.source === 'community' && t('Community tool')]
+            .filter(Boolean)
+            .join(' · ')}
+        </span>
+      </span>
     </Link>
   )
 }

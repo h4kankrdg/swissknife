@@ -7,7 +7,7 @@ export async function ToolsView({ lang }: { lang: Lang }) {
   const t = getTranslate(lang)
   const tools = (await getTools()).map((tool) => localizeTool(tool, lang))
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 md:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-10">
       <h1 className="text-2xl font-semibold tracking-tight text-foreground">
         {t('Tools')}
       </h1>

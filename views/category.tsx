@@ -25,7 +25,7 @@ export async function CategoryView({ lang, slug }: { lang: Lang; slug: string })
   )
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 md:py-10">
+    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-10">
       <Link
         href="/categories"
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary hover:underline"
@@ -46,7 +46,7 @@ export async function CategoryView({ lang, slug }: { lang: Lang; slug: string })
       {tools.length > 0 ? (
         <>
           <h2 className="sr-only">{t('Tools in this category')}</h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((tool) => (
               <li key={tool.id}>
                 <ToolCard tool={tool} />

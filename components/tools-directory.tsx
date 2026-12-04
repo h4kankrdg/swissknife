@@ -63,7 +63,7 @@ export function ToolsDirectory({ tools: allTools }: { tools: Tool[] }) {
 
       <div className="mt-6" aria-live="polite">
         {tools.length > 0 ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((tool) => (
               <li key={tool.id}>
                 <ToolCard tool={tool} />
