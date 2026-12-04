@@ -2,7 +2,11 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import { del, head } from '@vercel/blob'
 import type { NeonQueryFunction } from '@neondatabase/serverless'
+import { adminEmails } from '@/lib/admin-auth'
+import { sendEmail } from '@/lib/email'
+import { formatBytes } from '@/lib/format'
 import { MAX_STORED_BYTES, STORED_DAYS, encryptedSize } from '@/lib/shared-file-format'
+import { SITE_URL } from '@/lib/site'
 
 /*
  * Files people upload to share by link. Browsers encrypt them first, with
@@ -162,14 +166,52 @@ async function download(sql: Sql, id: string): Promise<FileReply> {
   return ok({ url: row.url })
 }
 
+const REASON_NAMES: Record<Reason, string> = {
+  malware: 'virus or harmful software',
+  illegal: 'illegal or abusive',
+  copyright: 'copyright',
+  other: 'something else',
+}
+
+/** The email admins get when a file is blocked. Files are encrypted, so it can't name them. */
+export function blockedEmail(file: { id: string; size: number; reasons: string[]; createdAt: Date }) {
+  const counts = new Map<string, number>()
+  for (const r of file.reasons) counts.set(r, (counts.get(r) ?? 0) + 1)
+  // The most common reason first.
+  const reasons = [...counts].sort((x, y) => y[1] - x[1]).map(([r, n]) => `${REASON_NAMES[r as Reason] ?? r} (${n})`).join(', ')
+  return {
+    subject: 'Swiss Knife: a shared file was blocked after reports',
+    text: [
+      `A shared file was blocked after ${file.reasons.length} reports. Nobody can download it until you delete or unblock it.`,
+      '',
+      `File ID: ${file.id}`,
+      `Size: ${formatBytes(file.size)}`,
+      `Uploaded: ${file.createdAt.toUTCString()}`,
+      `Reasons: ${reasons}`,
+      '',
+      `Review it here: ${SITE_URL}/admin/files`,
+      '',
+      'The file is encrypted, so its name and contents can’t be shown. If a report says it’s illegal, delete it.',
+    ].join('\n'),
+  }
+}
+
 async function report(sql: Sql, id: string, reason: Reason): Promise<FileReply> {
   const [row] = await sql`
+    WITH before AS (SELECT status FROM shared_files WHERE id = ${id})
     UPDATE shared_files
     SET reports = reports + 1, reasons = array_append(reasons, ${reason}),
         status = CASE WHEN reports + 1 >= ${REPORTS_TO_BLOCK} AND status = 'ready' THEN 'blocked' ELSE status END
     WHERE id = ${id} AND status IN ('ready', 'blocked') AND expires_at > now()
-    RETURNING id`
-  return row ? ok() : GONE
+    RETURNING status, size, reasons, created_at, (SELECT status FROM before) AS was`
+  if (!row) return GONE
+  // Only once: when this report blocks the file.
+  if (row.status === 'blocked' && row.was === 'ready') {
+    const email = blockedEmail({ id, size: Number(row.size), reasons: row.reasons, createdAt: new Date(row.created_at) })
+    // A failed email doesn't undo the report. The file is still on the admin page.
+    await Promise.all([...adminEmails()].map((to) => sendEmail({ to, ...email }))).catch(() => {})
+  }
+  return ok()
 }
 
 /** The person who uploaded a file deletes it. */

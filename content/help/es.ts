@@ -249,6 +249,7 @@ const help: Record<string, HelpText> = {
       ['¿Cuánto tiempo se guardan los archivos?', 'Los archivos subidos se eliminan después de 7 días. Puedes eliminarlos antes desde esta página, en el dispositivo con el que los subiste. Los archivos enviados directamente nunca se guardan.'],
       ['¿Por qué no puedo subir archivos ahora?', 'El almacenamiento gratuito es pequeño, así que las subidas se pausan cuando está lleno o después de muchas subidas en un día. Las descargas también pueden pausarse tras mucho uso en un mes. Inténtalo más tarde o usa Enviar directamente.'],
       ['¿Y si alguien comparte algo dañino?', 'Usa Denunciar este archivo en la página de descarga. Los archivos con varias denuncias se bloquean hasta que se revisan. Este sitio no puede comprobar si los archivos tienen virus, así que abre solo archivos de personas de confianza.'],
+      ['¿Puedo analizar un archivo en busca de virus?', 'Cuando el análisis está disponible, puedes analizar con VirusTotal un archivo descargado de hasta 4 MB. Esto sube el archivo a VirusTotal, que lo guarda y puede compartirlo, así que no analices archivos privados. Todo el sitio solo puede hacer unos pocos análisis por minuto, y un resultado limpio no demuestra que el archivo sea seguro.'],
     ],
   },
 }

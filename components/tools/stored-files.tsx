@@ -20,6 +20,7 @@ import {
   type UploadStep,
 } from '@/lib/shared-files'
 import { btnPrimary, btnSecondary, fieldBase } from '@/lib/ui'
+import { MAX_SCAN_BYTES, scanWithVirusTotal, scanningEnabled, type ScanResult } from '@/lib/virus-scan'
 
 const messageOf = (e: unknown) =>
   e instanceof TransferError ? e.message : 'Something went wrong. Please try again.'
@@ -220,6 +221,106 @@ export function Uploader() {
   )
 }
 
+/** Optional: send the downloaded file to VirusTotal, after a clear warning. */
+function VirusScan({ file }: { file: Blob }) {
+  const t = useT()
+  const [enabled, setEnabled] = useState(false)
+  const [agreed, setAgreed] = useState(false)
+  const [step, setStep] = useState<'idle' | 'sending' | 'waiting' | 'done'>('idle')
+  const [result, setResult] = useState<ScanResult | null>(null)
+  const [sha256, setSha256] = useState('')
+  const [problem, setProblem] = useState('')
+  const running = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    let current = true
+    scanningEnabled().then((on) => current && setEnabled(on))
+    return () => {
+      current = false
+      running.current?.abort()
+    }
+  }, [])
+
+  if (!enabled) return null
+  if (file.size > MAX_SCAN_BYTES) {
+    return <p className="text-sm text-muted-foreground">{t('Files over 4 MB can’t be scanned with VirusTotal here.')}</p>
+  }
+
+  async function scan() {
+    const controller = new AbortController()
+    running.current = controller
+    setProblem('')
+    setStep('sending')
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
+      setSha256([...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join(''))
+      setResult(await scanWithVirusTotal(file, controller.signal, () => setStep('waiting')))
+      setStep('done')
+    } catch (e) {
+      if (controller.signal.aborted) return
+      setProblem(messageOf(e))
+      setStep('idle')
+    }
+  }
+
+  const report = sha256 && (
+    <a
+      href={`https://www.virustotal.com/gui/file/${sha256}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-medium text-primary hover:underline"
+    >
+      {t('Open the VirusTotal report')}
+    </a>
+  )
+  const flagged = result ? result.malicious + result.suspicious : 0
+
+  return (
+    <section aria-labelledby="virus-scan" className="space-y-3 border-t border-border pt-4">
+      <h3 id="virus-scan" className="text-sm font-medium text-foreground">
+        {t('Scan with VirusTotal (optional)')}
+      </h3>
+      {step === 'done' && result ? (
+        <>
+          <p role="status" className={flagged ? 'text-sm font-medium text-destructive' : 'text-sm text-foreground'}>
+            {flagged
+              ? t('{0} of {1} security vendors flagged this file. Don’t open it unless you’re sure it’s safe.', flagged, flagged + result.harmless + result.undetected)
+              : t('None of {0} security vendors flagged this file. That doesn’t prove it’s safe, so only open it if you trust the sender.', result.harmless + result.undetected)}
+          </p>
+          {report}
+        </>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">
+            {t('This uploads the file to VirusTotal, a Google service that checks it with many antivirus programs. VirusTotal keeps the file and can share it with security companies and its users, so don’t scan private files.')}
+          </p>
+          <label className="flex items-start gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              checked={agreed}
+              disabled={step !== 'idle'}
+              onChange={(e) => setAgreed(e.target.checked)}
+              className="mt-0.5 accent-primary"
+            />
+            {t('I understand that VirusTotal will keep this file')}
+          </label>
+          {step === 'idle' ? (
+            <button type="button" className={btnSecondary} disabled={!agreed} onClick={scan}>
+              {t('Scan file')}
+            </button>
+          ) : (
+            <p role="status" className="text-sm text-muted-foreground">
+              {step === 'sending' ? t('Sending the file to VirusTotal…') : t('VirusTotal is scanning the file. This can take a few minutes…')}
+            </p>
+          )}
+          {step === 'waiting' && report}
+        </>
+      )}
+      {problem && <Problem text={problem} />}
+    </section>
+  )
+}
+
 const REASONS = [
   ['malware', 'It has a virus or harmful software'],
   ['illegal', 'It’s illegal or abusive'],
@@ -280,6 +381,7 @@ export function StoredReceiver({ link, onSendInstead }: { link: StoredLink; onSe
   const [step, setStep] = useState<'loading' | 'ready' | 'downloading' | 'saved'>('loading')
   const [received, setReceived] = useState(0)
   const [download, setDownload] = useState('')
+  const [saved, setSaved] = useState<Blob | null>(null)
   const [problem, setProblem] = useState('')
   const running = useRef<AbortController | null>(null)
   const url = useRef('')
@@ -327,6 +429,7 @@ export function StoredReceiver({ link, onSendInstead }: { link: StoredLink; onSe
       )
       url.current = URL.createObjectURL(blob)
       setDownload(url.current)
+      setSaved(blob)
       setStep('saved')
     } catch (e) {
       if (controller.signal.aborted) {
@@ -381,6 +484,7 @@ export function StoredReceiver({ link, onSendInstead }: { link: StoredLink; onSe
             <a href={download} download={file.name} className={btnPrimary}>
               {t('Save file')}
             </a>
+            {saved && <VirusScan file={saved} />}
           </>
         )}
         {problem && <Problem text={problem} />}

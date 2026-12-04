@@ -252,6 +252,7 @@ const help: Record<string, HelpText> = {
       ['How long are files kept?', 'Uploaded files are deleted after 7 days. You can delete them sooner from this page, on the device you uploaded them from. Files sent directly are never stored.'],
       ['Why can’t I upload right now?', 'The free storage is small, so uploads pause when it’s full or after many uploads in one day. Downloads can also pause after a lot of use in a month. Try again later, or use Send directly.'],
       ['What if someone shares something harmful?', 'Use Report this file on the download page. Files with several reports are blocked until they’re checked. This site can’t check files for viruses, so only open files from people you trust.'],
+      ['Can I scan a file for viruses?', 'When scanning is available, you can choose to scan a downloaded file of up to 4 MB with VirusTotal. This uploads the file to VirusTotal, which keeps it and can share it, so don’t scan private files. The whole site can only do a few scans a minute, and a clean result doesn’t prove a file is safe.'],
     ],
   },
 }

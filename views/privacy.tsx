@@ -34,7 +34,10 @@ export function PrivacyView({ lang }: { lang: Lang }) {
             {t("When you upload a file, your browser encrypts it and its name first, with a key that is only in the link. The encrypted file is stored in Vercel Blob, a storage service run by Vercel, and deleted after 7 days. You can delete it sooner on the device you uploaded it from. Neither we nor Vercel can open the file or see its name. We can see its size, when it was uploaded, and how many times it was downloaded and reported.")}
           </p>
           <p className="mt-2">
-            {t('Anyone with the whole link can download the file until it is deleted. Reports are counted with the reason chosen, without saving who sent them. Files with several reports are blocked until we delete or unblock them. Like any website, Vercel receives the IP addresses of people who upload and download files.')}
+            {t('Anyone with the whole link can download the file until it is deleted. Reports are counted with the reason chosen, without saving who sent them. Files with several reports are blocked until we delete or unblock them, and we get an email about it. Like any website, Vercel receives the IP addresses of people who upload and download files.')}
+          </p>
+          <p className="mt-2">
+            {t('If you choose to scan a downloaded file with VirusTotal, a Google service, your browser sends the decrypted file, up to 4 MB, through our server to VirusTotal. VirusTotal keeps the file and can share it with security companies and its users. This only happens if you tick the box and choose Scan file. Our server doesn’t keep the file.')}
           </p>
           <p className="mt-2">
             {t("With direct sending, your file and its name go straight from your browser to the other person's, over an encrypted connection. They don't go through our server and aren't stored on it. Anyone with the whole link can get the file while the link is open.")}

@@ -249,6 +249,7 @@ const help: Record<string, HelpText> = {
       ['Dosyalar ne kadar süre saklanır?', 'Yüklenen dosyalar 7 gün sonra silinir. Dosyaları yüklediğiniz cihazda bu sayfadan daha erken silebilirsiniz. Doğrudan gönderilen dosyalar hiç saklanmaz.'],
       ['Neden şu anda dosya yükleyemiyorum?', 'Ücretsiz depolama alanı küçük. Bu yüzden alan dolduğunda veya bir günde çok sayıda dosya yüklendiğinde yüklemeler durur. Bir ayda çok kullanılırsa indirmeler de durabilir. Daha sonra tekrar deneyin veya Doğrudan gönder seçeneğini kullanın.'],
       ['Biri zararlı bir şey paylaşırsa ne olur?', 'İndirme sayfasındaki Bu dosyayı bildir seçeneğini kullanın. Birkaç kez bildirilen dosyalar kontrol edilene kadar engellenir. Bu site dosyalarda virüs kontrolü yapamaz, bu yüzden yalnızca güvendiğiniz kişilerden gelen dosyaları açın.'],
+      ['Bir dosyayı virüs için tarayabilir miyim?', 'Tarama kullanılabildiğinde, indirdiğiniz en fazla 4 MB’lık bir dosyayı VirusTotal ile taramayı seçebilirsiniz. Bu işlem dosyayı VirusTotal’a yükler. VirusTotal dosyayı saklar ve paylaşabilir, bu yüzden özel dosyaları taramayın. Sitenin tamamı dakikada yalnızca birkaç tarama yapabilir ve temiz bir sonuç dosyanın güvenli olduğunu kanıtlamaz.'],
     ],
   },
 }
