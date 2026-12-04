@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useT } from '@/components/i18n'
 import { CopyButton } from '@/components/copy-button'
 import { FilePicker } from '@/components/file-picker'
+import { Problem, Progress, StoredReceiver, Uploader } from '@/components/tools/stored-files'
+import { readStoredLink } from '@/lib/shared-files'
 import {
   LINK_MINUTES,
   MAX_FILE_BYTES,
@@ -70,43 +72,18 @@ function useStayOpen(active: boolean) {
 const messageOf = (e: unknown) =>
   e instanceof TransferError ? e.message : 'Something went wrong. Please try again.'
 
-function Problem({ text }: { text: string }) {
-  const t = useT()
-  return (
-    <p role="alert" className="text-sm font-medium text-destructive">
-      {t(text)}
-    </p>
-  )
-}
-
-function Progress({ done, total, label }: { done: number; total: number; label: string }) {
-  const t = useT()
-  const percent = total ? Math.floor((done / total) * 100) : 100
-  return (
-    <div className="space-y-1.5">
-      <progress
-        max={100}
-        value={percent}
-        aria-label={label}
-        // Browsers only allow a custom color once their own style is off.
-        className="h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-border [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:bg-primary [&::-moz-progress-bar]:bg-primary"
-      />
-      <p className="text-sm text-muted-foreground">
-        {t('{0} of {1} ({2}%)', formatBytes(done), formatBytes(total), percent)}
-      </p>
-    </div>
-  )
-}
-
 export function FileTransfer() {
   // The server never sees the part after #, so it's only known in the browser.
   const hash = useSyncExternalStore(watchHash, () => location.hash, () => '')
 
-  if (typeof RTCPeerConnection === 'undefined' || !globalThis.crypto?.subtle) {
-    return <Problem text="Your browser can't make direct connections. Try a recent version of Chrome, Edge, Firefox or Safari." />
+  if (!globalThis.crypto?.subtle) {
+    return <Problem text="Your browser can't encrypt files. Try a recent version of Chrome, Edge, Firefox or Safari." />
   }
+  const stored = readStoredLink(hash)
+  if (stored) return <StoredReceiver key={hash} link={stored} onSendInstead={() => (location.hash = '')} />
   // Other # addresses on this page aren't links to a file.
-  if (!hash.includes('.')) return <Sender />
+  if (!hash.includes('.')) return <Share />
+  if (typeof RTCPeerConnection === 'undefined') return <NoDirect />
 
   const link = readLink(hash)
   if (link) return <Receiver key={hash} link={link} />
@@ -114,6 +91,34 @@ export function FileTransfer() {
     <div className="space-y-5">
       <Problem text="Part of this link is missing. Ask the sender to copy the whole link again." />
       <SendInstead />
+    </div>
+  )
+}
+
+function NoDirect() {
+  return <Problem text="Your browser can't make direct connections. Try a recent version of Chrome, Edge, Firefox or Safari." />
+}
+
+/** Uploading is the usual way. Direct sending is for bigger files. */
+function Share() {
+  const t = useT()
+  const [direct, setDirect] = useState(false)
+  return (
+    <div className="space-y-5">
+      <div role="group" aria-label={t('How to share')} className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={!direct} className={direct ? btnSecondary : btnPrimary} onClick={() => setDirect(false)}>
+          {t('Upload and get a link')}
+        </button>
+        <button type="button" aria-pressed={direct} className={direct ? btnPrimary : btnSecondary} onClick={() => setDirect(true)}>
+          {t('Send directly')}
+        </button>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        {direct
+          ? t('For files up to 2 GB. Nothing is stored: the file goes straight to the other person, so you both need to keep this page open.')
+          : t('For files up to 100 MB. The link works for 7 days, even after you close this page.')}
+      </p>
+      {direct ? typeof RTCPeerConnection === 'undefined' ? <NoDirect /> : <Sender /> : <Uploader />}
     </div>
   )
 }

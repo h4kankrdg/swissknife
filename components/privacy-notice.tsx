@@ -78,8 +78,8 @@ export function PrivacyNotice({
     >
       <InfoIcon />
       <p className="leading-relaxed">
-        {mode === 'direct'
-          ? rich(t("{0} — the file goes straight to the other person and isn't stored on our server. Our server only passes on encrypted connection details. The other person may see your IP address, and Cloudflare sees it when it helps you connect."), <span className="font-semibold">{t('Sent directly')}</span>)
+        {mode === 'shared'
+          ? rich(t("{0} — uploaded files are encrypted on your device before they're stored for 7 days, so we can't open them or see their names. Direct sending stores nothing, but the other person may see your IP address, and so can Cloudflare, which helps you connect."), <span className="font-semibold">{t('Encrypted sharing')}</span>)
           : rich(t('{0} — your file will be processed temporarily and deleted automatically.'), <span className="font-semibold">{t('Server processing required')}</span>)}
         {serverNote ? ` ${t(serverNote)}` : ''}
       </p>

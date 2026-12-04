@@ -45,9 +45,14 @@ export default async function AdminHomePage() {
         site right away, and every change can be undone from its history.
       </p>
 
-      <Link href="/admin/display" className={`${btnSecondary} mt-4`}>
-        Hide tools and choose Popular
-      </Link>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link href="/admin/display" className={btnSecondary}>
+          Hide tools and choose Popular
+        </Link>
+        <Link href="/admin/files" className={btnSecondary}>
+          Shared files and reports
+        </Link>
+      </div>
 
       <ul className="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
         {tools.map((tool) => (

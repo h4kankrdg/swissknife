@@ -238,17 +238,17 @@ const help: Record<string, HelpText> = {
     ],
   },
   'file-transfer': {
-    title: 'Enviar archivos directamente por enlace, hasta 2 GB',
+    title: 'Compartir archivos por enlace, gratis y cifrados',
     steps: [
-      'Elige un archivo de hasta 2 GB, copia tu enlace y envíaselo a la otra persona.',
-      'Deja la página abierta. La otra persona abre el enlace y pulsa Conectar.',
-      'Comprueba el nombre y el tamaño del archivo y pulsa Guardar archivo. Dejad las dos páginas abiertas hasta que se guarde.',
+      'Elige Subir y obtener un enlace y luego un archivo de hasta 100 MB.',
+      'Copia tu enlace y envíalo. Funciona durante 7 días, aunque cierres esta página.',
+      'Para archivos de hasta 2 GB, elige Enviar directamente y deja la página abierta hasta que se guarde el archivo.',
     ],
     faq: [
-      ['¿Se sube mi archivo o se guarda en internet?', 'No. Va directamente de un navegador al otro mediante una conexión cifrada y no se guarda en nuestro servidor. Nuestro servidor solo transmite datos cifrados que les ayudan a conectarse.'],
-      ['¿Por qué deja de funcionar el enlace?', 'Tu navegador envía el archivo, así que el enlace solo funciona mientras tu página está abierta. También se cierra después de 60 minutos. Los envíos que ya han empezado pueden terminar si las dos páginas siguen abiertas.'],
-      ['¿Por qué no podemos conectarnos?', 'Algunas redes móviles, de trabajo y de centros educativos bloquean las conexiones directas. Conectar los dos dispositivos a la misma wifi suele ayudar, aunque algunas redes para invitados también lo bloquean. Comprueba además que la página de quien envía el archivo sigue abierta.'],
-      ['¿Puede todo el mundo recibir archivos grandes?', 'Los ordenadores con Chrome o Edge normalmente pueden guardar archivos de hasta 2 GB directamente en el disco. Otros navegadores, incluidos los de la mayoría de los teléfonos, guardan primero el archivo en la memoria, así que su límite es de 500 MB. Los dispositivos con poca memoria quizá no puedan con tanto.'],
+      ['¿Puede el sitio ver mis archivos?', 'No. Tu navegador cifra cada archivo y su nombre antes de subirlo, con una clave que solo está en el enlace. Ni nosotros ni Vercel, que guarda los archivos, podemos abrirlos.'],
+      ['¿Cuánto tiempo se guardan los archivos?', 'Los archivos subidos se eliminan después de 7 días. Puedes eliminarlos antes desde esta página, en el dispositivo con el que los subiste. Los archivos enviados directamente nunca se guardan.'],
+      ['¿Por qué no puedo subir archivos ahora?', 'El almacenamiento gratuito es pequeño, así que las subidas se pausan cuando está lleno o después de muchas subidas en un día. Las descargas también pueden pausarse tras mucho uso en un mes. Inténtalo más tarde o usa Enviar directamente.'],
+      ['¿Y si alguien comparte algo dañino?', 'Usa Denunciar este archivo en la página de descarga. Los archivos con varias denuncias se bloquean hasta que se revisan. Este sitio no puede comprobar si los archivos tienen virus, así que abre solo archivos de personas de confianza.'],
     ],
   },
 }

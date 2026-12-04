@@ -21,7 +21,7 @@ export function DocsView({ lang }: { lang: Lang }) {
         <section>
           <h2 className="text-xl font-semibold text-foreground">{t('Using tools')}</h2>
           <p className="mt-2">
-            {t('No account is required. Each tool clearly says whether it processes input locally in your browser or requires server processing. Current available tools process input locally. Direct File Transfer also sends the file you choose straight to the other person. The AI tools also download a model the first time you use them. The Background Remover and Transcriber get theirs from Hugging Face and say so on their pages. The Photo Upscaler gets its model from this site.')}
+            {t('No account is required. Each tool clearly says whether it processes input locally in your browser or requires server processing. Current available tools process input locally. File Sharing also uploads the file you choose, encrypted, or sends it straight to another person. The AI tools also download a model the first time you use them. The Background Remover and Transcriber get theirs from Hugging Face and say so on their pages. The Photo Upscaler gets its model from this site.')}
           </p>
         </section>
         <section>

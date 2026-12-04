@@ -68,8 +68,8 @@ export function ProcessingBadge({
         className,
       )}
     >
-      {mode === 'direct' ? <ArrowsIcon /> : <CloudIcon />}
-      {mode === 'direct' ? t('Sent directly') : t('Server processing required')}
+      {mode === 'shared' ? <ArrowsIcon /> : <CloudIcon />}
+      {mode === 'shared' ? t('Encrypted sharing') : t('Server processing required')}
     </span>
   )
 }

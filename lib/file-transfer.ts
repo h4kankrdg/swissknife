@@ -118,7 +118,7 @@ export function safeName(name: string): string {
 
 const SERVER_ERRORS: Record<string, string> = {
   gone: 'This link has closed or expired. Ask the sender for a new one.',
-  limit: "Direct File Transfer has reached its limit for now. Please try again tomorrow.",
+  limit: 'Direct sending has reached its limit for now. Please try again tomorrow, or upload the file instead.',
   busy: 'There have been a lot of requests. Please wait a few minutes and try again.',
 }
 const UNAVAILABLE = "Couldn't reach the server. Check your connection and try again."

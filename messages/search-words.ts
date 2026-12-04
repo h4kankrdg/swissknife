@@ -95,6 +95,11 @@ export const SEARCH_WORDS: Record<OtherLang, Record<string, string[]>> = {
       'web tasarım',
     ],
     'file-transfer': [
+      'dosya yükle',
+      'dosya yükleme sitesi',
+      'dosya paylaşma sitesi',
+      'link ile dosya gönder',
+      'ücretsiz dosya yükleme',
       'dosya gönder',
       'dosya paylaş',
       'büyük dosya gönder',
@@ -201,6 +206,10 @@ export const SEARCH_WORDS: Record<OtherLang, Record<string, string[]>> = {
       'diseño web',
     ],
     'file-transfer': [
+      'subir archivo',
+      'subir archivos gratis',
+      'compartir archivos por enlace',
+      'alojamiento de archivos',
       'enviar archivo',
       'compartir archivo',
       'enviar archivos grandes',

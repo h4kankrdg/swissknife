@@ -1,5 +1,5 @@
-/** 'direct' sends data straight to someone else, with our server's help to connect. */
-export type ProcessingMode = 'local' | 'direct' | 'server'
+/** 'shared' stores encrypted files to share, or sends them straight to someone else. */
+export type ProcessingMode = 'local' | 'shared' | 'server'
 export type ToolStatus = 'available' | 'planned' | 'experimental' | 'disabled'
 export type ToolSource = 'official' | 'community'
 
@@ -525,11 +525,18 @@ export const TOOLS: Tool[] = [
   },
   {
     id: 'file-transfer',
-    name: 'Direct File Transfer',
-    description: 'Send a file straight to someone with a link, without storing it online.',
+    name: 'File Sharing',
+    description: 'Upload a file and share it with a link for 7 days, or send big files straight to someone.',
     category: 'files',
     aliases: [
       'send file',
+      'upload file',
+      'file upload',
+      'file hosting',
+      'share link',
+      'mediafire',
+      'wetransfer',
+      'google drive',
       'share file',
       'file sharing',
       'download link',
@@ -544,7 +551,7 @@ export const TOOLS: Tool[] = [
       'webrtc',
     ],
     source: 'official',
-    processing: 'direct',
+    processing: 'shared',
     status: 'available',
   },
 ]

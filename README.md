@@ -27,14 +27,14 @@ Swiss Knife is a free, open-source, local-first collection of useful tools. The 
 | Audio & Video Transcriber | Turn speech in files up to 30 minutes long into text, SRT or VTT with AI, in 57 languages | Audio |
 | Metadata Inspector & Remover | Show and remove hidden data in JPEG, PNG, WebP and PDF files, such as location, camera and author | Files |
 | Web Toolkit | Customize loading animations, progress bars, placeholders, buttons, switches and text effects, and copy their HTML and CSS | Developer |
-| Direct File Transfer | Send a file of up to 2 GB straight to another browser with a link that works while the sender's page is open | Files |
+| File Sharing | Upload a file of up to 100 MB, encrypted in the browser, and share it by link for 7 days, or send up to 2 GB straight to another browser | Files |
 | Unit Converter | Convert length, weight, temperature, volume, area, speed, time and data size | Calculators |
 
 A tool with `status: 'planned'` in `lib/tools.ts` gets a page saying it is not built yet and is kept off the homepage's tool lists.
 
 ## Privacy
 
-All tools run in the browser, and their input and files are never uploaded to our server. Direct File Transfer sends a file straight to the other person's browser. Our server only passes on encrypted connection details, and Cloudflare's STUN service sees both IP addresses (see "Direct File Transfer"). The Background Remover and Transcriber download their models from Hugging Face when first used; the Photo Upscaler's model is served by this site (see "AI tools"). The live site counts page views with Vercel Web Analytics, but not what people enter or their files. Vercel's script would send everything after `?` and `#` in page addresses, including file transfer keys, so `lib/analytics.ts` always removes those parts. Nothing is sent from Direct File Transfer or admin pages. **Add any other page with private details in its address to `PRIVATE_PAGES` there.** Keep `beforeSend` in `components/site-analytics.tsx`, and check what the script sends after updating the package. Previews and other people's copies don't load it. The only readable tool or form input sent to our server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
+Tools run in the browser, and their input and files aren't uploaded, except in File Sharing. It encrypts uploaded files in the browser before storing them in Vercel Blob for 7 days, or sends them straight to another browser. For direct sending, our server only passes on encrypted connection details, and Cloudflare's STUN service sees both IP addresses (see "File Sharing"). The Background Remover and Transcriber download their models from Hugging Face when first used; the Photo Upscaler's model is served by this site (see "AI tools"). The live site counts page views with Vercel Web Analytics, but not what people enter or their files. Vercel's script would send everything after `?` and `#` in page addresses, including file transfer keys, so `lib/analytics.ts` always removes those parts. Nothing is sent from Direct File Transfer or admin pages. **Add any other page with private details in its address to `PRIVATE_PAGES` there.** Keep `beforeSend` in `components/site-analytics.tsx`, and check what the script sends after updating the package. Previews and other people's copies don't load it. The only readable tool or form input sent to our server is a message submitted through the feedback form, which is emailed to the project inbox through [Resend](https://resend.com) and not stored.
 
 ## Languages
 
@@ -115,7 +115,21 @@ The effects are in `lib/web-toolkit.ts`, in plain HTML and CSS without JavaScrip
 - **Reduced motion:** copied code turns animations off for people who prefer less motion, so every effect must still be visible without animation. Previews start paused for them too, and anyone can pause or play them.
 - **Adding an effect:** add it to the list, and translate its name and label in `messages/`.
 
-## Direct File Transfer
+## File Sharing
+
+The File Sharing tool (`/tools/file-transfer`) can upload files or send them directly.
+
+### Uploaded files
+
+`lib/shared-files.ts` runs in the browser, and `app/api/files`, `app/api/files/upload` and `lib/stored-files.ts` run on the server. It needs the `shared_files` tables from `db/schema.sql`, and a Vercel Blob store connected to the project (`BLOB_READ_WRITE_TOKEN`).
+
+- **Encryption:** the browser encrypts each 1 MB piece with AES-GCM before uploading (`lib/shared-file-format.ts`). The key is after the `#` in the link, which browsers don't send to websites. Each piece is tied to its file, its position and whether it's the last one, so pieces can't be changed, reordered or cut off. The name is encrypted too.
+- **Uploading:** the server first reserves space. Then it lets the browser upload to Vercel Blob directly, to one exact address and size only, and checks the size after the upload. Blob deletes each file after 7 days (`ttlDays`), and the site stops offering it an hour earlier.
+- **Limits**, at the top of `lib/stored-files.ts`: 100 MB per file, 900 MB stored in total, 30 uploads a day, and 8 GB of downloads in 30 days. Vercel Blob's free plan includes 1 GB of storage, 10 GB of downloads and 2,000 advanced operations a month. Going over blocks Blob for 30 days. Each upload uses 2 advanced operations: the upload and the automatic deletion. The download count assumes each download is complete.
+- **Reports:** after 3 reports, a file is blocked until an admin deletes or unblocks it at `/admin/files`. Nobody can open the files there either.
+- **Not protected:** anyone with a file's Blob address can download the encrypted data without it being counted, but they can't open it without the key.
+
+### Direct sending
 
 Two browsers connect with WebRTC. `lib/file-transfer.ts` runs in the browser, and `app/api/transfer` and `lib/transfer-links.ts` run on the server. It needs the admin panel's database and its `transfer_` tables from `db/schema.sql`.
 
@@ -123,7 +137,7 @@ Two browsers connect with WebRTC. `lib/file-transfer.ts` runs in the browser, an
 - **Connecting:** browsers check the database for messages. The sender's checks are timed by a worker, because browsers slow down timers in hidden pages. Cloudflare's free STUN service finds each browser's public address. There is no relay (TURN), because it costs money, so some networks can't connect.
 - **Sending:** data is sent in pieces of up to 64 KB. The sender pauses when more than 16 MB hasn't been saved yet, so a slow disk doesn't fill the memory. A file is only complete when its exact size has arrived.
 - **Saving:** browsers with `showSaveFilePicker` save straight to disk. Others use memory, with a 500 MB limit. File names are cleaned first.
-- **Limits:** links close after 60 minutes, and up to 5 people can be connected to one at the same time. The whole site can make 50 links in about 24 hours, to save Vercel requests. Transfers also pause after about 300 hours of database time in 31 days, because open links keep Neon awake and the admin panel needs its monthly free hours too. The numbers are at the top of `lib/transfer-links.ts`. Check both plans' limits before raising them.
+- **Limits:** direct links close after 60 minutes, and up to 5 people can be connected to one at the same time. The whole site can make 50 links in about 24 hours, to save Vercel requests. Transfers also pause after about 300 hours of database time in 31 days, because open links keep Neon awake and the admin panel needs its monthly free hours too. The numbers are at the top of `lib/transfer-links.ts`. Check both plans' limits before raising them.
 
 ## Feedback form setup
 

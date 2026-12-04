@@ -7,6 +7,7 @@ import { requestLoginLink, requireAdmin, signInWithToken, signOut } from '@/lib/
 import { TOOLS } from '@/lib/tools'
 import { validateToolText, type ToolTextErrors } from '@/lib/tool-text'
 import { validateDisplaySettings, type DisplaySettings } from '@/lib/display-settings'
+import { isId, removeFile } from '@/lib/stored-files'
 
 // Server actions are public endpoints: every action that changes data calls
 // requireAdmin() first. Next.js also rejects actions posted from other origins.
@@ -213,4 +214,22 @@ export async function resetDisplayAction(): Promise<void> {
   if (!sql) return
   await resetDisplay(sql, admin)
   refreshSite()
+}
+
+export async function deleteFileAction(formData: FormData): Promise<void> {
+  await requireAdmin()
+  const id = formData.get('id')
+  const sql = getSql()
+  if (!sql || !isId(id)) return
+  await removeFile(sql, id)
+  revalidatePath('/admin/files')
+}
+
+export async function unblockFileAction(formData: FormData): Promise<void> {
+  await requireAdmin()
+  const id = formData.get('id')
+  const sql = getSql()
+  if (!sql || !isId(id)) return
+  await sql`UPDATE shared_files SET status = 'ready', reports = 0, reasons = '{}' WHERE id = ${id} AND status = 'blocked'`
+  revalidatePath('/admin/files')
 }

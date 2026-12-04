@@ -241,17 +241,17 @@ const help: Record<string, HelpText> = {
     ],
   },
   'file-transfer': {
-    title: 'Send Files Directly by Link, up to 2 GB',
+    title: 'Share Files by Link: Free and Encrypted',
     steps: [
-      'Choose a file of up to 2 GB, then copy your link and send it to the other person.',
-      'Keep the page open. The other person opens the link and chooses Connect.',
-      'They check the file’s name and size, then choose Save file. Keep both pages open until it’s saved.',
+      'Choose Upload and get a link, then choose a file of up to 100 MB.',
+      'Copy your link and send it. It works for 7 days, even after you close this page.',
+      'For files up to 2 GB, choose Send directly instead, and keep the page open until the file is saved.',
     ],
     faq: [
-      ['Is my file uploaded or stored online?', 'No. It goes straight between the two browsers over an encrypted connection and isn’t stored on our server. Our server only passes on encrypted details that help them connect.'],
-      ['Why does the link stop working?', 'Your browser sends the file, so the link only works while your page is open. It also closes after 60 minutes. Transfers that have already started can still finish while both pages stay open.'],
-      ['Why can’t we connect?', 'Some mobile, work and school networks block direct connections. Connecting both devices to the same Wi-Fi often helps, but some guest networks block this too. Also check that the sender’s page is still open.'],
-      ['Can everyone receive big files?', 'Computers with Chrome or Edge can usually save files of up to 2 GB straight to disk. Other browsers, including most phones, keep the file in memory first, so their limit is 500 MB. Devices with little memory may not manage that much.'],
+      ['Can the site see my files?', 'No. Your browser encrypts each file and its name before uploading it, with a key that is only in the link. We and Vercel, which stores the files, can’t open them.'],
+      ['How long are files kept?', 'Uploaded files are deleted after 7 days. You can delete them sooner from this page, on the device you uploaded them from. Files sent directly are never stored.'],
+      ['Why can’t I upload right now?', 'The free storage is small, so uploads pause when it’s full or after many uploads in one day. Downloads can also pause after a lot of use in a month. Try again later, or use Send directly.'],
+      ['What if someone shares something harmful?', 'Use Report this file on the download page. Files with several reports are blocked until they’re checked. This site can’t check files for viruses, so only open files from people you trust.'],
     ],
   },
 }

@@ -238,17 +238,17 @@ const help: Record<string, HelpText> = {
     ],
   },
   'file-transfer': {
-    title: 'Linkle Doğrudan Dosya Gönderme: 2 GB’a Kadar',
+    title: 'Linkle Dosya Paylaşma: Ücretsiz ve Şifreli',
     steps: [
-      'En fazla 2 GB boyutunda bir dosya seçin, linkinizi kopyalayıp karşı tarafa gönderin.',
-      'Sayfayı açık tutun. Karşı taraf linki açıp Bağlan düğmesine basar.',
-      'Dosyanın adını ve boyutunu kontrol edip Dosyayı kaydet düğmesine basar. Dosya kaydedilene kadar iki sayfa da açık kalsın.',
+      'Yükle ve link al seçeneğine basın, sonra en fazla 100 MB boyutunda bir dosya seçin.',
+      'Linkinizi kopyalayıp gönderin. Link, bu sayfayı kapattıktan sonra da 7 gün çalışır.',
+      '2 GB’a kadar dosyalar için Doğrudan gönder seçeneğini kullanın ve dosya kaydedilene kadar sayfayı açık tutun.',
     ],
     faq: [
-      ['Dosyam internete yüklenir veya saklanır mı?', 'Hayır. Dosya, şifreli bir bağlantıyla doğrudan iki tarayıcı arasında gider ve sunucumuzda saklanmaz. Sunucumuz yalnızca bağlanmaya yardımcı olan şifrelenmiş bilgileri iletir.'],
-      ['Link neden çalışmayı bırakıyor?', 'Dosyayı tarayıcınız gönderir, bu yüzden link yalnızca sayfanız açıkken çalışır. Ayrıca 60 dakika sonra kapanır. Başlamış gönderimler, iki sayfa da açık kaldığı sürece tamamlanabilir.'],
-      ['Neden bağlanamıyoruz?', 'Bazı mobil ağlar ile iş ve okul ağları doğrudan bağlantıları engeller. İki cihazı aynı Wi-Fi ağına bağlamak çoğunlukla işe yarar, ancak bazı misafir ağları bunu da engeller. Gönderenin sayfasının hâlâ açık olduğunu da kontrol edin.'],
-      ['Herkes büyük dosyaları alabilir mi?', 'Chrome veya Edge kullanılan bilgisayarlar genellikle 2 GB’a kadar dosyaları doğrudan diske kaydedebilir. Çoğu telefon dahil diğer tarayıcılar dosyayı önce bellekte tutar, bu yüzden sınırları 500 MB’tır. Belleği az olan cihazlar bu kadarını kaldıramayabilir.'],
+      ['Site dosyalarımı görebilir mi?', 'Hayır. Tarayıcınız her dosyayı ve adını yüklemeden önce, yalnızca linkte bulunan bir anahtarla şifreler. Ne biz ne de dosyaları saklayan Vercel bunları açabilir.'],
+      ['Dosyalar ne kadar süre saklanır?', 'Yüklenen dosyalar 7 gün sonra silinir. Dosyaları yüklediğiniz cihazda bu sayfadan daha erken silebilirsiniz. Doğrudan gönderilen dosyalar hiç saklanmaz.'],
+      ['Neden şu anda dosya yükleyemiyorum?', 'Ücretsiz depolama alanı küçük. Bu yüzden alan dolduğunda veya bir günde çok sayıda dosya yüklendiğinde yüklemeler durur. Bir ayda çok kullanılırsa indirmeler de durabilir. Daha sonra tekrar deneyin veya Doğrudan gönder seçeneğini kullanın.'],
+      ['Biri zararlı bir şey paylaşırsa ne olur?', 'İndirme sayfasındaki Bu dosyayı bildir seçeneğini kullanın. Birkaç kez bildirilen dosyalar kontrol edilene kadar engellenir. Bu site dosyalarda virüs kontrolü yapamaz, bu yüzden yalnızca güvendiğiniz kişilerden gelen dosyaları açın.'],
     ],
   },
 }

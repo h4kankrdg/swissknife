@@ -29,9 +29,15 @@ export function PrivacyView({ lang }: { lang: Lang }) {
           </p>
         </section>
         <section>
-          <h2 className="text-xl font-semibold text-foreground">{t('Direct File Transfer')}</h2>
+          <h2 className="text-xl font-semibold text-foreground">{t('File Sharing')}</h2>
           <p className="mt-2">
-            {t("When you connect, your file and its name go straight from your browser to the other person's, over an encrypted connection. They don't go through our server and aren't stored on it. Anyone with the whole link can get the file while the link is open.")}
+            {t("When you upload a file, your browser encrypts it and its name first, with a key that is only in the link. The encrypted file is stored in Vercel Blob, a storage service run by Vercel, and deleted after 7 days. You can delete it sooner on the device you uploaded it from. Neither we nor Vercel can open the file or see its name. We can see its size, when it was uploaded, and how many times it was downloaded and reported.")}
+          </p>
+          <p className="mt-2">
+            {t('Anyone with the whole link can download the file until it is deleted. Reports are counted with the reason chosen, without saving who sent them. Files with several reports are blocked until we delete or unblock them. Like any website, Vercel receives the IP addresses of people who upload and download files.')}
+          </p>
+          <p className="mt-2">
+            {t("With direct sending, your file and its name go straight from your browser to the other person's, over an encrypted connection. They don't go through our server and aren't stored on it. Anyone with the whole link can get the file while the link is open.")}
           </p>
           <p className="mt-2">
             {t("To connect, the two browsers swap details such as their IP addresses through our server. These are encrypted with a key that is only in the link, so our server can't read them. Connection details expire after a minute and are normally deleted within a few minutes. The link is deleted when the sender closes it. If that doesn't work, it expires after an hour, and any of its data still in our database is deleted the next time someone makes a link. To prevent misuse, our server briefly keeps IP addresses in its memory and counts how many links are made.")}
@@ -52,7 +58,7 @@ export function PrivacyView({ lang }: { lang: Lang }) {
             {t('We use Vercel Web Analytics to see how many people visit and which pages they use. For each page view, Vercel records the time, the page address, the site that sent you here if known, your approximate location, and your device type, operating system and browser. The page address can show which tool you opened. What you enter, your files and their names are not sent to analytics.')}
           </p>
           <p className="mt-2">
-            {t('Before a page address is sent to analytics, we remove everything after ? or #. Nothing is sent from the Direct File Transfer page or admin pages, so file transfer links and their keys are not included.')}
+            {t('Before a page address is sent to analytics, we remove everything after ? or #. Nothing is sent from the File Sharing page or admin pages, so file links and their keys are not included.')}
           </p>
           <p className="mt-2">
             {t('Vercel says it recognizes visitors with a code made from the request, without third-party cookies, and discards visitor session data after 24 hours. It also says this data is not tied to a person or an IP address. Vercel also hosts this site, so like any web host, it receives your IP address when you visit. If you block analytics, the tools still work.')}

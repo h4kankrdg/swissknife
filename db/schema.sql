@@ -100,3 +100,28 @@ CREATE TABLE IF NOT EXISTS transfer_usage (
   slot  integer PRIMARY KEY,
   links integer NOT NULL DEFAULT 0
 );
+
+-- Files shared by link. They are encrypted in the browser and stored in
+-- Vercel Blob. Only the hash of the uploader's secret and the encrypted name
+-- are stored here.
+CREATE TABLE IF NOT EXISTS shared_files (
+  id         text PRIMARY KEY,
+  owner_hash text NOT NULL,
+  size       bigint NOT NULL,
+  meta       text NOT NULL,
+  url        text,
+  status     text NOT NULL CHECK (status IN ('reserved', 'ready', 'blocked')),
+  downloads  integer NOT NULL DEFAULT 0,
+  reports    integer NOT NULL DEFAULT 0,
+  reasons    text[] NOT NULL DEFAULT '{}',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS shared_files_expires_idx ON shared_files (expires_at);
+
+-- Uploads and downloaded bytes each day, to stay within Vercel Blob's free plan.
+CREATE TABLE IF NOT EXISTS shared_file_usage (
+  day        date PRIMARY KEY,
+  uploads    integer NOT NULL DEFAULT 0,
+  downloaded bigint NOT NULL DEFAULT 0
+);

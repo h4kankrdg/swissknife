@@ -4,7 +4,7 @@ import { getTranslate } from '@/lib/messages'
 
 const SITE_TITLE = 'Swiss Knife — Free Online Tools, No Sign-Up'
 const SITE_DESCRIPTION =
-  'Free tools for photos, videos, PDFs, text and more. No sign-up or ads. Your files are never stored on our servers.'
+  'Free tools for photos, videos, PDFs, text and more. No sign-up or ads. Most tools never upload your files.'
 
 const OG_LOCALES: Record<Lang, string> = { en: 'en_US', tr: 'tr_TR', es: 'es_ES' }
 
