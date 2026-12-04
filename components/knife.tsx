@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import { useLang } from '@/components/i18n'
+import { Link, useLang } from '@/components/i18n'
 import { localPath } from '@/lib/i18n'
 import type { Tool } from '@/lib/tools'
 
@@ -12,6 +12,9 @@ import type { Tool } from '@/lib/tools'
  * the accent red, with the cross left empty. A pointed-at blade turns red
  * and opens its tool when clicked. The same tools are listed below it.
  *
+ * It is drawn as soon as it's ready, without waiting for an animation, so
+ * it also shows in background tabs and on slow devices.
+ *
  * The shape is drawn as SVG once per size, then read cell by cell. This is
  * unslop's glyph treatment, by Damir Sokolovsky (@heydamir), CC BY 4.0.
  */
@@ -20,8 +23,9 @@ const VIEW = { x: 20, y: 8, width: 730, height: 392 }
 const PIVOT = { x: 432, y: 312 }
 const LENGTH = 300
 const WIDTH = 40
-const ANGLES = [-8, -25, -42, -59, -76]
-const CELL = { width: 8, height: 12 }
+const ANGLES = [-6, -24, -42, -60, -78]
+/** Character cells, smaller on phones so the knife keeps its detail. */
+const cellFor = (width: number) => (width < 560 ? { width: 5, height: 8 } : { width: 8, height: 12 })
 /** From the lightest part of the handle to the darkest. */
 const RAMP = '.:-=+*#%@'
 const HANDLE = 20
@@ -96,6 +100,7 @@ interface Cell {
 export function Knife({ tools }: { tools: Tool[] }) {
   const holder = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const highlightRef = useRef<(part: number) => void>(() => {})
   const router = useRouter()
   const lang = useLang()
   const blades = tools.slice(0, ANGLES.length)
@@ -113,7 +118,7 @@ export function Knife({ tools }: { tools: Tool[] }) {
     let columns = 0
     let rows = 0
     let hovered = 0
-    let shown = calm ? Infinity : 0
+    let CELL = cellFor(box.clientWidth)
     let frame = 0
     let visible = true
     let stopped = false
@@ -136,12 +141,12 @@ export function Knife({ tools }: { tools: Tool[] }) {
       context.textAlign = 'center'
       context.textBaseline = 'middle'
       for (const cell of cells) {
-        // The knife appears from left to right once, as if it's being drawn.
-        if (cell.x > shown) continue
         context.fillStyle =
           cell.part === HANDLE || cell.part === hovered ? palette.accent
           : cell.part === RIVET ? palette.rivet
           : palette.blade
+        // Blades are quieter than the handle, so their names read clearly.
+        context.globalAlpha = cell.part === HANDLE || cell.part === RIVET || cell.part === hovered ? 1 : 0.85
         context.fillText(cell.char, cell.x * CELL.width + CELL.width / 2, cell.y * CELL.height + CELL.height / 2)
       }
     }
@@ -149,18 +154,31 @@ export function Knife({ tools }: { tools: Tool[] }) {
     async function build() {
       const width = box.clientWidth
       if (!width) return
-      const nextColumns = Math.floor(width / CELL.width)
-      const nextRows = Math.round((width * VIEW.height) / VIEW.width / CELL.height)
+      const cell = cellFor(width)
+      const nextColumns = Math.floor(width / cell.width)
+      const nextRows = Math.round((width * VIEW.height) / VIEW.width / cell.height)
       const [map, shade] = await Promise.all([
         loadImage(drawing(labels.length, 'map')),
         loadImage(drawing(labels.length, 'shade')),
       ])
       if (stopped) return
+      CELL = cell
       columns = nextColumns
       rows = nextRows
       const parts = sample(map, columns, rows)
       const light = sample(shade, columns, rows)
-      const counters = labels.map(() => 0)
+      // How far a cell is from a blade's centre line, in drawing units.
+      const cellWidth = VIEW.width / columns
+      const cellHeight = VIEW.height / rows
+      const bladeChar = (angle: number, x: number, y: number) => {
+        const dx = VIEW.x + (x + 0.5) * cellWidth - PIVOT.x
+        const dy = VIEW.y + (y + 0.5) * cellHeight - PIVOT.y
+        const t = (angle * Math.PI) / 180
+        const v = -dx * Math.sin(t) + dy * Math.cos(t)
+        // Steel: denser in the middle, lighter at the edges. The name sits on top.
+        // The edges are drawn harder, so each blade's outline reads clearly.
+        return Math.abs(v) > WIDTH / 2 - cellHeight ? '=' : Math.abs(v) < WIDTH / 4 ? ' ' : ':'
+      }
       cells = []
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < columns; x++) {
@@ -170,8 +188,7 @@ export function Knife({ tools }: { tools: Tool[] }) {
           const shade = 1 - light[i] / 255
           let char = 'o'
           if (part >= 1 && part <= labels.length) {
-            const name = labels[part - 1].replace(/\s+/g, '·')
-            char = name[counters[part - 1]++ % name.length]
+            char = bladeChar(ANGLES[part - 1], x, y)
           } else if (part === HANDLE) {
             char = RAMP[Math.min(RAMP.length - 1, Math.floor(shade * RAMP.length))]
           }
@@ -186,17 +203,12 @@ export function Knife({ tools }: { tools: Tool[] }) {
       draw()
     }
 
-    // About 10 steps a second: the reveal, then a few handle characters changing.
+    // About 10 steps a second, a few handle characters change, so it feels alive.
     let last = 0
     function tick(now: number) {
       frame = requestAnimationFrame(tick)
       if (!visible || now - last < 100) return
       last = now
-      if (shown < columns) {
-        shown += Math.max(2, Math.ceil(columns / 8))
-        draw()
-        return
-      }
       if (calm) return
       const handle = cells.filter((cell) => cell.part === HANDLE)
       if (!handle.length) return
@@ -218,6 +230,13 @@ export function Knife({ tools }: { tools: Tool[] }) {
       }
       return 0
     }
+    function highlight(part: number) {
+      if (part === hovered) return
+      hovered = part
+      draw()
+    }
+    highlightRef.current = highlight
+
     function onMove(event: MouseEvent) {
       const part = bladeAt(event)
       if (part === hovered) return
@@ -262,9 +281,34 @@ export function Knife({ tools }: { tools: Tool[] }) {
   }, [names, ids, lang, router])
 
   return (
-    <div ref={holder} className="w-full" style={{ aspectRatio: `${VIEW.width} / ${VIEW.height}` }}>
-      {/* The same tools are listed below, so screen readers skip the drawing. */}
-      <canvas ref={canvasRef} aria-hidden="true" className="block" />
+    <div
+      ref={holder}
+      className="relative w-full [container-type:inline-size]"
+      style={{ aspectRatio: `${VIEW.width} / ${VIEW.height}` }}
+      // The same tools are listed below, so screen readers and the Tab key skip the drawing.
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} className="block" />
+      {blades.map((tool, i) => (
+        // Each name lies along its blade, like an engraving.
+        <Link
+          key={tool.id}
+          href={`/tools/${tool.id}`}
+          tabIndex={-1}
+          onMouseEnter={() => highlightRef.current(i + 1)}
+          onMouseLeave={() => highlightRef.current(0)}
+          className="absolute hidden origin-left whitespace-nowrap font-mono text-foreground hover:text-primary sm:block"
+          style={{
+            left: `${((PIVOT.x - VIEW.x) / VIEW.width) * 100}%`,
+            top: `${((PIVOT.y - VIEW.y) / VIEW.height) * 100}%`,
+            fontSize: `${(14 / VIEW.width) * 100}cqw`,
+            lineHeight: 1,
+            transform: `rotate(${ANGLES[i]}deg) translate(${(64 / VIEW.width) * 100}cqw, -50%)`,
+          }}
+        >
+          {String(i + 1).padStart(2, '0')} {tool.name}
+        </Link>
+      ))}
     </div>
   )
 }
