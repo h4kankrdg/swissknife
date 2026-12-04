@@ -31,13 +31,10 @@ export async function HomeView({ lang }: { lang: Lang }) {
     <div className="mx-auto max-w-5xl px-4">
       {/* Launcher */}
       <section className="pt-12 pb-10 md:pt-16 md:pb-14" aria-labelledby="launcher-heading">
-        <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-          {t('Free, open source, local-first')}
-        </p>
+        <p className="text-sm text-muted-foreground">{t('Free, open source, local-first')}</p>
         <h1
           id="launcher-heading"
-          className="mt-4 text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl"
+          className="mt-2 text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl"
         >
           {t('What do you need to do?')}
         </h1>
@@ -99,9 +96,9 @@ export async function HomeView({ lang }: { lang: Lang }) {
             id="principles-heading"
             className="text-xl font-semibold tracking-tight text-foreground"
           >
-            {t('Built to be useful, not complicated.')}
+            {t('Built to be useful, not complicated')}
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             {t('No accounts. No ads. No paywalls. Your data stays on your device whenever it can.')}
           </p>
         </div>

@@ -371,7 +371,7 @@ const messages: Messages = {
   'All tools': 'Todas las herramientas',
   'More tools': 'Más herramientas',
   'Browse categories': 'Explorar categorías',
-  'Built to be useful, not complicated.': 'Hecho para ser útil, no complicado.',
+  'Built to be useful, not complicated': 'Hecho para ser útil, no complicado',
   'No accounts. No ads. No paywalls. Your data stays on your device whenever it can.': 'Sin cuentas. Sin anuncios. Sin muros de pago. Tus datos se quedan en tu dispositivo siempre que sea posible.',
   'Software and AI models we use': 'Software y modelos de IA que usamos',
   'Swiss Knife is built with open-source software, and its AI tools use openly licensed models: ORMBG by schirrmacher for the Background Remover, Whisper by OpenAI for the Transcriber, and Real-ESRGAN by Xintao Wang for the Photo Upscaler. These projects do not run or endorse Swiss Knife.': 'Swiss Knife está hecho con software de código abierto, y sus herramientas de IA usan modelos con licencias abiertas: ORMBG, de schirrmacher, para el Eliminador de fondos; Whisper, de OpenAI, para el Transcriptor; y Real-ESRGAN, de Xintao Wang, para el Ampliador de fotos. Estos proyectos no gestionan ni respaldan Swiss Knife.',
