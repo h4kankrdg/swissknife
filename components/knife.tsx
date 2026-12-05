@@ -119,6 +119,8 @@ export function Knife({ tools }: { tools: Tool[] }) {
     const box = holder.current!
     const context = canvas.getContext('2d')!
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    // The closed knife waits half a second after the page loads, then opens.
+    const startAt = performance.now() + 500
     const labels = names.split('|')
     const links = ids.split('|')
     let cells: Cell[] = []
@@ -225,7 +227,7 @@ export function Knife({ tools }: { tools: Tool[] }) {
       // The blades swing out of the handle one after another, once per visit.
       if (!played) {
         played = true
-        const steps = 14
+        const steps = 22
         const angleSets = Array.from({ length: steps }, (_, f) =>
           ANGLES.map((end, i) => {
             const progress = Math.min(1, Math.max(0, (f / (steps - 1) - i * 0.08) / 0.68))
@@ -238,7 +240,7 @@ export function Knife({ tools }: { tools: Tool[] }) {
         opening = maps.map((image, f) => cellsFor(sample(image, columns, rows), angleSets[f]))
         step = 0
         // If the browser doesn't show frames, such as in a hidden tab, open it anyway.
-        setTimeout(finish, 2500)
+        setTimeout(finish, 3500)
       }
       cells = opening.length ? opening[0] : finalCells
       const ratio = Math.min(2, window.devicePixelRatio || 1)
@@ -249,15 +251,18 @@ export function Knife({ tools }: { tools: Tool[] }) {
       draw()
     }
 
-    // The opening plays at about 14 steps a second. Then, about 10 times a
-    // second, a few handle characters change, so it feels alive.
+    // The opening plays at about 13 steps a second, so it takes about 1.7
+    // seconds. Then, about 10 times a second, a few handle characters
+    // change, so it feels alive.
     let last = 0
     function tick(now: number) {
       frame = requestAnimationFrame(tick)
       if (opening.length) {
-        if (now - last < 70) return
-        last = now
-        step++
+        // Follows the clock, not frames, so a slow device skips steps instead
+        // of opening slowly.
+        const next = Math.floor((now - startAt) / 75)
+        if (next < 0 || next === step) return
+        step = next
         if (step >= opening.length) finish()
         else {
           cells = opening[step]
