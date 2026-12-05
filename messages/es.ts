@@ -1214,6 +1214,20 @@ const messages: Messages = {
   'Our story so far': 'Nuestra historia hasta ahora',
   'What comes next is up to you. {0}': 'Lo que viene después lo decides tú. {0}',
   'Suggest a tool': 'Sugiere una herramienta',
+  'Frequently asked questions': 'Preguntas frecuentes',
+  'FAQ': 'Preguntas frecuentes',
+  'Was AI used in the development of this website?': '¿Se usó IA para crear este sitio web?',
+  'Yes. Swiss Knife was built with a lot of help from AI. Most of its code, design and translations were written with Anthropic’s Claude models, Claude Opus 5.5 and Claude Fable 5, while Hakan decided what to build and tried the results. The AI tools on the site don’t use Claude: they run open AI models on your own device.': 'Sí. Swiss Knife se creó con mucha ayuda de la IA. La mayor parte de su código, su diseño y sus traducciones se escribieron con los modelos Claude de Anthropic, Claude Opus 5.5 y Claude Fable 5, mientras Hakan decidía qué crear y probaba los resultados. Las herramientas de IA del sitio no usan Claude: ejecutan modelos de IA abiertos en tu propio dispositivo.',
+  'Is Swiss Knife really free?': '¿Swiss Knife es realmente gratis?',
+  'Yes. There are no paid features, subscriptions or ads, and you don’t need an account.': 'Sí. No hay funciones de pago, suscripciones ni anuncios, y no necesitas una cuenta.',
+  'Are my files uploaded?': '¿Se suben mis archivos?',
+  'Most tools work entirely in your browser, so your files never leave your device. File Sharing is the exception: it encrypts files on your device before uploading them, or sends them straight to another person. The Privacy page explains every case.': 'La mayoría de las herramientas funcionan por completo en tu navegador, así que tus archivos nunca salen de tu dispositivo. Compartir archivos es la excepción: cifra los archivos en tu dispositivo antes de subirlos o los envía directamente a otra persona. La página de privacidad explica cada caso.',
+  'Why are the AI tools slow the first time?': '¿Por qué las herramientas de IA tardan la primera vez?',
+  'The first time, your browser downloads the AI model, which can be tens of megabytes. Your browser usually keeps it, so later uses are much faster.': 'La primera vez, tu navegador descarga el modelo de IA, que puede ocupar decenas de megabytes. Tu navegador suele guardarlo, así que los siguientes usos son mucho más rápidos.',
+  'Is the code open source?': '¿El código es abierto?',
+  'Yes. The code is on GitHub under the MIT License, so you can read it, use it and help improve it.': 'Sí. El código está en GitHub con la Licencia MIT, así que puedes leerlo, usarlo y ayudar a mejorarlo.',
+  'How can I suggest a tool or report a problem?': '¿Cómo puedo sugerir una herramienta o informar de un problema?',
+  'Use the Email us page, or open an issue on GitHub. If something breaks, tell us which device and browser you use.': 'Usa la página Escríbenos o abre una incidencia en GitHub. Si algo falla, dinos qué dispositivo y navegador usas.',
 }
 
 export default messages

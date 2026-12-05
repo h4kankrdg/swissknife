@@ -54,6 +54,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/about#faq" className="text-muted-foreground hover:text-primary hover:underline">
+                {t('FAQ')}
+              </Link>
+            </li>
+            <li>
               <Link href="/license" className="text-muted-foreground hover:text-primary hover:underline">
                 {t('License')}
               </Link>

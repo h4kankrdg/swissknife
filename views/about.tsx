@@ -111,6 +111,35 @@ export function AboutView({ lang }: { lang: Lang }) {
       </section>
 
       <div className="space-y-16 pb-20">
+        <section id="faq" aria-labelledby="faq-heading" className="grid scroll-mt-24 gap-4 border-t-2 border-foreground pt-6 md:grid-cols-[1fr_2fr] md:gap-12">
+          <h2 id="faq-heading" className="text-2xl font-medium tracking-tight text-foreground">
+            {t('Frequently asked questions')}
+          </h2>
+          <div className="divide-y divide-border border-y border-border">
+            {(
+              [
+                [t('Was AI used in the development of this website?'), t('Yes. Swiss Knife was built with a lot of help from AI. Most of its code, design and translations were written with Anthropic’s Claude models, Claude Opus 5.5 and Claude Fable 5, while Hakan decided what to build and tried the results. The AI tools on the site don’t use Claude: they run open AI models on your own device.')],
+                [t('Is Swiss Knife really free?'), t('Yes. There are no paid features, subscriptions or ads, and you don’t need an account.')],
+                [t('Are my files uploaded?'), t('Most tools work entirely in your browser, so your files never leave your device. File Sharing is the exception: it encrypts files on your device before uploading them, or sends them straight to another person. The Privacy page explains every case.')],
+                [t('Why are the AI tools slow the first time?'), t('The first time, your browser downloads the AI model, which can be tens of megabytes. Your browser usually keeps it, so later uses are much faster.')],
+                [t('Is the code open source?'), t('Yes. The code is on GitHub under the MIT License, so you can read it, use it and help improve it.')],
+                [t('How can I suggest a tool or report a problem?'), t('Use the Email us page, or open an issue on GitHub. If something breaks, tell us which device and browser you use.')],
+              ] as const
+            ).map(([question, answer]) => (
+              <details key={question} className="group">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-base font-medium text-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
+                  {question}
+                  {/* A plus that turns into a cross when open. */}
+                  <span aria-hidden="true" className="mt-0.5 font-mono text-lg leading-none text-muted-foreground transition-transform duration-200 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="pb-4 text-base leading-relaxed text-muted-foreground">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <Section id="privacy" title={t('Privacy')}>
           <p>
             {t('Swiss Knife processes data locally whenever technically possible. If a tool needs server processing, it will say so clearly before you use it.')}

@@ -1214,6 +1214,20 @@ const messages: Messages = {
   'Our story so far': 'Bugüne kadarki hikâyemiz',
   'What comes next is up to you. {0}': 'Sırada ne olacağına siz karar verin. {0}',
   'Suggest a tool': 'Araç önerin',
+  'Frequently asked questions': 'Sık sorulan sorular',
+  'FAQ': 'SSS',
+  'Was AI used in the development of this website?': 'Bu sitenin geliştirilmesinde yapay zekâ kullanıldı mı?',
+  'Yes. Swiss Knife was built with a lot of help from AI. Most of its code, design and translations were written with Anthropic’s Claude models, Claude Opus 5.5 and Claude Fable 5, while Hakan decided what to build and tried the results. The AI tools on the site don’t use Claude: they run open AI models on your own device.': 'Evet. Swiss Knife, yapay zekânın büyük yardımıyla geliştirildi. Kodunun, tasarımının ve çevirilerinin çoğu Anthropic’in Claude modelleri Claude Opus 5.5 ve Claude Fable 5 ile yazıldı. Neyin yapılacağına Hakan karar verdi ve sonuçları denedi. Sitedeki yapay zekâ araçları Claude kullanmaz: açık yapay zekâ modellerini kendi cihazınızda çalıştırır.',
+  'Is Swiss Knife really free?': 'Swiss Knife gerçekten ücretsiz mi?',
+  'Yes. There are no paid features, subscriptions or ads, and you don’t need an account.': 'Evet. Ücretli özellik, abonelik veya reklam yok. Hesap açmanıza da gerek yok.',
+  'Are my files uploaded?': 'Dosyalarım yükleniyor mu?',
+  'Most tools work entirely in your browser, so your files never leave your device. File Sharing is the exception: it encrypts files on your device before uploading them, or sends them straight to another person. The Privacy page explains every case.': 'Çoğu araç tamamen tarayıcınızda çalışır, bu yüzden dosyalarınız cihazınızdan hiç çıkmaz. Dosya Paylaşma bunun istisnasıdır: Dosyaları yüklemeden önce cihazınızda şifreler veya doğrudan başka birine gönderir. Gizlilik sayfası her durumu açıklar.',
+  'Why are the AI tools slow the first time?': 'Yapay zekâ araçları ilk seferde neden yavaş?',
+  'The first time, your browser downloads the AI model, which can be tens of megabytes. Your browser usually keeps it, so later uses are much faster.': 'İlk kullanımda tarayıcınız yapay zekâ modelini indirir. Bu, onlarca megabayt olabilir. Tarayıcınız modeli genellikle sakladığı için sonraki kullanımlar çok daha hızlıdır.',
+  'Is the code open source?': 'Kod açık kaynak mı?',
+  'Yes. The code is on GitHub under the MIT License, so you can read it, use it and help improve it.': 'Evet. Kod, MIT Lisansı ile GitHub’da. Kodu okuyabilir, kullanabilir ve geliştirilmesine yardım edebilirsiniz.',
+  'How can I suggest a tool or report a problem?': 'Nasıl araç önerebilir veya sorun bildirebilirim?',
+  'Use the Email us page, or open an issue on GitHub. If something breaks, tell us which device and browser you use.': 'Bize yazın sayfasını kullanın veya GitHub’da bir konu açın. Bir şey bozulursa hangi cihazı ve tarayıcıyı kullandığınızı yazın.',
 }
 
 export default messages
