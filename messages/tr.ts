@@ -1228,6 +1228,17 @@ const messages: Messages = {
   'Yes. The code is on GitHub under the MIT License, so you can read it, use it and help improve it.': 'Evet. Kod, MIT Lisansı ile GitHub’da. Kodu okuyabilir, kullanabilir ve geliştirilmesine yardım edebilirsiniz.',
   'How can I suggest a tool or report a problem?': 'Nasıl araç önerebilir veya sorun bildirebilirim?',
   'Use the Email us page, or open an issue on GitHub. If something breaks, tell us which device and browser you use.': 'Bize yazın sayfasını kullanın veya GitHub’da bir konu açın. Bir şey bozulursa hangi cihazı ve tarayıcıyı kullandığınızı yazın.',
+  'tools, all free': 'araç, hepsi ücretsiz',
+  'languages': 'dil',
+  'ads or accounts': 'reklam veya hesap',
+  'Where you can help now': 'Şu anda nasıl yardım edebilirsiniz?',
+  'Right now, the project lead reviews every change.': 'Şu anda her değişikliği proje lideri inceliyor.',
+  'Check the Turkish and Spanish': 'Türkçe ve İspanyolcayı kontrol edin',
+  'They were written with AI, so a fluent speaker would catch what sounds wrong.': 'Bu çeviriler yapay zekâyla yazıldı. Dili iyi bilen biri kulağa yanlış gelenleri fark eder.',
+  'Test on an iPhone, Safari or Firefox': 'iPhone, Safari veya Firefox’ta test edin',
+  'Most testing so far was in Chrome on a Windows laptop.': 'Şimdiye kadarki testlerin çoğu Windows dizüstü bilgisayarda Chrome ile yapıldı.',
+  'Suggest the tool you wish existed': 'Keşke olsa dediğiniz aracı önerin',
+  'The next tools come from what people ask for.': 'Yeni araçlar, insanların istediklerine göre seçilir.',
 }
 
 export default messages

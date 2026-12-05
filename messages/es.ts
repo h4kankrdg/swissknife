@@ -1228,6 +1228,17 @@ const messages: Messages = {
   'Yes. The code is on GitHub under the MIT License, so you can read it, use it and help improve it.': 'Sí. El código está en GitHub con la Licencia MIT, así que puedes leerlo, usarlo y ayudar a mejorarlo.',
   'How can I suggest a tool or report a problem?': '¿Cómo puedo sugerir una herramienta o informar de un problema?',
   'Use the Email us page, or open an issue on GitHub. If something breaks, tell us which device and browser you use.': 'Usa la página Escríbenos o abre una incidencia en GitHub. Si algo falla, dinos qué dispositivo y navegador usas.',
+  'tools, all free': 'herramientas, todas gratis',
+  'languages': 'idiomas',
+  'ads or accounts': 'anuncios o cuentas',
+  'Where you can help now': 'Dónde puedes ayudar ahora',
+  'Right now, the project lead reviews every change.': 'Por ahora, el responsable del proyecto revisa cada cambio.',
+  'Check the Turkish and Spanish': 'Revisa el turco y el español',
+  'They were written with AI, so a fluent speaker would catch what sounds wrong.': 'Se escribieron con IA, así que alguien que hable bien el idioma notaría lo que suena raro.',
+  'Test on an iPhone, Safari or Firefox': 'Prueba en un iPhone, Safari o Firefox',
+  'Most testing so far was in Chrome on a Windows laptop.': 'Hasta ahora, casi todas las pruebas se hicieron en Chrome en un portátil con Windows.',
+  'Suggest the tool you wish existed': 'Sugiere la herramienta que te gustaría que existiera',
+  'The next tools come from what people ask for.': 'Las próximas herramientas salen de lo que la gente pide.',
 }
 
 export default messages
