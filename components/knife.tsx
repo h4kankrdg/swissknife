@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLang } from '@/components/i18n'
 import { localPath } from '@/lib/i18n'
 import type { Tool } from '@/lib/tools'
@@ -43,9 +43,11 @@ function tip(index: number): string {
     case 2: // scissors
       return `M0 ${-h} L${end - 4} ${-h} L${end} ${-h + 4} L${end - 14} 0 L${end} ${h - 4} L${end - 4} ${h} L0 ${h} Z`
     case 3: // saw
-      return `M0 ${-h} L${end - 18} ${-h} L${end} ${h - 2} L${end - 4} ${h} ` +
+      return (
+        `M0 ${-h} L${end - 18} ${-h} L${end} ${h - 2} L${end - 4} ${h} ` +
         Array.from({ length: 12 }, (_, i) => `L${end - 18 - i * 16} ${h} L${end - 26 - i * 16} ${h + 5}`).join(' ') +
         ` L0 ${h} Z`
+      )
     default: // awl
       return `M0 ${-h + 4} L${end - 60} ${-h + 4} L${end} 0 L${end - 60} ${h - 4} L0 ${h - 4} Z`
   }
@@ -55,13 +57,16 @@ function tip(index: number): string {
  * The knife as SVG. In the map, each part has its own red value, so a cell
  * can be traced back to its part. The shading gives the handle a light streak.
  */
-function drawing(blades: number, kind: 'map' | 'shade'): string {
+function drawing(blades: number, kind: 'map' | 'shade', angles: number[] = ANGLES): string {
   const map = kind === 'map'
   const fill = (value: number, other: string) => (map ? `rgb(${value},0,0)` : other)
-  const parts = Array.from({ length: blades }, (_, i) =>
-    `<path transform="translate(${PIVOT.x} ${PIVOT.y}) rotate(${ANGLES[i]})" d="${tip(i)}" fill="${fill(i + 1, '#000')}"/>`,
+  const parts = Array.from(
+    { length: blades },
+    (_, i) =>
+      `<path transform="translate(${PIVOT.x} ${PIVOT.y}) rotate(${angles[i]})" d="${tip(i)}" fill="${fill(i + 1, '#000')}"/>`,
   ).join('')
-  const handle = `<rect x="36" y="268" width="436" height="88" rx="44" fill="${fill(HANDLE, 'url(#g)')}"/>` +
+  const handle =
+    `<rect x="36" y="268" width="436" height="88" rx="44" fill="${fill(HANDLE, 'url(#g)')}"/>` +
     (map ? '' : '<rect x="60" y="276" width="390" height="14" rx="7" fill="#fff" opacity=".7"/>')
   const cross = `<g transform="translate(254 312)" fill="${fill(CROSS, '#fff')}"><rect x="-6" y="-17" width="12" height="34"/><rect x="-17" y="-6" width="34" height="12"/></g>`
   const rivets = [PIVOT.x, 76].map((cx) => `<circle cx="${cx}" cy="312" r="9" fill="${fill(RIVET, '#888')}"/>`).join('')
@@ -101,6 +106,8 @@ export function Knife({ tools }: { tools: Tool[] }) {
   const holder = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const highlightRef = useRef<(part: number) => void>(() => {})
+  // The names appear once the blades are open.
+  const [opened, setOpened] = useState(false)
   const router = useRouter()
   const lang = useLang()
   const blades = tools.slice(0, ANGLES.length)
@@ -122,6 +129,20 @@ export function Knife({ tools }: { tools: Tool[] }) {
     let frame = 0
     let visible = true
     let stopped = false
+    /** The opening, one list of cells per step, played once. */
+    let opening: Cell[][] = []
+    let step = 0
+    let finalCells: Cell[] = []
+    let played = calm
+    if (calm) setOpened(true)
+    const finish = () => {
+      if (played && !opening.length) return
+      played = true
+      opening = []
+      cells = finalCells
+      setOpened(true)
+      draw()
+    }
 
     const colors = () => {
       const style = getComputedStyle(box)
@@ -142,9 +163,11 @@ export function Knife({ tools }: { tools: Tool[] }) {
       context.textBaseline = 'middle'
       for (const cell of cells) {
         context.fillStyle =
-          cell.part === HANDLE || cell.part === hovered ? palette.accent
-          : cell.part === RIVET ? palette.rivet
-          : palette.blade
+          cell.part === HANDLE || cell.part === hovered
+            ? palette.accent
+            : cell.part === RIVET
+              ? palette.rivet
+              : palette.blade
         // Blades are quieter than the handle, so their names read clearly.
         context.globalAlpha = cell.part === HANDLE || cell.part === RIVET || cell.part === hovered ? 1 : 0.85
         context.fillText(cell.char, cell.x * CELL.width + CELL.width / 2, cell.y * CELL.height + CELL.height / 2)
@@ -165,7 +188,6 @@ export function Knife({ tools }: { tools: Tool[] }) {
       CELL = cell
       columns = nextColumns
       rows = nextRows
-      const parts = sample(map, columns, rows)
       const light = sample(shade, columns, rows)
       // How far a cell is from a blade's centre line, in drawing units.
       const cellWidth = VIEW.width / columns
@@ -179,22 +201,46 @@ export function Knife({ tools }: { tools: Tool[] }) {
         // The edges are drawn harder, so each blade's outline reads clearly.
         return Math.abs(v) > WIDTH / 2 - cellHeight ? '=' : Math.abs(v) < WIDTH / 4 ? ' ' : ':'
       }
-      cells = []
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < columns; x++) {
-          const i = (y * columns + x) * 4
-          const part = parts[i]
-          if (parts[i + 3] < 128 || part === 0 || part === CROSS) continue
-          const shade = 1 - light[i] / 255
-          let char = 'o'
-          if (part >= 1 && part <= labels.length) {
-            char = bladeChar(ANGLES[part - 1], x, y)
-          } else if (part === HANDLE) {
-            char = RAMP[Math.min(RAMP.length - 1, Math.floor(shade * RAMP.length))]
+      const cellsFor = (parts: Uint8ClampedArray, angles: number[]) => {
+        const list: Cell[] = []
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < columns; x++) {
+            const i = (y * columns + x) * 4
+            const part = parts[i]
+            if (parts[i + 3] < 128 || part === 0 || part === CROSS) continue
+            const shade = 1 - light[i] / 255
+            let char = 'o'
+            if (part >= 1 && part <= labels.length) {
+              char = bladeChar(angles[part - 1], x, y)
+            } else if (part === HANDLE) {
+              char = RAMP[Math.min(RAMP.length - 1, Math.floor(shade * RAMP.length))]
+            }
+            list.push({ x, y, part, char, shade })
           }
-          cells.push({ x, y, part, char, shade })
         }
+        return list
       }
+      finalCells = cellsFor(sample(map, columns, rows), ANGLES)
+
+      // The blades swing out of the handle one after another, once per visit.
+      if (!played) {
+        played = true
+        const steps = 14
+        const angleSets = Array.from({ length: steps }, (_, f) =>
+          ANGLES.map((end, i) => {
+            const progress = Math.min(1, Math.max(0, (f / (steps - 1) - i * 0.08) / 0.68))
+            const eased = 1 - (1 - progress) ** 3
+            return -180 + (end + 180) * eased
+          }),
+        )
+        const maps = await Promise.all(angleSets.map((angles) => loadImage(drawing(labels.length, 'map', angles))))
+        if (stopped) return
+        opening = maps.map((image, f) => cellsFor(sample(image, columns, rows), angleSets[f]))
+        step = 0
+        // If the browser doesn't show frames, such as in a hidden tab, open it anyway.
+        setTimeout(finish, 2500)
+      }
+      cells = opening.length ? opening[0] : finalCells
       const ratio = Math.min(2, window.devicePixelRatio || 1)
       canvas.width = columns * CELL.width * ratio
       canvas.height = rows * CELL.height * ratio
@@ -203,10 +249,22 @@ export function Knife({ tools }: { tools: Tool[] }) {
       draw()
     }
 
-    // About 10 steps a second, a few handle characters change, so it feels alive.
+    // The opening plays at about 14 steps a second. Then, about 10 times a
+    // second, a few handle characters change, so it feels alive.
     let last = 0
     function tick(now: number) {
       frame = requestAnimationFrame(tick)
+      if (opening.length) {
+        if (now - last < 70) return
+        last = now
+        step++
+        if (step >= opening.length) finish()
+        else {
+          cells = opening[step]
+          draw()
+        }
+        return
+      }
       if (!visible || now - last < 100) return
       last = now
       if (calm) return
@@ -263,7 +321,10 @@ export function Knife({ tools }: { tools: Tool[] }) {
       palette = colors()
       draw()
     })
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    theme.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    })
     canvas.addEventListener('mousemove', onMove)
     canvas.addEventListener('mouseleave', onLeave)
     canvas.addEventListener('click', onClick)
@@ -297,7 +358,7 @@ export function Knife({ tools }: { tools: Tool[] }) {
           tabIndex={-1}
           onMouseEnter={() => highlightRef.current(i + 1)}
           onMouseLeave={() => highlightRef.current(0)}
-          className="absolute hidden origin-left whitespace-nowrap font-mono text-foreground hover:text-primary sm:block"
+          className={`absolute hidden origin-left whitespace-nowrap font-mono text-foreground transition-opacity duration-500 hover:text-primary sm:block ${opened ? 'opacity-100' : 'opacity-0'}`}
           style={{
             left: `${((PIVOT.x - VIEW.x) / VIEW.width) * 100}%`,
             top: `${((PIVOT.y - VIEW.y) / VIEW.height) * 100}%`,
